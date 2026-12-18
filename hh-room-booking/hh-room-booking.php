@@ -1521,6 +1521,105 @@ class HH_Room_Booking {
     }
 
     /**
+     * Apply Harbour House Manor design tokens directly to Elementor's active Site Kit.
+     */
+    public static function apply_elementor_design_system() {
+        $kit_id = (int) get_option('elementor_active_kit');
+        if ($kit_id <= 0) {
+            return false;
+        }
+
+        $existing = get_post_meta($kit_id, '_elementor_page_settings', true);
+        if (!is_array($existing)) {
+            $existing = [];
+        }
+
+        $hh_kit = [
+            'system_colors' => [
+                ['_id' => 'primary',   'title' => 'Primary (Manor Green)', 'color' => '#1F4E46'],
+                ['_id' => 'secondary', 'title' => 'Secondary (Antique Gold)', 'color' => '#B08D57'],
+                ['_id' => 'text',      'title' => 'Text (Deep Ink)', 'color' => '#1A2421'],
+                ['_id' => 'accent',    'title' => 'Accent (Forest Dark)', 'color' => '#153832'],
+            ],
+            'custom_colors' => [
+                ['_id' => 'hh_bg',          'title' => 'Manor Background', 'color' => '#FAF8F4'],
+                ['_id' => 'hh_surface',     'title' => 'Surface White', 'color' => '#FFFFFF'],
+                ['_id' => 'hh_surface_alt', 'title' => 'Alt Surface', 'color' => '#F2EEE7'],
+                ['_id' => 'hh_muted',       'title' => 'Muted Copy', 'color' => '#52605B'],
+                ['_id' => 'hh_gold_soft',   'title' => 'Soft Gold', 'color' => '#F3ECDF'],
+                ['_id' => 'hh_border',      'title' => 'Warm Border', 'color' => '#E2DCD2'],
+            ],
+            'system_typography' => [
+                [
+                    '_id'                    => 'primary',
+                    'title'                  => 'Primary (Serif Headings)',
+                    'typography_typography'  => 'custom',
+                    'typography_font_family' => 'Cormorant Garamond',
+                    'typography_font_weight' => '600',
+                ],
+                [
+                    '_id'                    => 'secondary',
+                    'title'                  => 'Secondary (Subheadings)',
+                    'typography_typography'  => 'custom',
+                    'typography_font_family' => 'Cormorant Garamond',
+                    'typography_font_weight' => '500',
+                ],
+                [
+                    '_id'                    => 'text',
+                    'title'                  => 'Text (Body)',
+                    'typography_typography'  => 'custom',
+                    'typography_font_family' => 'Inter',
+                    'typography_font_weight' => '400',
+                ],
+                [
+                    '_id'                    => 'accent',
+                    'title'                  => 'Accent (Buttons & Eyebrows)',
+                    'typography_typography'  => 'custom',
+                    'typography_font_family' => 'Inter',
+                    'typography_font_weight' => '600',
+                ],
+            ],
+            'body_color'                     => '#1A2421',
+            'body_typography_typography'     => 'custom',
+            'body_typography_font_family'    => 'Inter',
+            'body_typography_font_size'      => ['unit' => 'px', 'size' => 15, 'sizes' => []],
+            'link_normal_color'              => '#1F4E46',
+            'link_hover_color'               => '#153832',
+            'h1_color'                       => '#1A2421',
+            'h1_typography_typography'       => 'custom',
+            'h1_typography_font_family'      => 'Cormorant Garamond',
+            'h1_typography_font_weight'      => '600',
+            'h2_color'                       => '#1A2421',
+            'h2_typography_typography'       => 'custom',
+            'h2_typography_font_family'      => 'Cormorant Garamond',
+            'h2_typography_font_weight'      => '600',
+            'h3_color'                       => '#1A2421',
+            'h3_typography_typography'       => 'custom',
+            'h3_typography_font_family'      => 'Cormorant Garamond',
+            'h3_typography_font_weight'      => '600',
+            'button_typography_typography'   => 'custom',
+            'button_typography_font_family'  => 'Inter',
+            'button_typography_font_weight'  => '600',
+            'button_text_color'              => '#FFFFFF',
+            'button_background_color'        => '#1F4E46',
+            'button_hover_text_color'        => '#FFFFFF',
+            'button_hover_background_color'  => '#153832',
+            'button_border_radius'           => ['unit' => 'px', 'top' => '999', 'right' => '999', 'bottom' => '999', 'left' => '999', 'isLinked' => true],
+            'body_background_background'     => 'classic',
+            'body_background_color'          => '#FAF8F4',
+        ];
+
+        $merged = array_merge($existing, $hh_kit);
+        update_post_meta($kit_id, '_elementor_page_settings', $merged);
+
+        if (class_exists('\Elementor\Plugin') && isset(\Elementor\Plugin::$instance->files_manager)) {
+            \Elementor\Plugin::$instance->files_manager->clear_cache();
+        }
+
+        return true;
+    }
+
+    /**
      * Register WP Admin "Room Bookings" dashboard menu.
      */
     public function register_admin_menu() {
@@ -1573,6 +1672,19 @@ class HH_Room_Booking {
             }
         }
 
+        // One-click Elementor Global Design System sync
+        if (isset($_GET['hh_sync_elementor_kit'], $_GET['_wpnonce'])) {
+            $kit_nonce = sanitize_text_field(wp_unslash($_GET['_wpnonce']));
+            if (wp_verify_nonce($kit_nonce, 'hh_sync_elementor_kit')) {
+                $synced = self::apply_elementor_design_system();
+                if ($synced) {
+                    $notice = __('Harbour House Manor design system (Global Colors, Fonts, Typography, Buttons & Background) has been applied to your active Elementor Site Kit!', 'hh-room-booking');
+                } else {
+                    $notice = __('Could not find an active Elementor Kit. Make sure Elementor is activated and try again.', 'hh-room-booking');
+                }
+            }
+        }
+
         $bookings = get_posts([
             'post_type'      => self::CPT_BOOKING,
             'posts_per_page' => 100,
@@ -1600,6 +1712,11 @@ class HH_Room_Booking {
         }
 
         echo '<p>' . esc_html__('Shortcodes available for Elementor:', 'hh-room-booking') . ' <code>[hh_room_booking]</code> · <code>[hh_rooms_grid]</code> · <code>[hh_quick_calculator]</code> · <code>[hh_faq]</code> · <code>[hh_manor_landing]</code></p>';
+
+        if (did_action('elementor/loaded') || get_option('elementor_active_kit')) {
+            $kit_url = wp_nonce_url(admin_url('admin.php?page=hh-bookings&hh_sync_elementor_kit=1'), 'hh_sync_elementor_kit');
+            echo '<p><a href="' . esc_url($kit_url) . '" class="button button-primary">' . esc_html__('Apply Harbour House Design System to Elementor (1-Click)', 'hh-room-booking') . '</a> <span class="description">' . esc_html__('Sets Elementor Global Colors, Cormorant Garamond / Inter Fonts, Pill Buttons, and #FAF8F4 Background site-wide.', 'hh-room-booking') . '</span></p>';
+        }
 
         echo '<table class="widefat striped"><thead><tr>';
         echo '<th>' . esc_html__('Ref', 'hh-room-booking') . '</th>';
