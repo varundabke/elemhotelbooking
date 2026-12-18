@@ -741,6 +741,6 @@ class WP_SQLite_PDO_User_Defined_Functions {
 	 * @return string representing the version number: major_version.minor_version
 	 */
 	public function version() {
-		return '5.5';
+		return '8.0.0';
 	}
 }
