@@ -42,7 +42,15 @@ define( 'DB_CHARSET', 'utf8' );
 /** The database collate type. Don't change this if in doubt. */
 define( 'DB_COLLATE', '' );
 
-define('DB_DIR', dirname(dirname(__FILE__)) . '/db/');
+// Persist SQLite database inside the mounted /app/wp-content volume so edits survive redeploys.
+$hh_db_dir = __DIR__ . '/wp-content/database/';
+if ( ! is_dir( $hh_db_dir ) ) {
+	@mkdir( $hh_db_dir, 0755, true );
+}
+if ( ! file_exists( $hh_db_dir . '.ht.sqlite' ) && file_exists( dirname( __DIR__ ) . '/db/.ht.sqlite' ) ) {
+	@copy( dirname( __DIR__ ) . '/db/.ht.sqlite', $hh_db_dir . '.ht.sqlite' );
+}
+define( 'DB_DIR', $hh_db_dir );
 
 /**#@+
  * Authentication unique keys and salts.

@@ -9,18 +9,3 @@ scaling:
 capabilities:
   database:
     engine: mysql
-  instaboot:
-    max_age: 59m
-    requests:
-    - path: /
-      headers:
-      - name: Accept
-        value: text/html
-      - name: Accept-Language
-        value: en-GB
-    - path: /
-      headers:
-      - name: Accept
-        value: text/html
-      - name: Accept-Language
-        value: en-GB
