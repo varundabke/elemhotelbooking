@@ -65,10 +65,20 @@ define( 'LOGGED_IN_SALT',   'put your unique phrase here' );
 define( 'NONCE_SALT',       'put your unique phrase here' );
 
 
-$scheme = isset( $_SERVER['HTTPS'] ) && '1' === (string) $_SERVER['HTTPS'] ? "https://" : "http://";
+if (
+	( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && strpos( $_SERVER['HTTP_X_FORWARDED_PROTO'], 'https' ) !== false ) ||
+	( isset( $_SERVER['HTTPS'] ) && ( '1' === (string) $_SERVER['HTTPS'] || 'on' === strtolower( (string) $_SERVER['HTTPS'] ) ) )
+) {
+	$_SERVER['HTTPS'] = 'on';
+	$scheme = 'https://';
+} else {
+	$scheme = 'http://';
+}
 
-define( 'WP_HOME',  $scheme . $_SERVER['HTTP_HOST'] );
-define( 'WP_SITEURL', $scheme . $_SERVER['HTTP_HOST'] . '/' );
+$host = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : 'localhost:8080';
+define( 'WP_HOME',  $scheme . $host );
+define( 'WP_SITEURL', $scheme . $host . '/' );
+define( 'CONCATENATE_SCRIPTS', false );
 
 /**#@-*/
 
