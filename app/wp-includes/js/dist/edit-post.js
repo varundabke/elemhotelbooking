@@ -1,7871 +1,12266 @@
-/******/ (() => { // webpackBootstrap
-/******/ 	var __webpack_modules__ = ({
-
-/***/ 5755:
-/***/ ((module, exports) => {
-
-var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;/*!
-	Copyright (c) 2018 Jed Watson.
-	Licensed under the MIT License (MIT), see
-	http://jedwatson.github.io/classnames
-*/
-/* global define */
-
-(function () {
-	'use strict';
-
-	var hasOwn = {}.hasOwnProperty;
-	var nativeCodeString = '[native code]';
-
-	function classNames() {
-		var classes = [];
-
-		for (var i = 0; i < arguments.length; i++) {
-			var arg = arguments[i];
-			if (!arg) continue;
-
-			var argType = typeof arg;
-
-			if (argType === 'string' || argType === 'number') {
-				classes.push(arg);
-			} else if (Array.isArray(arg)) {
-				if (arg.length) {
-					var inner = classNames.apply(null, arg);
-					if (inner) {
-						classes.push(inner);
-					}
-				}
-			} else if (argType === 'object') {
-				if (arg.toString !== Object.prototype.toString && !arg.toString.toString().includes('[native code]')) {
-					classes.push(arg.toString());
-					continue;
-				}
-
-				for (var key in arg) {
-					if (hasOwn.call(arg, key) && arg[key]) {
-						classes.push(key);
-					}
-				}
-			}
-		}
-
-		return classes.join(' ');
-	}
-
-	if ( true && module.exports) {
-		classNames.default = classNames;
-		module.exports = classNames;
-	} else if (true) {
-		// register as 'classnames', consistent with npm package name
-		!(__WEBPACK_AMD_DEFINE_ARRAY__ = [], __WEBPACK_AMD_DEFINE_RESULT__ = (function () {
-			return classNames;
-		}).apply(exports, __WEBPACK_AMD_DEFINE_ARRAY__),
-		__WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__));
-	} else {}
-}());
-
-
-/***/ })
-
-/******/ 	});
-/************************************************************************/
-/******/ 	// The module cache
-/******/ 	var __webpack_module_cache__ = {};
-/******/ 	
-/******/ 	// The require function
-/******/ 	function __webpack_require__(moduleId) {
-/******/ 		// Check if module is in cache
-/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
-/******/ 		if (cachedModule !== undefined) {
-/******/ 			return cachedModule.exports;
-/******/ 		}
-/******/ 		// Create a new module (and put it into the cache)
-/******/ 		var module = __webpack_module_cache__[moduleId] = {
-/******/ 			// no module.id needed
-/******/ 			// no module.loaded needed
-/******/ 			exports: {}
-/******/ 		};
-/******/ 	
-/******/ 		// Execute the module function
-/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
-/******/ 	
-/******/ 		// Return the exports of the module
-/******/ 		return module.exports;
-/******/ 	}
-/******/ 	
-/************************************************************************/
-/******/ 	/* webpack/runtime/compat get default export */
-/******/ 	(() => {
-/******/ 		// getDefaultExport function for compatibility with non-harmony modules
-/******/ 		__webpack_require__.n = (module) => {
-/******/ 			var getter = module && module.__esModule ?
-/******/ 				() => (module['default']) :
-/******/ 				() => (module);
-/******/ 			__webpack_require__.d(getter, { a: getter });
-/******/ 			return getter;
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
-/******/ 		// define getter functions for harmony exports
-/******/ 		__webpack_require__.d = (exports, definition) => {
-/******/ 			for(var key in definition) {
-/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 				}
-/******/ 			}
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/make namespace object */
-/******/ 	(() => {
-/******/ 		// define __esModule on exports
-/******/ 		__webpack_require__.r = (exports) => {
-/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
-/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 			}
-/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/************************************************************************/
-var __webpack_exports__ = {};
-// This entry need to be wrapped in an IIFE because it need to be in strict mode.
-(() => {
-"use strict";
-// ESM COMPAT FLAG
-__webpack_require__.r(__webpack_exports__);
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  PluginBlockSettingsMenuItem: () => (/* reexport */ plugin_block_settings_menu_item),
-  PluginDocumentSettingPanel: () => (/* reexport */ plugin_document_setting_panel),
-  PluginMoreMenuItem: () => (/* reexport */ plugin_more_menu_item),
-  PluginPostPublishPanel: () => (/* reexport */ plugin_post_publish_panel),
-  PluginPostStatusInfo: () => (/* reexport */ plugin_post_status_info),
-  PluginPrePublishPanel: () => (/* reexport */ plugin_pre_publish_panel),
-  PluginSidebar: () => (/* reexport */ PluginSidebarEditPost),
-  PluginSidebarMoreMenuItem: () => (/* reexport */ PluginSidebarMoreMenuItem),
-  __experimentalFullscreenModeClose: () => (/* reexport */ fullscreen_mode_close),
-  __experimentalMainDashboardButton: () => (/* reexport */ main_dashboard_button),
-  __experimentalPluginPostExcerpt: () => (/* binding */ __experimentalPluginPostExcerpt),
-  initializeEditor: () => (/* binding */ initializeEditor),
-  reinitializeEditor: () => (/* binding */ reinitializeEditor),
-  store: () => (/* reexport */ store_store)
-});
-
-// NAMESPACE OBJECT: ./node_modules/@wordpress/interface/build-module/store/actions.js
-var actions_namespaceObject = {};
-__webpack_require__.r(actions_namespaceObject);
-__webpack_require__.d(actions_namespaceObject, {
-  closeModal: () => (closeModal),
-  disableComplementaryArea: () => (disableComplementaryArea),
-  enableComplementaryArea: () => (enableComplementaryArea),
-  openModal: () => (openModal),
-  pinItem: () => (pinItem),
-  setDefaultComplementaryArea: () => (setDefaultComplementaryArea),
-  setFeatureDefaults: () => (setFeatureDefaults),
-  setFeatureValue: () => (setFeatureValue),
-  toggleFeature: () => (toggleFeature),
-  unpinItem: () => (unpinItem)
-});
-
-// NAMESPACE OBJECT: ./node_modules/@wordpress/interface/build-module/store/selectors.js
-var selectors_namespaceObject = {};
-__webpack_require__.r(selectors_namespaceObject);
-__webpack_require__.d(selectors_namespaceObject, {
-  getActiveComplementaryArea: () => (getActiveComplementaryArea),
-  isComplementaryAreaLoading: () => (isComplementaryAreaLoading),
-  isFeatureActive: () => (isFeatureActive),
-  isItemPinned: () => (isItemPinned),
-  isModalActive: () => (isModalActive)
-});
-
-// NAMESPACE OBJECT: ./node_modules/@wordpress/edit-post/build-module/store/actions.js
-var store_actions_namespaceObject = {};
-__webpack_require__.r(store_actions_namespaceObject);
-__webpack_require__.d(store_actions_namespaceObject, {
-  __experimentalSetPreviewDeviceType: () => (__experimentalSetPreviewDeviceType),
-  __unstableCreateTemplate: () => (__unstableCreateTemplate),
-  closeGeneralSidebar: () => (closeGeneralSidebar),
-  closeModal: () => (actions_closeModal),
-  closePublishSidebar: () => (closePublishSidebar),
-  hideBlockTypes: () => (hideBlockTypes),
-  initializeMetaBoxes: () => (initializeMetaBoxes),
-  metaBoxUpdatesFailure: () => (metaBoxUpdatesFailure),
-  metaBoxUpdatesSuccess: () => (metaBoxUpdatesSuccess),
-  openGeneralSidebar: () => (openGeneralSidebar),
-  openModal: () => (actions_openModal),
-  openPublishSidebar: () => (openPublishSidebar),
-  removeEditorPanel: () => (removeEditorPanel),
-  requestMetaBoxUpdates: () => (requestMetaBoxUpdates),
-  setAvailableMetaBoxesPerLocation: () => (setAvailableMetaBoxesPerLocation),
-  setIsEditingTemplate: () => (setIsEditingTemplate),
-  setIsInserterOpened: () => (setIsInserterOpened),
-  setIsListViewOpened: () => (setIsListViewOpened),
-  showBlockTypes: () => (showBlockTypes),
-  switchEditorMode: () => (switchEditorMode),
-  toggleDistractionFree: () => (toggleDistractionFree),
-  toggleEditorPanelEnabled: () => (toggleEditorPanelEnabled),
-  toggleEditorPanelOpened: () => (toggleEditorPanelOpened),
-  toggleFeature: () => (actions_toggleFeature),
-  togglePinnedPluginItem: () => (togglePinnedPluginItem),
-  togglePublishSidebar: () => (togglePublishSidebar),
-  updatePreferredStyleVariations: () => (updatePreferredStyleVariations)
-});
-
-// NAMESPACE OBJECT: ./node_modules/@wordpress/edit-post/build-module/store/selectors.js
-var store_selectors_namespaceObject = {};
-__webpack_require__.r(store_selectors_namespaceObject);
-__webpack_require__.d(store_selectors_namespaceObject, {
-  __experimentalGetInsertionPoint: () => (__experimentalGetInsertionPoint),
-  __experimentalGetPreviewDeviceType: () => (__experimentalGetPreviewDeviceType),
-  areMetaBoxesInitialized: () => (areMetaBoxesInitialized),
-  getActiveGeneralSidebarName: () => (getActiveGeneralSidebarName),
-  getActiveMetaBoxLocations: () => (getActiveMetaBoxLocations),
-  getAllMetaBoxes: () => (getAllMetaBoxes),
-  getEditedPostTemplate: () => (getEditedPostTemplate),
-  getEditorMode: () => (getEditorMode),
-  getHiddenBlockTypes: () => (getHiddenBlockTypes),
-  getMetaBoxesPerLocation: () => (getMetaBoxesPerLocation),
-  getPreference: () => (getPreference),
-  getPreferences: () => (getPreferences),
-  hasMetaBoxes: () => (hasMetaBoxes),
-  isEditingTemplate: () => (isEditingTemplate),
-  isEditorPanelEnabled: () => (isEditorPanelEnabled),
-  isEditorPanelOpened: () => (isEditorPanelOpened),
-  isEditorPanelRemoved: () => (isEditorPanelRemoved),
-  isEditorSidebarOpened: () => (isEditorSidebarOpened),
-  isFeatureActive: () => (selectors_isFeatureActive),
-  isInserterOpened: () => (isInserterOpened),
-  isListViewOpened: () => (isListViewOpened),
-  isMetaBoxLocationActive: () => (isMetaBoxLocationActive),
-  isMetaBoxLocationVisible: () => (isMetaBoxLocationVisible),
-  isModalActive: () => (selectors_isModalActive),
-  isPluginItemPinned: () => (isPluginItemPinned),
-  isPluginSidebarOpened: () => (isPluginSidebarOpened),
-  isPublishSidebarOpened: () => (isPublishSidebarOpened),
-  isSavingMetaBoxes: () => (selectors_isSavingMetaBoxes)
-});
-
-;// CONCATENATED MODULE: external "React"
-const external_React_namespaceObject = window["React"];
-;// CONCATENATED MODULE: external ["wp","blocks"]
-const external_wp_blocks_namespaceObject = window["wp"]["blocks"];
-;// CONCATENATED MODULE: external ["wp","blockLibrary"]
-const external_wp_blockLibrary_namespaceObject = window["wp"]["blockLibrary"];
-;// CONCATENATED MODULE: external ["wp","deprecated"]
-const external_wp_deprecated_namespaceObject = window["wp"]["deprecated"];
-var external_wp_deprecated_default = /*#__PURE__*/__webpack_require__.n(external_wp_deprecated_namespaceObject);
-;// CONCATENATED MODULE: external ["wp","element"]
-const external_wp_element_namespaceObject = window["wp"]["element"];
-;// CONCATENATED MODULE: external ["wp","data"]
-const external_wp_data_namespaceObject = window["wp"]["data"];
-;// CONCATENATED MODULE: external ["wp","hooks"]
-const external_wp_hooks_namespaceObject = window["wp"]["hooks"];
-;// CONCATENATED MODULE: external ["wp","preferences"]
-const external_wp_preferences_namespaceObject = window["wp"]["preferences"];
-;// CONCATENATED MODULE: external ["wp","widgets"]
-const external_wp_widgets_namespaceObject = window["wp"]["widgets"];
-;// CONCATENATED MODULE: external ["wp","editor"]
-const external_wp_editor_namespaceObject = window["wp"]["editor"];
-;// CONCATENATED MODULE: external ["wp","mediaUtils"]
-const external_wp_mediaUtils_namespaceObject = window["wp"]["mediaUtils"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/hooks/components/index.js
-/**
- * WordPress dependencies
- */
-
-
-const replaceMediaUpload = () => external_wp_mediaUtils_namespaceObject.MediaUpload;
-(0,external_wp_hooks_namespaceObject.addFilter)('editor.MediaUpload', 'core/edit-post/replace-media-upload', replaceMediaUpload);
-
-;// CONCATENATED MODULE: external ["wp","components"]
-const external_wp_components_namespaceObject = window["wp"]["components"];
-;// CONCATENATED MODULE: external ["wp","blockEditor"]
-const external_wp_blockEditor_namespaceObject = window["wp"]["blockEditor"];
-;// CONCATENATED MODULE: external ["wp","i18n"]
-const external_wp_i18n_namespaceObject = window["wp"]["i18n"];
-;// CONCATENATED MODULE: external ["wp","compose"]
-const external_wp_compose_namespaceObject = window["wp"]["compose"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/hooks/validate-multiple-use/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-/**
- * Recursively find very first block of an specific block type.
- *
- * @param {Object[]} blocks List of blocks.
- * @param {string}   name   Block name to search.
- *
- * @return {Object|undefined} Return block object or undefined.
- */
-function findFirstOfSameType(blocks, name) {
-  if (!Array.isArray(blocks) || !blocks.length) {
-    return;
-  }
-  for (const block of blocks) {
-    if (block.name === name) {
-      return block;
+(function() {
+var wp;
+(wp ||= {}).editPost = (() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
     }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-    // Search inside innerBlocks.
-    const firstBlock = findFirstOfSameType(block.innerBlocks, name);
-    if (firstBlock) {
-      return firstBlock;
+  // package-external:@wordpress/blocks
+  var require_blocks = __commonJS({
+    "package-external:@wordpress/blocks"(exports, module) {
+      module.exports = window.wp.blocks;
     }
-  }
-}
-const enhance = (0,external_wp_compose_namespaceObject.compose)(
-/**
- * For blocks whose block type doesn't support `multiple`, provides the
- * wrapped component with `originalBlockClientId` -- a reference to the
- * first block of the same type in the content -- if and only if that
- * "original" block is not the current one. Thus, an inexisting
- * `originalBlockClientId` prop signals that the block is valid.
- *
- * @param {Component} WrappedBlockEdit A filtered BlockEdit instance.
- *
- * @return {Component} Enhanced component with merged state data props.
- */
-(0,external_wp_data_namespaceObject.withSelect)((select, block) => {
-  const multiple = (0,external_wp_blocks_namespaceObject.hasBlockSupport)(block.name, 'multiple', true);
+  });
 
-  // For block types with `multiple` support, there is no "original
-  // block" to be found in the content, as the block itself is valid.
-  if (multiple) {
-    return {};
-  }
-
-  // Otherwise, only pass `originalBlockClientId` if it refers to a different
-  // block from the current one.
-  const blocks = select(external_wp_blockEditor_namespaceObject.store).getBlocks();
-  const firstOfSameType = findFirstOfSameType(blocks, block.name);
-  const isInvalid = firstOfSameType && firstOfSameType.clientId !== block.clientId;
-  return {
-    originalBlockClientId: isInvalid && firstOfSameType.clientId
-  };
-}), (0,external_wp_data_namespaceObject.withDispatch)((dispatch, {
-  originalBlockClientId
-}) => ({
-  selectFirst: () => dispatch(external_wp_blockEditor_namespaceObject.store).selectBlock(originalBlockClientId)
-})));
-const withMultipleValidation = (0,external_wp_compose_namespaceObject.createHigherOrderComponent)(BlockEdit => {
-  return enhance(({
-    originalBlockClientId,
-    selectFirst,
-    ...props
-  }) => {
-    if (!originalBlockClientId) {
-      return (0,external_React_namespaceObject.createElement)(BlockEdit, {
-        ...props
-      });
+  // package-external:@wordpress/block-library
+  var require_block_library = __commonJS({
+    "package-external:@wordpress/block-library"(exports, module) {
+      module.exports = window.wp.blockLibrary;
     }
-    const blockType = (0,external_wp_blocks_namespaceObject.getBlockType)(props.name);
-    const outboundType = getOutboundType(props.name);
-    return [(0,external_React_namespaceObject.createElement)("div", {
-      key: "invalid-preview",
-      style: {
-        minHeight: '60px'
-      }
-    }, (0,external_React_namespaceObject.createElement)(BlockEdit, {
-      key: "block-edit",
-      ...props
-    })), (0,external_React_namespaceObject.createElement)(external_wp_blockEditor_namespaceObject.Warning, {
-      key: "multiple-use-warning",
-      actions: [(0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-        key: "find-original",
-        variant: "secondary",
-        onClick: selectFirst
-      }, (0,external_wp_i18n_namespaceObject.__)('Find original')), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-        key: "remove",
-        variant: "secondary",
-        onClick: () => props.onReplace([])
-      }, (0,external_wp_i18n_namespaceObject.__)('Remove')), outboundType && (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-        key: "transform",
-        variant: "secondary",
-        onClick: () => props.onReplace((0,external_wp_blocks_namespaceObject.createBlock)(outboundType.name, props.attributes))
-      }, (0,external_wp_i18n_namespaceObject.__)('Transform into:'), " ", outboundType.title)]
-    }, (0,external_React_namespaceObject.createElement)("strong", null, blockType?.title, ": "), (0,external_wp_i18n_namespaceObject.__)('This block can only be used once.'))];
   });
-}, 'withMultipleValidation');
 
-/**
- * Given a base block name, returns the default block type to which to offer
- * transforms.
- *
- * @param {string} blockName Base block name.
- *
- * @return {?Object} The chosen default block type.
- */
-function getOutboundType(blockName) {
-  // Grab the first outbound transform.
-  const transform = (0,external_wp_blocks_namespaceObject.findTransform)((0,external_wp_blocks_namespaceObject.getBlockTransforms)('to', blockName), ({
-    type,
-    blocks
-  }) => type === 'block' && blocks.length === 1 // What about when .length > 1?
-  );
-  if (!transform) {
-    return null;
-  }
-  return (0,external_wp_blocks_namespaceObject.getBlockType)(transform.blocks[0]);
-}
-(0,external_wp_hooks_namespaceObject.addFilter)('editor.BlockEdit', 'core/edit-post/validate-multiple-use/with-multiple-validation', withMultipleValidation);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/hooks/index.js
-/**
- * Internal dependencies
- */
-
-
-
-;// CONCATENATED MODULE: external ["wp","coreData"]
-const external_wp_coreData_namespaceObject = window["wp"]["coreData"];
-;// CONCATENATED MODULE: external ["wp","primitives"]
-const external_wp_primitives_namespaceObject = window["wp"]["primitives"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/external.js
-
-/**
- * WordPress dependencies
- */
-
-const external = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M19.5 4.5h-7V6h4.44l-5.97 5.97 1.06 1.06L18 7.06v4.44h1.5v-7Zm-13 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3H17v3a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h3V5.5h-3Z"
-}));
-/* harmony default export */ const library_external = (external);
-
-;// CONCATENATED MODULE: external ["wp","plugins"]
-const external_wp_plugins_namespaceObject = window["wp"]["plugins"];
-;// CONCATENATED MODULE: external ["wp","url"]
-const external_wp_url_namespaceObject = window["wp"]["url"];
-;// CONCATENATED MODULE: external ["wp","notices"]
-const external_wp_notices_namespaceObject = window["wp"]["notices"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/plugins/copy-content-menu-item/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-function CopyContentMenuItem() {
-  const {
-    createNotice
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_notices_namespaceObject.store);
-  const {
-    getEditedPostAttribute
-  } = (0,external_wp_data_namespaceObject.useSelect)(external_wp_editor_namespaceObject.store);
-  function getText() {
-    return getEditedPostAttribute('content');
-  }
-  function onSuccess() {
-    createNotice('info', (0,external_wp_i18n_namespaceObject.__)('All content copied.'), {
-      isDismissible: true,
-      type: 'snackbar'
-    });
-  }
-  const ref = (0,external_wp_compose_namespaceObject.useCopyToClipboard)(getText, onSuccess);
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.MenuItem, {
-    ref: ref
-  }, (0,external_wp_i18n_namespaceObject.__)('Copy all blocks'));
-}
-
-;// CONCATENATED MODULE: external ["wp","keycodes"]
-const external_wp_keycodes_namespaceObject = window["wp"]["keycodes"];
-// EXTERNAL MODULE: ./node_modules/classnames/index.js
-var classnames = __webpack_require__(5755);
-var classnames_default = /*#__PURE__*/__webpack_require__.n(classnames);
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/check.js
-
-/**
- * WordPress dependencies
- */
-
-const check = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M16.7 7.1l-6.3 8.5-3.3-2.5-.9 1.2 4.5 3.4L17.9 8z"
-}));
-/* harmony default export */ const library_check = (check);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/star-filled.js
-
-/**
- * WordPress dependencies
- */
-
-const starFilled = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M11.776 4.454a.25.25 0 01.448 0l2.069 4.192a.25.25 0 00.188.137l4.626.672a.25.25 0 01.139.426l-3.348 3.263a.25.25 0 00-.072.222l.79 4.607a.25.25 0 01-.362.263l-4.138-2.175a.25.25 0 00-.232 0l-4.138 2.175a.25.25 0 01-.363-.263l.79-4.607a.25.25 0 00-.071-.222L4.754 9.881a.25.25 0 01.139-.426l4.626-.672a.25.25 0 00.188-.137l2.069-4.192z"
-}));
-/* harmony default export */ const star_filled = (starFilled);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/star-empty.js
-
-/**
- * WordPress dependencies
- */
-
-const starEmpty = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  fillRule: "evenodd",
-  d: "M9.706 8.646a.25.25 0 01-.188.137l-4.626.672a.25.25 0 00-.139.427l3.348 3.262a.25.25 0 01.072.222l-.79 4.607a.25.25 0 00.362.264l4.138-2.176a.25.25 0 01.233 0l4.137 2.175a.25.25 0 00.363-.263l-.79-4.607a.25.25 0 01.072-.222l3.347-3.262a.25.25 0 00-.139-.427l-4.626-.672a.25.25 0 01-.188-.137l-2.069-4.192a.25.25 0 00-.448 0L9.706 8.646zM12 7.39l-.948 1.921a1.75 1.75 0 01-1.317.957l-2.12.308 1.534 1.495c.412.402.6.982.503 1.55l-.362 2.11 1.896-.997a1.75 1.75 0 011.629 0l1.895.997-.362-2.11a1.75 1.75 0 01.504-1.55l1.533-1.495-2.12-.308a1.75 1.75 0 01-1.317-.957L12 7.39z",
-  clipRule: "evenodd"
-}));
-/* harmony default export */ const star_empty = (starEmpty);
-
-;// CONCATENATED MODULE: external ["wp","viewport"]
-const external_wp_viewport_namespaceObject = window["wp"]["viewport"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/close-small.js
-
-/**
- * WordPress dependencies
- */
-
-const closeSmall = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M12 13.06l3.712 3.713 1.061-1.06L13.061 12l3.712-3.712-1.06-1.06L12 10.938 8.288 7.227l-1.061 1.06L10.939 12l-3.712 3.712 1.06 1.061L12 13.061z"
-}));
-/* harmony default export */ const close_small = (closeSmall);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/store/actions.js
-/**
- * WordPress dependencies
- */
-
-
-
-/**
- * Set a default complementary area.
- *
- * @param {string} scope Complementary area scope.
- * @param {string} area  Area identifier.
- *
- * @return {Object} Action object.
- */
-const setDefaultComplementaryArea = (scope, area) => ({
-  type: 'SET_DEFAULT_COMPLEMENTARY_AREA',
-  scope,
-  area
-});
-
-/**
- * Enable the complementary area.
- *
- * @param {string} scope Complementary area scope.
- * @param {string} area  Area identifier.
- */
-const enableComplementaryArea = (scope, area) => ({
-  registry,
-  dispatch
-}) => {
-  // Return early if there's no area.
-  if (!area) {
-    return;
-  }
-  const isComplementaryAreaVisible = registry.select(external_wp_preferences_namespaceObject.store).get(scope, 'isComplementaryAreaVisible');
-  if (!isComplementaryAreaVisible) {
-    registry.dispatch(external_wp_preferences_namespaceObject.store).set(scope, 'isComplementaryAreaVisible', true);
-  }
-  dispatch({
-    type: 'ENABLE_COMPLEMENTARY_AREA',
-    scope,
-    area
+  // package-external:@wordpress/deprecated
+  var require_deprecated = __commonJS({
+    "package-external:@wordpress/deprecated"(exports, module) {
+      module.exports = window.wp.deprecated;
+    }
   });
-};
 
-/**
- * Disable the complementary area.
- *
- * @param {string} scope Complementary area scope.
- */
-const disableComplementaryArea = scope => ({
-  registry
-}) => {
-  const isComplementaryAreaVisible = registry.select(external_wp_preferences_namespaceObject.store).get(scope, 'isComplementaryAreaVisible');
-  if (isComplementaryAreaVisible) {
-    registry.dispatch(external_wp_preferences_namespaceObject.store).set(scope, 'isComplementaryAreaVisible', false);
-  }
-};
-
-/**
- * Pins an item.
- *
- * @param {string} scope Item scope.
- * @param {string} item  Item identifier.
- *
- * @return {Object} Action object.
- */
-const pinItem = (scope, item) => ({
-  registry
-}) => {
-  // Return early if there's no item.
-  if (!item) {
-    return;
-  }
-  const pinnedItems = registry.select(external_wp_preferences_namespaceObject.store).get(scope, 'pinnedItems');
-
-  // The item is already pinned, there's nothing to do.
-  if (pinnedItems?.[item] === true) {
-    return;
-  }
-  registry.dispatch(external_wp_preferences_namespaceObject.store).set(scope, 'pinnedItems', {
-    ...pinnedItems,
-    [item]: true
+  // package-external:@wordpress/element
+  var require_element = __commonJS({
+    "package-external:@wordpress/element"(exports, module) {
+      module.exports = window.wp.element;
+    }
   });
-};
 
-/**
- * Unpins an item.
- *
- * @param {string} scope Item scope.
- * @param {string} item  Item identifier.
- */
-const unpinItem = (scope, item) => ({
-  registry
-}) => {
-  // Return early if there's no item.
-  if (!item) {
-    return;
-  }
-  const pinnedItems = registry.select(external_wp_preferences_namespaceObject.store).get(scope, 'pinnedItems');
-  registry.dispatch(external_wp_preferences_namespaceObject.store).set(scope, 'pinnedItems', {
-    ...pinnedItems,
-    [item]: false
+  // package-external:@wordpress/data
+  var require_data = __commonJS({
+    "package-external:@wordpress/data"(exports, module) {
+      module.exports = window.wp.data;
+    }
   });
-};
 
-/**
- * Returns an action object used in signalling that a feature should be toggled.
- *
- * @param {string} scope       The feature scope (e.g. core/edit-post).
- * @param {string} featureName The feature name.
- */
-function toggleFeature(scope, featureName) {
-  return function ({
-    registry
-  }) {
-    external_wp_deprecated_default()(`dispatch( 'core/interface' ).toggleFeature`, {
-      since: '6.0',
-      alternative: `dispatch( 'core/preferences' ).toggle`
-    });
-    registry.dispatch(external_wp_preferences_namespaceObject.store).toggle(scope, featureName);
-  };
-}
-
-/**
- * Returns an action object used in signalling that a feature should be set to
- * a true or false value
- *
- * @param {string}  scope       The feature scope (e.g. core/edit-post).
- * @param {string}  featureName The feature name.
- * @param {boolean} value       The value to set.
- *
- * @return {Object} Action object.
- */
-function setFeatureValue(scope, featureName, value) {
-  return function ({
-    registry
-  }) {
-    external_wp_deprecated_default()(`dispatch( 'core/interface' ).setFeatureValue`, {
-      since: '6.0',
-      alternative: `dispatch( 'core/preferences' ).set`
-    });
-    registry.dispatch(external_wp_preferences_namespaceObject.store).set(scope, featureName, !!value);
-  };
-}
-
-/**
- * Returns an action object used in signalling that defaults should be set for features.
- *
- * @param {string}                  scope    The feature scope (e.g. core/edit-post).
- * @param {Object<string, boolean>} defaults A key/value map of feature names to values.
- *
- * @return {Object} Action object.
- */
-function setFeatureDefaults(scope, defaults) {
-  return function ({
-    registry
-  }) {
-    external_wp_deprecated_default()(`dispatch( 'core/interface' ).setFeatureDefaults`, {
-      since: '6.0',
-      alternative: `dispatch( 'core/preferences' ).setDefaults`
-    });
-    registry.dispatch(external_wp_preferences_namespaceObject.store).setDefaults(scope, defaults);
-  };
-}
-
-/**
- * Returns an action object used in signalling that the user opened a modal.
- *
- * @param {string} name A string that uniquely identifies the modal.
- *
- * @return {Object} Action object.
- */
-function openModal(name) {
-  return {
-    type: 'OPEN_MODAL',
-    name
-  };
-}
-
-/**
- * Returns an action object signalling that the user closed a modal.
- *
- * @return {Object} Action object.
- */
-function closeModal() {
-  return {
-    type: 'CLOSE_MODAL'
-  };
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/store/selectors.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-/**
- * Returns the complementary area that is active in a given scope.
- *
- * @param {Object} state Global application state.
- * @param {string} scope Item scope.
- *
- * @return {string | null | undefined} The complementary area that is active in the given scope.
- */
-const getActiveComplementaryArea = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => (state, scope) => {
-  const isComplementaryAreaVisible = select(external_wp_preferences_namespaceObject.store).get(scope, 'isComplementaryAreaVisible');
-
-  // Return `undefined` to indicate that the user has never toggled
-  // visibility, this is the vanilla default. Other code relies on this
-  // nuance in the return value.
-  if (isComplementaryAreaVisible === undefined) {
-    return undefined;
-  }
-
-  // Return `null` to indicate the user hid the complementary area.
-  if (isComplementaryAreaVisible === false) {
-    return null;
-  }
-  return state?.complementaryAreas?.[scope];
-});
-const isComplementaryAreaLoading = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => (state, scope) => {
-  const isVisible = select(external_wp_preferences_namespaceObject.store).get(scope, 'isComplementaryAreaVisible');
-  const identifier = state?.complementaryAreas?.[scope];
-  return isVisible && identifier === undefined;
-});
-
-/**
- * Returns a boolean indicating if an item is pinned or not.
- *
- * @param {Object} state Global application state.
- * @param {string} scope Scope.
- * @param {string} item  Item to check.
- *
- * @return {boolean} True if the item is pinned and false otherwise.
- */
-const isItemPinned = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => (state, scope, item) => {
-  var _pinnedItems$item;
-  const pinnedItems = select(external_wp_preferences_namespaceObject.store).get(scope, 'pinnedItems');
-  return (_pinnedItems$item = pinnedItems?.[item]) !== null && _pinnedItems$item !== void 0 ? _pinnedItems$item : true;
-});
-
-/**
- * Returns a boolean indicating whether a feature is active for a particular
- * scope.
- *
- * @param {Object} state       The store state.
- * @param {string} scope       The scope of the feature (e.g. core/edit-post).
- * @param {string} featureName The name of the feature.
- *
- * @return {boolean} Is the feature enabled?
- */
-const isFeatureActive = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => (state, scope, featureName) => {
-  external_wp_deprecated_default()(`select( 'core/interface' ).isFeatureActive( scope, featureName )`, {
-    since: '6.0',
-    alternative: `select( 'core/preferences' ).get( scope, featureName )`
+  // package-external:@wordpress/preferences
+  var require_preferences = __commonJS({
+    "package-external:@wordpress/preferences"(exports, module) {
+      module.exports = window.wp.preferences;
+    }
   });
-  return !!select(external_wp_preferences_namespaceObject.store).get(scope, featureName);
-});
 
-/**
- * Returns true if a modal is active, or false otherwise.
- *
- * @param {Object} state     Global application state.
- * @param {string} modalName A string that uniquely identifies the modal.
- *
- * @return {boolean} Whether the modal is active.
- */
-function isModalActive(state, modalName) {
-  return state.activeModal === modalName;
-}
+  // package-external:@wordpress/widgets
+  var require_widgets = __commonJS({
+    "package-external:@wordpress/widgets"(exports, module) {
+      module.exports = window.wp.widgets;
+    }
+  });
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/store/reducer.js
-/**
- * WordPress dependencies
- */
+  // package-external:@wordpress/editor
+  var require_editor = __commonJS({
+    "package-external:@wordpress/editor"(exports, module) {
+      module.exports = window.wp.editor;
+    }
+  });
 
-function complementaryAreas(state = {}, action) {
-  switch (action.type) {
-    case 'SET_DEFAULT_COMPLEMENTARY_AREA':
-      {
-        const {
-          scope,
-          area
-        } = action;
+  // package-external:@wordpress/core-data
+  var require_core_data = __commonJS({
+    "package-external:@wordpress/core-data"(exports, module) {
+      module.exports = window.wp.coreData;
+    }
+  });
 
-        // If there's already an area, don't overwrite it.
-        if (state[scope]) {
-          return state;
+  // package-external:@wordpress/api-fetch
+  var require_api_fetch = __commonJS({
+    "package-external:@wordpress/api-fetch"(exports, module) {
+      module.exports = window.wp.apiFetch;
+    }
+  });
+
+  // package-external:@wordpress/i18n
+  var require_i18n = __commonJS({
+    "package-external:@wordpress/i18n"(exports, module) {
+      module.exports = window.wp.i18n;
+    }
+  });
+
+  // vendor-external:react
+  var require_react = __commonJS({
+    "vendor-external:react"(exports, module) {
+      module.exports = window.React;
+    }
+  });
+
+  // vendor-external:react/jsx-runtime
+  var require_jsx_runtime = __commonJS({
+    "vendor-external:react/jsx-runtime"(exports, module) {
+      module.exports = window.ReactJSXRuntime;
+    }
+  });
+
+  // vendor-external:react-dom
+  var require_react_dom = __commonJS({
+    "vendor-external:react-dom"(exports, module) {
+      module.exports = window.ReactDOM;
+    }
+  });
+
+  // package-external:@wordpress/primitives
+  var require_primitives = __commonJS({
+    "package-external:@wordpress/primitives"(exports, module) {
+      module.exports = window.wp.primitives;
+    }
+  });
+
+  // node_modules/.store/use-sync-external-store@1.7.0-jHNF5n8408rkWhZ5NHKclA/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.development.js
+  var require_use_sync_external_store_shim_development = __commonJS({
+    "node_modules/.store/use-sync-external-store@1.7.0-jHNF5n8408rkWhZ5NHKclA/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.development.js"(exports) {
+      "use strict";
+      (function() {
+        function is(x, y) {
+          return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
         }
-        return {
-          ...state,
-          [scope]: area
-        };
-      }
-    case 'ENABLE_COMPLEMENTARY_AREA':
-      {
-        const {
-          scope,
-          area
-        } = action;
-        return {
-          ...state,
-          [scope]: area
-        };
-      }
-  }
-  return state;
-}
+        function useSyncExternalStore$2(subscribe, getSnapshot) {
+          didWarnOld18Alpha || void 0 === React49.startTransition || (didWarnOld18Alpha = true, console.error(
+            "You are using an outdated, pre-release alpha of React 18 that does not support useSyncExternalStore. The use-sync-external-store shim will not work correctly. Upgrade to a newer pre-release."
+          ));
+          var value = getSnapshot();
+          if (!didWarnUncachedGetSnapshot) {
+            var cachedValue = getSnapshot();
+            objectIs(value, cachedValue) || (console.error(
+              "The result of getSnapshot should be cached to avoid an infinite loop"
+            ), didWarnUncachedGetSnapshot = true);
+          }
+          cachedValue = useState16({
+            inst: { value, getSnapshot }
+          });
+          var inst = cachedValue[0].inst, forceUpdate = cachedValue[1];
+          useLayoutEffect4(
+            function() {
+              inst.value = value;
+              inst.getSnapshot = getSnapshot;
+              checkIfSnapshotChanged(inst) && forceUpdate({ inst });
+            },
+            [subscribe, value, getSnapshot]
+          );
+          useEffect17(
+            function() {
+              checkIfSnapshotChanged(inst) && forceUpdate({ inst });
+              return subscribe(function() {
+                checkIfSnapshotChanged(inst) && forceUpdate({ inst });
+              });
+            },
+            [subscribe]
+          );
+          useDebugValue2(value);
+          return value;
+        }
+        function checkIfSnapshotChanged(inst) {
+          var latestGetSnapshot = inst.getSnapshot;
+          inst = inst.value;
+          try {
+            var nextValue = latestGetSnapshot();
+            return !objectIs(inst, nextValue);
+          } catch (error) {
+            return true;
+          }
+        }
+        function useSyncExternalStore$1(subscribe, getSnapshot) {
+          return getSnapshot();
+        }
+        "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
+        var React49 = require_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState16 = React49.useState, useEffect17 = React49.useEffect, useLayoutEffect4 = React49.useLayoutEffect, useDebugValue2 = React49.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+        exports.useSyncExternalStore = void 0 !== React49.useSyncExternalStore ? React49.useSyncExternalStore : shim;
+        "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
+      })();
+    }
+  });
 
-/**
- * Reducer for storing the name of the open modal, or null if no modal is open.
- *
- * @param {Object} state  Previous state.
- * @param {Object} action Action object containing the `name` of the modal
- *
- * @return {Object} Updated state
- */
-function activeModal(state = null, action) {
-  switch (action.type) {
-    case 'OPEN_MODAL':
-      return action.name;
-    case 'CLOSE_MODAL':
-      return null;
-  }
-  return state;
-}
-/* harmony default export */ const reducer = ((0,external_wp_data_namespaceObject.combineReducers)({
-  complementaryAreas,
-  activeModal
-}));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/store/constants.js
-/**
- * The identifier for the data store.
- *
- * @type {string}
- */
-const STORE_NAME = 'core/interface';
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/store/index.js
-/**
- * WordPress dependencies
- */
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-
-/**
- * Store definition for the interface namespace.
- *
- * @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
- *
- * @type {Object}
- */
-const store = (0,external_wp_data_namespaceObject.createReduxStore)(STORE_NAME, {
-  reducer: reducer,
-  actions: actions_namespaceObject,
-  selectors: selectors_namespaceObject
-});
-
-// Once we build a more generic persistence plugin that works across types of stores
-// we'd be able to replace this with a register call.
-(0,external_wp_data_namespaceObject.register)(store);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/components/complementary-area-context/index.js
-/**
- * WordPress dependencies
- */
-
-/* harmony default export */ const complementary_area_context = ((0,external_wp_plugins_namespaceObject.withPluginContext)((context, ownProps) => {
-  return {
-    icon: ownProps.icon || context.icon,
-    identifier: ownProps.identifier || `${context.name}/${ownProps.name}`
-  };
-}));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/components/complementary-area-toggle/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-/**
- * Internal dependencies
- */
-
-
-function ComplementaryAreaToggle({
-  as = external_wp_components_namespaceObject.Button,
-  scope,
-  identifier,
-  icon,
-  selectedIcon,
-  name,
-  ...props
-}) {
-  const ComponentToUse = as;
-  const isSelected = (0,external_wp_data_namespaceObject.useSelect)(select => select(store).getActiveComplementaryArea(scope) === identifier, [identifier, scope]);
-  const {
-    enableComplementaryArea,
-    disableComplementaryArea
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store);
-  return (0,external_React_namespaceObject.createElement)(ComponentToUse, {
-    icon: selectedIcon && isSelected ? selectedIcon : icon,
-    "aria-controls": identifier.replace('/', ':'),
-    onClick: () => {
-      if (isSelected) {
-        disableComplementaryArea(scope);
+  // node_modules/.store/use-sync-external-store@1.7.0-jHNF5n8408rkWhZ5NHKclA/node_modules/use-sync-external-store/shim/index.js
+  var require_shim = __commonJS({
+    "node_modules/.store/use-sync-external-store@1.7.0-jHNF5n8408rkWhZ5NHKclA/node_modules/use-sync-external-store/shim/index.js"(exports, module) {
+      "use strict";
+      if (false) {
+        module.exports = null;
       } else {
-        enableComplementaryArea(scope, identifier);
+        module.exports = require_use_sync_external_store_shim_development();
       }
-    },
-    ...props
-  });
-}
-/* harmony default export */ const complementary_area_toggle = (complementary_area_context(ComplementaryAreaToggle));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/components/complementary-area-header/index.js
-
-/**
- * External dependencies
- */
-
-
-/**
- * WordPress dependencies
- */
-
-
-/**
- * Internal dependencies
- */
-
-const ComplementaryAreaHeader = ({
-  smallScreenTitle,
-  children,
-  className,
-  toggleButtonProps
-}) => {
-  const toggleButton = (0,external_React_namespaceObject.createElement)(complementary_area_toggle, {
-    icon: close_small,
-    ...toggleButtonProps
-  });
-  return (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)("div", {
-    className: "components-panel__header interface-complementary-area-header__small"
-  }, smallScreenTitle && (0,external_React_namespaceObject.createElement)("span", {
-    className: "interface-complementary-area-header__small-title"
-  }, smallScreenTitle), toggleButton), (0,external_React_namespaceObject.createElement)("div", {
-    className: classnames_default()('components-panel__header', 'interface-complementary-area-header', className),
-    tabIndex: -1
-  }, children, toggleButton));
-};
-/* harmony default export */ const complementary_area_header = (ComplementaryAreaHeader);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/components/action-item/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-const noop = () => {};
-function ActionItemSlot({
-  name,
-  as: Component = external_wp_components_namespaceObject.ButtonGroup,
-  fillProps = {},
-  bubblesVirtually,
-  ...props
-}) {
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Slot, {
-    name: name,
-    bubblesVirtually: bubblesVirtually,
-    fillProps: fillProps
-  }, fills => {
-    if (!external_wp_element_namespaceObject.Children.toArray(fills).length) {
-      return null;
     }
-
-    // Special handling exists for backward compatibility.
-    // It ensures that menu items created by plugin authors aren't
-    // duplicated with automatically injected menu items coming
-    // from pinnable plugin sidebars.
-    // @see https://github.com/WordPress/gutenberg/issues/14457
-    const initializedByPlugins = [];
-    external_wp_element_namespaceObject.Children.forEach(fills, ({
-      props: {
-        __unstableExplicitMenuItem,
-        __unstableTarget
-      }
-    }) => {
-      if (__unstableTarget && __unstableExplicitMenuItem) {
-        initializedByPlugins.push(__unstableTarget);
-      }
-    });
-    const children = external_wp_element_namespaceObject.Children.map(fills, child => {
-      if (!child.props.__unstableExplicitMenuItem && initializedByPlugins.includes(child.props.__unstableTarget)) {
-        return null;
-      }
-      return child;
-    });
-    return (0,external_React_namespaceObject.createElement)(Component, {
-      ...props
-    }, children);
   });
-}
-function ActionItem({
-  name,
-  as: Component = external_wp_components_namespaceObject.Button,
-  onClick,
-  ...props
-}) {
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Fill, {
-    name: name
-  }, ({
-    onClick: fpOnClick
-  }) => {
-    return (0,external_React_namespaceObject.createElement)(Component, {
-      onClick: onClick || fpOnClick ? (...args) => {
-        (onClick || noop)(...args);
-        (fpOnClick || noop)(...args);
-      } : undefined,
-      ...props
-    });
-  });
-}
-ActionItem.Slot = ActionItemSlot;
-/* harmony default export */ const action_item = (ActionItem);
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/components/complementary-area-more-menu-item/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-/**
- * Internal dependencies
- */
-
-
-const PluginsMenuItem = ({
-  // Menu item is marked with unstable prop for backward compatibility.
-  // They are removed so they don't leak to DOM elements.
-  // @see https://github.com/WordPress/gutenberg/issues/14457
-  __unstableExplicitMenuItem,
-  __unstableTarget,
-  ...restProps
-}) => (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.MenuItem, {
-  ...restProps
-});
-function ComplementaryAreaMoreMenuItem({
-  scope,
-  target,
-  __unstableExplicitMenuItem,
-  ...props
-}) {
-  return (0,external_React_namespaceObject.createElement)(complementary_area_toggle, {
-    as: toggleProps => {
-      return (0,external_React_namespaceObject.createElement)(action_item, {
-        __unstableExplicitMenuItem: __unstableExplicitMenuItem,
-        __unstableTarget: `${scope}/${target}`,
-        as: PluginsMenuItem,
-        name: `${scope}/plugin-more-menu`,
-        ...toggleProps
-      });
-    },
-    role: "menuitemcheckbox",
-    selectedIcon: library_check,
-    name: target,
-    scope: scope,
-    ...props
-  });
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/components/pinned-items/index.js
-
-/**
- * External dependencies
- */
-
-
-/**
- * WordPress dependencies
- */
-
-function PinnedItems({
-  scope,
-  ...props
-}) {
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Fill, {
-    name: `PinnedItems/${scope}`,
-    ...props
-  });
-}
-function PinnedItemsSlot({
-  scope,
-  className,
-  ...props
-}) {
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Slot, {
-    name: `PinnedItems/${scope}`,
-    ...props
-  }, fills => fills?.length > 0 && (0,external_React_namespaceObject.createElement)("div", {
-    className: classnames_default()(className, 'interface-pinned-items')
-  }, fills));
-}
-PinnedItems.Slot = PinnedItemsSlot;
-/* harmony default export */ const pinned_items = (PinnedItems);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/components/complementary-area/index.js
-
-/**
- * External dependencies
- */
-
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-
-
-function ComplementaryAreaSlot({
-  scope,
-  ...props
-}) {
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Slot, {
-    name: `ComplementaryArea/${scope}`,
-    ...props
-  });
-}
-function ComplementaryAreaFill({
-  scope,
-  children,
-  className,
-  id
-}) {
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Fill, {
-    name: `ComplementaryArea/${scope}`
-  }, (0,external_React_namespaceObject.createElement)("div", {
-    id: id,
-    className: className
-  }, children));
-}
-function useAdjustComplementaryListener(scope, identifier, activeArea, isActive, isSmall) {
-  const previousIsSmall = (0,external_wp_element_namespaceObject.useRef)(false);
-  const shouldOpenWhenNotSmall = (0,external_wp_element_namespaceObject.useRef)(false);
-  const {
-    enableComplementaryArea,
-    disableComplementaryArea
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store);
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    // If the complementary area is active and the editor is switching from
-    // a big to a small window size.
-    if (isActive && isSmall && !previousIsSmall.current) {
-      disableComplementaryArea(scope);
-      // Flag the complementary area to be reopened when the window size
-      // goes from small to big.
-      shouldOpenWhenNotSmall.current = true;
-    } else if (
-    // If there is a flag indicating the complementary area should be
-    // enabled when we go from small to big window size and we are going
-    // from a small to big window size.
-    shouldOpenWhenNotSmall.current && !isSmall && previousIsSmall.current) {
-      // Remove the flag indicating the complementary area should be
-      // enabled.
-      shouldOpenWhenNotSmall.current = false;
-      enableComplementaryArea(scope, identifier);
-    } else if (
-    // If the flag is indicating the current complementary should be
-    // reopened but another complementary area becomes active, remove
-    // the flag.
-    shouldOpenWhenNotSmall.current && activeArea && activeArea !== identifier) {
-      shouldOpenWhenNotSmall.current = false;
+  // node_modules/.store/use-sync-external-store@1.7.0-jHNF5n8408rkWhZ5NHKclA/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim/with-selector.development.js
+  var require_with_selector_development = __commonJS({
+    "node_modules/.store/use-sync-external-store@1.7.0-jHNF5n8408rkWhZ5NHKclA/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim/with-selector.development.js"(exports) {
+      "use strict";
+      (function() {
+        function is(x, y) {
+          return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
+        }
+        "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
+        var React49 = require_react(), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore3 = shim.useSyncExternalStore, useRef23 = React49.useRef, useEffect17 = React49.useEffect, useMemo17 = React49.useMemo, useDebugValue2 = React49.useDebugValue;
+        exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector, isEqual) {
+          var instRef = useRef23(null);
+          if (null === instRef.current) {
+            var inst = { hasValue: false, value: null };
+            instRef.current = inst;
+          } else inst = instRef.current;
+          instRef = useMemo17(
+            function() {
+              function memoizedSelector(nextSnapshot) {
+                if (!hasMemo) {
+                  hasMemo = true;
+                  memoizedSnapshot = nextSnapshot;
+                  nextSnapshot = selector(nextSnapshot);
+                  if (void 0 !== isEqual && inst.hasValue) {
+                    var currentSelection = inst.value;
+                    if (isEqual(currentSelection, nextSnapshot))
+                      return memoizedSelection = currentSelection;
+                  }
+                  return memoizedSelection = nextSnapshot;
+                }
+                currentSelection = memoizedSelection;
+                if (objectIs(memoizedSnapshot, nextSnapshot))
+                  return currentSelection;
+                var nextSelection = selector(nextSnapshot);
+                if (void 0 !== isEqual && isEqual(currentSelection, nextSelection))
+                  return memoizedSnapshot = nextSnapshot, currentSelection;
+                memoizedSnapshot = nextSnapshot;
+                return memoizedSelection = nextSelection;
+              }
+              var hasMemo = false, memoizedSnapshot, memoizedSelection, maybeGetServerSnapshot = void 0 === getServerSnapshot ? null : getServerSnapshot;
+              return [
+                function() {
+                  return memoizedSelector(getSnapshot());
+                },
+                null === maybeGetServerSnapshot ? void 0 : function() {
+                  return memoizedSelector(maybeGetServerSnapshot());
+                }
+              ];
+            },
+            [getSnapshot, getServerSnapshot, selector, isEqual]
+          );
+          var value = useSyncExternalStore3(subscribe, instRef[0], instRef[1]);
+          useEffect17(
+            function() {
+              inst.hasValue = true;
+              inst.value = value;
+            },
+            [value]
+          );
+          useDebugValue2(value);
+          return value;
+        };
+        "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
+      })();
     }
-    if (isSmall !== previousIsSmall.current) {
-      previousIsSmall.current = isSmall;
+  });
+
+  // node_modules/.store/use-sync-external-store@1.7.0-jHNF5n8408rkWhZ5NHKclA/node_modules/use-sync-external-store/shim/with-selector.js
+  var require_with_selector = __commonJS({
+    "node_modules/.store/use-sync-external-store@1.7.0-jHNF5n8408rkWhZ5NHKclA/node_modules/use-sync-external-store/shim/with-selector.js"(exports, module) {
+      "use strict";
+      if (false) {
+        module.exports = null;
+      } else {
+        module.exports = require_with_selector_development();
+      }
     }
-  }, [isActive, isSmall, scope, identifier, activeArea, disableComplementaryArea, enableComplementaryArea]);
-}
-function ComplementaryArea({
-  children,
-  className,
-  closeLabel = (0,external_wp_i18n_namespaceObject.__)('Close plugin'),
-  identifier,
-  header,
-  headerClassName,
-  icon,
-  isPinnable = true,
-  panelClassName,
-  scope,
-  name,
-  smallScreenTitle,
-  title,
-  toggleShortcut,
-  isActiveByDefault
-}) {
-  const {
-    isLoading,
-    isActive,
-    isPinned,
-    activeArea,
-    isSmall,
-    isLarge,
-    showIconLabels
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      getActiveComplementaryArea,
-      isComplementaryAreaLoading,
-      isItemPinned
-    } = select(store);
-    const {
-      get
-    } = select(external_wp_preferences_namespaceObject.store);
-    const _activeArea = getActiveComplementaryArea(scope);
+  });
+
+  // package-external:@wordpress/compose
+  var require_compose = __commonJS({
+    "package-external:@wordpress/compose"(exports, module) {
+      module.exports = window.wp.compose;
+    }
+  });
+
+  // package-external:@wordpress/theme
+  var require_theme = __commonJS({
+    "package-external:@wordpress/theme"(exports, module) {
+      module.exports = window.wp.theme;
+    }
+  });
+
+  // package-external:@wordpress/private-apis
+  var require_private_apis = __commonJS({
+    "package-external:@wordpress/private-apis"(exports, module) {
+      module.exports = window.wp.privateApis;
+    }
+  });
+
+  // package-external:@wordpress/components
+  var require_components = __commonJS({
+    "package-external:@wordpress/components"(exports, module) {
+      module.exports = window.wp.components;
+    }
+  });
+
+  // package-external:@wordpress/block-editor
+  var require_block_editor = __commonJS({
+    "package-external:@wordpress/block-editor"(exports, module) {
+      module.exports = window.wp.blockEditor;
+    }
+  });
+
+  // package-external:@wordpress/style-engine
+  var require_style_engine = __commonJS({
+    "package-external:@wordpress/style-engine"(exports, module) {
+      module.exports = window.wp.styleEngine;
+    }
+  });
+
+  // package-external:@wordpress/plugins
+  var require_plugins = __commonJS({
+    "package-external:@wordpress/plugins"(exports, module) {
+      module.exports = window.wp.plugins;
+    }
+  });
+
+  // package-external:@wordpress/notices
+  var require_notices = __commonJS({
+    "package-external:@wordpress/notices"(exports, module) {
+      module.exports = window.wp.notices;
+    }
+  });
+
+  // package-external:@wordpress/commands
+  var require_commands = __commonJS({
+    "package-external:@wordpress/commands"(exports, module) {
+      module.exports = window.wp.commands;
+    }
+  });
+
+  // package-external:@wordpress/url
+  var require_url = __commonJS({
+    "package-external:@wordpress/url"(exports, module) {
+      module.exports = window.wp.url;
+    }
+  });
+
+  // package-external:@wordpress/html-entities
+  var require_html_entities = __commonJS({
+    "package-external:@wordpress/html-entities"(exports, module) {
+      module.exports = window.wp.htmlEntities;
+    }
+  });
+
+  // package-external:@wordpress/keyboard-shortcuts
+  var require_keyboard_shortcuts = __commonJS({
+    "package-external:@wordpress/keyboard-shortcuts"(exports, module) {
+      module.exports = window.wp.keyboardShortcuts;
+    }
+  });
+
+  // package-external:@wordpress/hooks
+  var require_hooks = __commonJS({
+    "package-external:@wordpress/hooks"(exports, module) {
+      module.exports = window.wp.hooks;
+    }
+  });
+
+  // package-external:@wordpress/keycodes
+  var require_keycodes = __commonJS({
+    "package-external:@wordpress/keycodes"(exports, module) {
+      module.exports = window.wp.keycodes;
+    }
+  });
+
+  // packages/edit-post/build-module/index.mjs
+  var index_exports = {};
+  __export(index_exports, {
+    PluginBlockSettingsMenuItem: () => PluginBlockSettingsMenuItem,
+    PluginDocumentSettingPanel: () => PluginDocumentSettingPanel,
+    PluginMoreMenuItem: () => PluginMoreMenuItem,
+    PluginPostPublishPanel: () => PluginPostPublishPanel,
+    PluginPostStatusInfo: () => PluginPostStatusInfo,
+    PluginPrePublishPanel: () => PluginPrePublishPanel,
+    PluginSidebar: () => PluginSidebar,
+    PluginSidebarMoreMenuItem: () => PluginSidebarMoreMenuItem,
+    __experimentalFullscreenModeClose: () => fullscreen_mode_close_default,
+    __experimentalMainDashboardButton: () => __experimentalMainDashboardButton,
+    __experimentalPluginPostExcerpt: () => __experimentalPluginPostExcerpt,
+    initializeEditor: () => initializeEditor,
+    reinitializeEditor: () => reinitializeEditor,
+    store: () => store
+  });
+  var import_blocks2 = __toESM(require_blocks(), 1);
+  var import_block_library = __toESM(require_block_library(), 1);
+  var import_deprecated4 = __toESM(require_deprecated(), 1);
+  var import_element30 = __toESM(require_element(), 1);
+  var import_data27 = __toESM(require_data(), 1);
+  var import_preferences11 = __toESM(require_preferences(), 1);
+  var import_widgets = __toESM(require_widgets(), 1);
+  var import_editor21 = __toESM(require_editor(), 1);
+  var import_core_data10 = __toESM(require_core_data(), 1);
+  var import_api_fetch2 = __toESM(require_api_fetch(), 1);
+
+  // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
+  function r(e) {
+    var t, f, n = "";
+    if ("string" == typeof e || "number" == typeof e) n += e;
+    else if ("object" == typeof e) if (Array.isArray(e)) {
+      var o = e.length;
+      for (t = 0; t < o; t++) e[t] && (f = r(e[t])) && (n && (n += " "), n += f);
+    } else for (f in e) e[f] && (n && (n += " "), n += f);
+    return n;
+  }
+  function clsx() {
+    for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
+    return n;
+  }
+  var clsx_default = clsx;
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/useRenderElement.mjs
+  var React4 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useRefWithInit.mjs
+  var React = __toESM(require_react(), 1);
+  var UNINITIALIZED = {};
+  function useRefWithInit(init, initArg) {
+    const ref = React.useRef(UNINITIALIZED);
+    if (ref.current === UNINITIALIZED) {
+      ref.current = init(initArg);
+    }
+    return ref;
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useMergedRefs.mjs
+  function useMergedRefs(a, b, c, d) {
+    const forkRef = useRefWithInit(createForkRef).current;
+    if (didChange(forkRef, a, b, c, d)) {
+      update(forkRef, [a, b, c, d]);
+    }
+    return forkRef.callback;
+  }
+  function useMergedRefsN(refs) {
+    const forkRef = useRefWithInit(createForkRef).current;
+    if (didChangeN(forkRef, refs)) {
+      update(forkRef, refs);
+    }
+    return forkRef.callback;
+  }
+  function createForkRef() {
     return {
-      isLoading: isComplementaryAreaLoading(scope),
-      isActive: _activeArea === identifier,
-      isPinned: isItemPinned(scope, identifier),
-      activeArea: _activeArea,
-      isSmall: select(external_wp_viewport_namespaceObject.store).isViewportMatch('< medium'),
-      isLarge: select(external_wp_viewport_namespaceObject.store).isViewportMatch('large'),
-      showIconLabels: get('core', 'showIconLabels')
+      callback: null,
+      cleanup: null,
+      refs: []
     };
-  }, [identifier, scope]);
-  useAdjustComplementaryListener(scope, identifier, activeArea, isActive, isSmall);
-  const {
-    enableComplementaryArea,
-    disableComplementaryArea,
-    pinItem,
-    unpinItem
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store);
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    // Set initial visibility: For large screens, enable if it's active by
-    // default. For small screens, always initially disable.
-    if (isActiveByDefault && activeArea === undefined && !isSmall) {
-      enableComplementaryArea(scope, identifier);
-    } else if (activeArea === undefined && isSmall) {
-      disableComplementaryArea(scope, identifier);
-    }
-  }, [activeArea, isActiveByDefault, scope, identifier, isSmall, enableComplementaryArea, disableComplementaryArea]);
-  return (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, isPinnable && (0,external_React_namespaceObject.createElement)(pinned_items, {
-    scope: scope
-  }, isPinned && (0,external_React_namespaceObject.createElement)(complementary_area_toggle, {
-    scope: scope,
-    identifier: identifier,
-    isPressed: isActive && (!showIconLabels || isLarge),
-    "aria-expanded": isActive,
-    "aria-disabled": isLoading,
-    label: title,
-    icon: showIconLabels ? library_check : icon,
-    showTooltip: !showIconLabels,
-    variant: showIconLabels ? 'tertiary' : undefined,
-    size: "compact"
-  })), name && isPinnable && (0,external_React_namespaceObject.createElement)(ComplementaryAreaMoreMenuItem, {
-    target: name,
-    scope: scope,
-    icon: icon
-  }, title), isActive && (0,external_React_namespaceObject.createElement)(ComplementaryAreaFill, {
-    className: classnames_default()('interface-complementary-area', className),
-    scope: scope,
-    id: identifier.replace('/', ':')
-  }, (0,external_React_namespaceObject.createElement)(complementary_area_header, {
-    className: headerClassName,
-    closeLabel: closeLabel,
-    onClose: () => disableComplementaryArea(scope),
-    smallScreenTitle: smallScreenTitle,
-    toggleButtonProps: {
-      label: closeLabel,
-      shortcut: toggleShortcut,
-      scope,
-      identifier
-    }
-  }, header || (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)("strong", null, title), isPinnable && (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-    className: "interface-complementary-area__pin-unpin-item",
-    icon: isPinned ? star_filled : star_empty,
-    label: isPinned ? (0,external_wp_i18n_namespaceObject.__)('Unpin from toolbar') : (0,external_wp_i18n_namespaceObject.__)('Pin to toolbar'),
-    onClick: () => (isPinned ? unpinItem : pinItem)(scope, identifier),
-    isPressed: isPinned,
-    "aria-expanded": isPinned
-  }))), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Panel, {
-    className: panelClassName
-  }, children)));
-}
-const ComplementaryAreaWrapped = complementary_area_context(ComplementaryArea);
-ComplementaryAreaWrapped.Slot = ComplementaryAreaSlot;
-/* harmony default export */ const complementary_area = (ComplementaryAreaWrapped);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/components/fullscreen-mode/index.js
-/**
- * WordPress dependencies
- */
-
-const FullscreenMode = ({
-  isActive
-}) => {
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    let isSticky = false;
-    // `is-fullscreen-mode` is set in PHP as a body class by Gutenberg, and this causes
-    // `sticky-menu` to be applied by WordPress and prevents the admin menu being scrolled
-    // even if `is-fullscreen-mode` is then removed. Let's remove `sticky-menu` here as
-    // a consequence of the FullscreenMode setup.
-    if (document.body.classList.contains('sticky-menu')) {
-      isSticky = true;
-      document.body.classList.remove('sticky-menu');
-    }
-    return () => {
-      if (isSticky) {
-        document.body.classList.add('sticky-menu');
-      }
-    };
-  }, []);
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    if (isActive) {
-      document.body.classList.add('is-fullscreen-mode');
-    } else {
-      document.body.classList.remove('is-fullscreen-mode');
-    }
-    return () => {
-      if (isActive) {
-        document.body.classList.remove('is-fullscreen-mode');
-      }
-    };
-  }, [isActive]);
-  return null;
-};
-/* harmony default export */ const fullscreen_mode = (FullscreenMode);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/components/navigable-region/index.js
-
-/**
- * External dependencies
- */
-
-function NavigableRegion({
-  children,
-  className,
-  ariaLabel,
-  as: Tag = 'div',
-  ...props
-}) {
-  return (0,external_React_namespaceObject.createElement)(Tag, {
-    className: classnames_default()('interface-navigable-region', className),
-    "aria-label": ariaLabel,
-    role: "region",
-    tabIndex: "-1",
-    ...props
-  }, children);
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/components/interface-skeleton/index.js
-
-/**
- * External dependencies
- */
-
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-function useHTMLClass(className) {
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    const element = document && document.querySelector(`html:not(.${className})`);
-    if (!element) {
+  }
+  function didChange(forkRef, a, b, c, d) {
+    return forkRef.refs[0] !== a || forkRef.refs[1] !== b || forkRef.refs[2] !== c || forkRef.refs[3] !== d;
+  }
+  function didChangeN(forkRef, newRefs) {
+    return forkRef.refs.length !== newRefs.length || forkRef.refs.some((ref, index2) => ref !== newRefs[index2]);
+  }
+  function update(forkRef, refs) {
+    forkRef.refs = refs;
+    if (refs.every((ref) => ref == null)) {
+      forkRef.callback = null;
       return;
     }
-    element.classList.toggle(className);
-    return () => {
-      element.classList.toggle(className);
-    };
-  }, [className]);
-}
-const headerVariants = {
-  hidden: {
-    opacity: 0
-  },
-  hover: {
-    opacity: 1,
-    transition: {
-      type: 'tween',
-      delay: 0.2,
-      delayChildren: 0.2
-    }
-  },
-  distractionFreeInactive: {
-    opacity: 1,
-    transition: {
-      delay: 0
-    }
-  }
-};
-function InterfaceSkeleton({
-  isDistractionFree,
-  footer,
-  header,
-  editorNotices,
-  sidebar,
-  secondarySidebar,
-  notices,
-  content,
-  actions,
-  labels,
-  className,
-  enableRegionNavigation = true,
-  // Todo: does this need to be a prop.
-  // Can we use a dependency to keyboard-shortcuts directly?
-  shortcuts
-}, ref) {
-  const navigateRegionsProps = (0,external_wp_components_namespaceObject.__unstableUseNavigateRegions)(shortcuts);
-  useHTMLClass('interface-interface-skeleton__html-container');
-  const defaultLabels = {
-    /* translators: accessibility text for the top bar landmark region. */
-    header: (0,external_wp_i18n_namespaceObject._x)('Header', 'header landmark area'),
-    /* translators: accessibility text for the content landmark region. */
-    body: (0,external_wp_i18n_namespaceObject.__)('Content'),
-    /* translators: accessibility text for the secondary sidebar landmark region. */
-    secondarySidebar: (0,external_wp_i18n_namespaceObject.__)('Block Library'),
-    /* translators: accessibility text for the settings landmark region. */
-    sidebar: (0,external_wp_i18n_namespaceObject.__)('Settings'),
-    /* translators: accessibility text for the publish landmark region. */
-    actions: (0,external_wp_i18n_namespaceObject.__)('Publish'),
-    /* translators: accessibility text for the footer landmark region. */
-    footer: (0,external_wp_i18n_namespaceObject.__)('Footer')
-  };
-  const mergedLabels = {
-    ...defaultLabels,
-    ...labels
-  };
-  return (0,external_React_namespaceObject.createElement)("div", {
-    ...(enableRegionNavigation ? navigateRegionsProps : {}),
-    ref: (0,external_wp_compose_namespaceObject.useMergeRefs)([ref, enableRegionNavigation ? navigateRegionsProps.ref : undefined]),
-    className: classnames_default()(className, 'interface-interface-skeleton', navigateRegionsProps.className, !!footer && 'has-footer')
-  }, (0,external_React_namespaceObject.createElement)("div", {
-    className: "interface-interface-skeleton__editor"
-  }, !!header && (0,external_React_namespaceObject.createElement)(NavigableRegion, {
-    as: external_wp_components_namespaceObject.__unstableMotion.div,
-    className: "interface-interface-skeleton__header",
-    "aria-label": mergedLabels.header,
-    initial: isDistractionFree ? 'hidden' : 'distractionFreeInactive',
-    whileHover: isDistractionFree ? 'hover' : 'distractionFreeInactive',
-    animate: isDistractionFree ? 'hidden' : 'distractionFreeInactive',
-    variants: headerVariants,
-    transition: isDistractionFree ? {
-      type: 'tween',
-      delay: 0.8
-    } : undefined
-  }, header), isDistractionFree && (0,external_React_namespaceObject.createElement)("div", {
-    className: "interface-interface-skeleton__header"
-  }, editorNotices), (0,external_React_namespaceObject.createElement)("div", {
-    className: "interface-interface-skeleton__body"
-  }, !!secondarySidebar && (0,external_React_namespaceObject.createElement)(NavigableRegion, {
-    className: "interface-interface-skeleton__secondary-sidebar",
-    ariaLabel: mergedLabels.secondarySidebar
-  }, secondarySidebar), !!notices && (0,external_React_namespaceObject.createElement)("div", {
-    className: "interface-interface-skeleton__notices"
-  }, notices), (0,external_React_namespaceObject.createElement)(NavigableRegion, {
-    className: "interface-interface-skeleton__content",
-    ariaLabel: mergedLabels.body
-  }, content), !!sidebar && (0,external_React_namespaceObject.createElement)(NavigableRegion, {
-    className: "interface-interface-skeleton__sidebar",
-    ariaLabel: mergedLabels.sidebar
-  }, sidebar), !!actions && (0,external_React_namespaceObject.createElement)(NavigableRegion, {
-    className: "interface-interface-skeleton__actions",
-    ariaLabel: mergedLabels.actions
-  }, actions))), !!footer && (0,external_React_namespaceObject.createElement)(NavigableRegion, {
-    className: "interface-interface-skeleton__footer",
-    ariaLabel: mergedLabels.footer
-  }, footer));
-}
-/* harmony default export */ const interface_skeleton = ((0,external_wp_element_namespaceObject.forwardRef)(InterfaceSkeleton));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/more-vertical.js
-
-/**
- * WordPress dependencies
- */
-
-const moreVertical = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M13 19h-2v-2h2v2zm0-6h-2v-2h2v2zm0-6h-2V5h2v2z"
-}));
-/* harmony default export */ const more_vertical = (moreVertical);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/components/more-menu-dropdown/index.js
-
-/**
- * External dependencies
- */
-
-
-/**
- * WordPress dependencies
- */
-
-
-
-function MoreMenuDropdown({
-  as: DropdownComponent = external_wp_components_namespaceObject.DropdownMenu,
-  className,
-  /* translators: button label text should, if possible, be under 16 characters. */
-  label = (0,external_wp_i18n_namespaceObject.__)('Options'),
-  popoverProps,
-  toggleProps,
-  children
-}) {
-  return (0,external_React_namespaceObject.createElement)(DropdownComponent, {
-    className: classnames_default()('interface-more-menu-dropdown', className),
-    icon: more_vertical,
-    label: label,
-    popoverProps: {
-      placement: 'bottom-end',
-      ...popoverProps,
-      className: classnames_default()('interface-more-menu-dropdown__content', popoverProps?.className)
-    },
-    toggleProps: {
-      tooltipPosition: 'bottom',
-      ...toggleProps,
-      size: 'compact'
-    }
-  }, onClose => children(onClose));
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/components/index.js
-
-
-
-
-
-
-
-
-
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/interface/build-module/index.js
-
-
-
-;// CONCATENATED MODULE: external ["wp","keyboardShortcuts"]
-const external_wp_keyboardShortcuts_namespaceObject = window["wp"]["keyboardShortcuts"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/keyboard-shortcut-help-modal/config.js
-/**
- * WordPress dependencies
- */
-
-const textFormattingShortcuts = [{
-  keyCombination: {
-    modifier: 'primary',
-    character: 'b'
-  },
-  description: (0,external_wp_i18n_namespaceObject.__)('Make the selected text bold.')
-}, {
-  keyCombination: {
-    modifier: 'primary',
-    character: 'i'
-  },
-  description: (0,external_wp_i18n_namespaceObject.__)('Make the selected text italic.')
-}, {
-  keyCombination: {
-    modifier: 'primary',
-    character: 'k'
-  },
-  description: (0,external_wp_i18n_namespaceObject.__)('Convert the selected text into a link.')
-}, {
-  keyCombination: {
-    modifier: 'primaryShift',
-    character: 'k'
-  },
-  description: (0,external_wp_i18n_namespaceObject.__)('Remove a link.')
-}, {
-  keyCombination: {
-    character: '[['
-  },
-  description: (0,external_wp_i18n_namespaceObject.__)('Insert a link to a post or page.')
-}, {
-  keyCombination: {
-    modifier: 'primary',
-    character: 'u'
-  },
-  description: (0,external_wp_i18n_namespaceObject.__)('Underline the selected text.')
-}, {
-  keyCombination: {
-    modifier: 'access',
-    character: 'd'
-  },
-  description: (0,external_wp_i18n_namespaceObject.__)('Strikethrough the selected text.')
-}, {
-  keyCombination: {
-    modifier: 'access',
-    character: 'x'
-  },
-  description: (0,external_wp_i18n_namespaceObject.__)('Make the selected text inline code.')
-}, {
-  keyCombination: {
-    modifier: 'access',
-    character: '0'
-  },
-  description: (0,external_wp_i18n_namespaceObject.__)('Convert the current heading to a paragraph.')
-}, {
-  keyCombination: {
-    modifier: 'access',
-    character: '1-6'
-  },
-  description: (0,external_wp_i18n_namespaceObject.__)('Convert the current paragraph or heading to a heading of level 1 to 6.')
-}];
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/keyboard-shortcut-help-modal/shortcut.js
-
-/**
- * WordPress dependencies
- */
-
-
-function KeyCombination({
-  keyCombination,
-  forceAriaLabel
-}) {
-  const shortcut = keyCombination.modifier ? external_wp_keycodes_namespaceObject.displayShortcutList[keyCombination.modifier](keyCombination.character) : keyCombination.character;
-  const ariaLabel = keyCombination.modifier ? external_wp_keycodes_namespaceObject.shortcutAriaLabel[keyCombination.modifier](keyCombination.character) : keyCombination.character;
-  return (0,external_React_namespaceObject.createElement)("kbd", {
-    className: "edit-post-keyboard-shortcut-help-modal__shortcut-key-combination",
-    "aria-label": forceAriaLabel || ariaLabel
-  }, (Array.isArray(shortcut) ? shortcut : [shortcut]).map((character, index) => {
-    if (character === '+') {
-      return (0,external_React_namespaceObject.createElement)(external_wp_element_namespaceObject.Fragment, {
-        key: index
-      }, character);
-    }
-    return (0,external_React_namespaceObject.createElement)("kbd", {
-      key: index,
-      className: "edit-post-keyboard-shortcut-help-modal__shortcut-key"
-    }, character);
-  }));
-}
-function Shortcut({
-  description,
-  keyCombination,
-  aliases = [],
-  ariaLabel
-}) {
-  return (0,external_React_namespaceObject.createElement)(external_wp_element_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)("div", {
-    className: "edit-post-keyboard-shortcut-help-modal__shortcut-description"
-  }, description), (0,external_React_namespaceObject.createElement)("div", {
-    className: "edit-post-keyboard-shortcut-help-modal__shortcut-term"
-  }, (0,external_React_namespaceObject.createElement)(KeyCombination, {
-    keyCombination: keyCombination,
-    forceAriaLabel: ariaLabel
-  }), aliases.map((alias, index) => (0,external_React_namespaceObject.createElement)(KeyCombination, {
-    keyCombination: alias,
-    forceAriaLabel: ariaLabel,
-    key: index
-  }))));
-}
-/* harmony default export */ const keyboard_shortcut_help_modal_shortcut = (Shortcut);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/keyboard-shortcut-help-modal/dynamic-shortcut.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-/**
- * Internal dependencies
- */
-
-function DynamicShortcut({
-  name
-}) {
-  const {
-    keyCombination,
-    description,
-    aliases
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      getShortcutKeyCombination,
-      getShortcutDescription,
-      getShortcutAliases
-    } = select(external_wp_keyboardShortcuts_namespaceObject.store);
-    return {
-      keyCombination: getShortcutKeyCombination(name),
-      aliases: getShortcutAliases(name),
-      description: getShortcutDescription(name)
-    };
-  }, [name]);
-  if (!keyCombination) {
-    return null;
-  }
-  return (0,external_React_namespaceObject.createElement)(keyboard_shortcut_help_modal_shortcut, {
-    keyCombination: keyCombination,
-    description: description,
-    aliases: aliases
-  });
-}
-/* harmony default export */ const dynamic_shortcut = (DynamicShortcut);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/keyboard-shortcut-help-modal/index.js
-
-/**
- * External dependencies
- */
-
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-const KEYBOARD_SHORTCUT_HELP_MODAL_NAME = 'edit-post/keyboard-shortcut-help';
-const ShortcutList = ({
-  shortcuts
-}) =>
-/*
- * Disable reason: The `list` ARIA role is redundant but
- * Safari+VoiceOver won't announce the list otherwise.
- */
-/* eslint-disable jsx-a11y/no-redundant-roles */
-(0,external_React_namespaceObject.createElement)("ul", {
-  className: "edit-post-keyboard-shortcut-help-modal__shortcut-list",
-  role: "list"
-}, shortcuts.map((shortcut, index) => (0,external_React_namespaceObject.createElement)("li", {
-  className: "edit-post-keyboard-shortcut-help-modal__shortcut",
-  key: index
-}, typeof shortcut === 'string' ? (0,external_React_namespaceObject.createElement)(dynamic_shortcut, {
-  name: shortcut
-}) : (0,external_React_namespaceObject.createElement)(keyboard_shortcut_help_modal_shortcut, {
-  ...shortcut
-}))))
-/* eslint-enable jsx-a11y/no-redundant-roles */;
-const ShortcutSection = ({
-  title,
-  shortcuts,
-  className
-}) => (0,external_React_namespaceObject.createElement)("section", {
-  className: classnames_default()('edit-post-keyboard-shortcut-help-modal__section', className)
-}, !!title && (0,external_React_namespaceObject.createElement)("h2", {
-  className: "edit-post-keyboard-shortcut-help-modal__section-title"
-}, title), (0,external_React_namespaceObject.createElement)(ShortcutList, {
-  shortcuts: shortcuts
-}));
-const ShortcutCategorySection = ({
-  title,
-  categoryName,
-  additionalShortcuts = []
-}) => {
-  const categoryShortcuts = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    return select(external_wp_keyboardShortcuts_namespaceObject.store).getCategoryShortcuts(categoryName);
-  }, [categoryName]);
-  return (0,external_React_namespaceObject.createElement)(ShortcutSection, {
-    title: title,
-    shortcuts: categoryShortcuts.concat(additionalShortcuts)
-  });
-};
-function KeyboardShortcutHelpModal({
-  isModalActive,
-  toggleModal
-}) {
-  (0,external_wp_keyboardShortcuts_namespaceObject.useShortcut)('core/edit-post/keyboard-shortcuts', toggleModal);
-  if (!isModalActive) {
-    return null;
-  }
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Modal, {
-    className: "edit-post-keyboard-shortcut-help-modal",
-    title: (0,external_wp_i18n_namespaceObject.__)('Keyboard shortcuts'),
-    closeButtonLabel: (0,external_wp_i18n_namespaceObject.__)('Close'),
-    onRequestClose: toggleModal
-  }, (0,external_React_namespaceObject.createElement)(ShortcutSection, {
-    className: "edit-post-keyboard-shortcut-help-modal__main-shortcuts",
-    shortcuts: ['core/edit-post/keyboard-shortcuts']
-  }), (0,external_React_namespaceObject.createElement)(ShortcutCategorySection, {
-    title: (0,external_wp_i18n_namespaceObject.__)('Global shortcuts'),
-    categoryName: "global"
-  }), (0,external_React_namespaceObject.createElement)(ShortcutCategorySection, {
-    title: (0,external_wp_i18n_namespaceObject.__)('Selection shortcuts'),
-    categoryName: "selection"
-  }), (0,external_React_namespaceObject.createElement)(ShortcutCategorySection, {
-    title: (0,external_wp_i18n_namespaceObject.__)('Block shortcuts'),
-    categoryName: "block",
-    additionalShortcuts: [{
-      keyCombination: {
-        character: '/'
-      },
-      description: (0,external_wp_i18n_namespaceObject.__)('Change the block type after adding a new paragraph.'),
-      /* translators: The forward-slash character. e.g. '/'. */
-      ariaLabel: (0,external_wp_i18n_namespaceObject.__)('Forward-slash')
-    }]
-  }), (0,external_React_namespaceObject.createElement)(ShortcutSection, {
-    title: (0,external_wp_i18n_namespaceObject.__)('Text formatting'),
-    shortcuts: textFormattingShortcuts
-  }));
-}
-/* harmony default export */ const keyboard_shortcut_help_modal = ((0,external_wp_compose_namespaceObject.compose)([(0,external_wp_data_namespaceObject.withSelect)(select => ({
-  isModalActive: select(store).isModalActive(KEYBOARD_SHORTCUT_HELP_MODAL_NAME)
-})), (0,external_wp_data_namespaceObject.withDispatch)((dispatch, {
-  isModalActive
-}) => {
-  const {
-    openModal,
-    closeModal
-  } = dispatch(store);
-  return {
-    toggleModal: () => isModalActive ? closeModal() : openModal(KEYBOARD_SHORTCUT_HELP_MODAL_NAME)
-  };
-})])(KeyboardShortcutHelpModal));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/plugins/keyboard-shortcuts-help-menu-item/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-function KeyboardShortcutsHelpMenuItem({
-  openModal
-}) {
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.MenuItem, {
-    onClick: () => {
-      openModal(KEYBOARD_SHORTCUT_HELP_MODAL_NAME);
-    },
-    shortcut: external_wp_keycodes_namespaceObject.displayShortcut.access('h')
-  }, (0,external_wp_i18n_namespaceObject.__)('Keyboard shortcuts'));
-}
-/* harmony default export */ const keyboard_shortcuts_help_menu_item = ((0,external_wp_data_namespaceObject.withDispatch)(dispatch => {
-  const {
-    openModal
-  } = dispatch(store);
-  return {
-    openModal
-  };
-})(KeyboardShortcutsHelpMenuItem));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/header/tools-more-menu-group/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-const {
-  Fill: ToolsMoreMenuGroup,
-  Slot
-} = (0,external_wp_components_namespaceObject.createSlotFill)('ToolsMoreMenuGroup');
-ToolsMoreMenuGroup.Slot = ({
-  fillProps
-}) => (0,external_React_namespaceObject.createElement)(Slot, {
-  fillProps: fillProps
-}, fills => fills.length > 0 && (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.MenuGroup, {
-  label: (0,external_wp_i18n_namespaceObject.__)('Tools')
-}, fills));
-/* harmony default export */ const tools_more_menu_group = (ToolsMoreMenuGroup);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/plugins/welcome-guide-menu-item/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-function WelcomeGuideMenuItem() {
-  const isEditingTemplate = (0,external_wp_data_namespaceObject.useSelect)(select => select(external_wp_editor_namespaceObject.store).getCurrentPostType() === 'wp_template', []);
-  return (0,external_React_namespaceObject.createElement)(external_wp_preferences_namespaceObject.PreferenceToggleMenuItem, {
-    scope: "core/edit-post",
-    name: isEditingTemplate ? 'welcomeGuideTemplate' : 'welcomeGuide',
-    label: (0,external_wp_i18n_namespaceObject.__)('Welcome Guide')
-  });
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/plugins/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-function ManagePatternsMenuItem() {
-  const url = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      canUser
-    } = select(external_wp_coreData_namespaceObject.store);
-    const {
-      getEditorSettings
-    } = select(external_wp_editor_namespaceObject.store);
-    const isBlockTheme = getEditorSettings().__unstableIsBlockBasedTheme;
-    const defaultUrl = (0,external_wp_url_namespaceObject.addQueryArgs)('edit.php', {
-      post_type: 'wp_block'
-    });
-    const patternsUrl = (0,external_wp_url_namespaceObject.addQueryArgs)('site-editor.php', {
-      path: '/patterns'
-    });
-
-    // The site editor and templates both check whether the user has
-    // edit_theme_options capabilities. We can leverage that here and not
-    // display the manage patterns link if the user can't access it.
-    return canUser('read', 'templates') && isBlockTheme ? patternsUrl : defaultUrl;
-  }, []);
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.MenuItem, {
-    role: "menuitem",
-    href: url
-  }, (0,external_wp_i18n_namespaceObject.__)('Manage patterns'));
-}
-(0,external_wp_plugins_namespaceObject.registerPlugin)('edit-post', {
-  render() {
-    return (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)(tools_more_menu_group, null, ({
-      onClose
-    }) => (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)(ManagePatternsMenuItem, null), (0,external_React_namespaceObject.createElement)(keyboard_shortcuts_help_menu_item, {
-      onSelect: onClose
-    }), (0,external_React_namespaceObject.createElement)(WelcomeGuideMenuItem, null), (0,external_React_namespaceObject.createElement)(CopyContentMenuItem, null), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.MenuItem, {
-      role: "menuitem",
-      icon: library_external,
-      href: (0,external_wp_i18n_namespaceObject.__)('https://wordpress.org/documentation/article/wordpress-block-editor/'),
-      target: "_blank",
-      rel: "noopener noreferrer"
-    }, (0,external_wp_i18n_namespaceObject.__)('Help'), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.VisuallyHidden, {
-      as: "span"
-    }, /* translators: accessibility text */
-    (0,external_wp_i18n_namespaceObject.__)('(opens in a new tab)'))))));
-  }
-});
-
-;// CONCATENATED MODULE: external ["wp","commands"]
-const external_wp_commands_namespaceObject = window["wp"]["commands"];
-;// CONCATENATED MODULE: external ["wp","coreCommands"]
-const external_wp_coreCommands_namespaceObject = window["wp"]["coreCommands"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/store/reducer.js
-/**
- * WordPress dependencies
- */
-
-function publishSidebarActive(state = false, action) {
-  switch (action.type) {
-    case 'OPEN_PUBLISH_SIDEBAR':
-      return true;
-    case 'CLOSE_PUBLISH_SIDEBAR':
-      return false;
-    case 'TOGGLE_PUBLISH_SIDEBAR':
-      return !state;
-  }
-  return state;
-}
-
-/**
- * Reducer keeping track of the meta boxes isSaving state.
- * A "true" value means the meta boxes saving request is in-flight.
- *
- *
- * @param {boolean} state  Previous state.
- * @param {Object}  action Action Object.
- *
- * @return {Object} Updated state.
- */
-function isSavingMetaBoxes(state = false, action) {
-  switch (action.type) {
-    case 'REQUEST_META_BOX_UPDATES':
-      return true;
-    case 'META_BOX_UPDATES_SUCCESS':
-    case 'META_BOX_UPDATES_FAILURE':
-      return false;
-    default:
-      return state;
-  }
-}
-function mergeMetaboxes(metaboxes = [], newMetaboxes) {
-  const mergedMetaboxes = [...metaboxes];
-  for (const metabox of newMetaboxes) {
-    const existing = mergedMetaboxes.findIndex(box => box.id === metabox.id);
-    if (existing !== -1) {
-      mergedMetaboxes[existing] = metabox;
-    } else {
-      mergedMetaboxes.push(metabox);
-    }
-  }
-  return mergedMetaboxes;
-}
-
-/**
- * Reducer keeping track of the meta boxes per location.
- *
- * @param {boolean} state  Previous state.
- * @param {Object}  action Action Object.
- *
- * @return {Object} Updated state.
- */
-function metaBoxLocations(state = {}, action) {
-  switch (action.type) {
-    case 'SET_META_BOXES_PER_LOCATIONS':
-      {
-        const newState = {
-          ...state
+    forkRef.callback = (instance) => {
+      if (forkRef.cleanup) {
+        forkRef.cleanup();
+        forkRef.cleanup = null;
+      }
+      if (instance != null) {
+        const cleanupCallbacks = Array(refs.length).fill(null);
+        for (let i = 0; i < refs.length; i += 1) {
+          const ref = refs[i];
+          if (ref == null) {
+            continue;
+          }
+          switch (typeof ref) {
+            case "function": {
+              const refCleanup = ref(instance);
+              if (typeof refCleanup === "function") {
+                cleanupCallbacks[i] = refCleanup;
+              }
+              break;
+            }
+            case "object": {
+              ref.current = instance;
+              break;
+            }
+            default:
+          }
+        }
+        forkRef.cleanup = () => {
+          for (let i = 0; i < refs.length; i += 1) {
+            const ref = refs[i];
+            if (ref == null) {
+              continue;
+            }
+            switch (typeof ref) {
+              case "function": {
+                const cleanupCallback = cleanupCallbacks[i];
+                if (typeof cleanupCallback === "function") {
+                  cleanupCallback();
+                } else {
+                  void ref(null);
+                }
+                break;
+              }
+              case "object": {
+                ref.current = null;
+                break;
+              }
+              default:
+            }
+          }
         };
-        for (const [location, metaboxes] of Object.entries(action.metaBoxesPerLocation)) {
-          newState[location] = mergeMetaboxes(newState[location], metaboxes);
+      }
+    };
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/getReactElementRef.mjs
+  var React3 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/reactVersion.mjs
+  var React2 = __toESM(require_react(), 1);
+  var majorVersion = parseInt(React2.version, 10);
+  function isReactVersionAtLeast(reactVersionToCheck) {
+    return majorVersion >= reactVersionToCheck;
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/getReactElementRef.mjs
+  function getReactElementRef(element) {
+    if (!/* @__PURE__ */ React3.isValidElement(element)) {
+      return null;
+    }
+    const reactElement = element;
+    const propsWithRef = reactElement.props;
+    return (isReactVersionAtLeast(19) ? propsWithRef?.ref : reactElement.ref) ?? null;
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/mergeObjects.mjs
+  function mergeObjects(a, b) {
+    if (a && !b) {
+      return a;
+    }
+    if (!a && b) {
+      return b;
+    }
+    if (a || b) {
+      return {
+        ...a,
+        ...b
+      };
+    }
+    return void 0;
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/createLogOnce.mjs
+  var loggedMessages;
+  if (true) {
+    loggedMessages = /* @__PURE__ */ new Set();
+  }
+  function createLogOnce(severity, prefix) {
+    return function logOnce(...messages) {
+      if (true) {
+        const message = messages.join(" ");
+        const output = prefix ? `${prefix}: ${message}` : message;
+        const key = `${severity}:${output}`;
+        if (!loggedMessages.has(key)) {
+          loggedMessages.add(key);
+          if (severity === "warn") {
+            console.warn(output);
+          } else {
+            console.error(output);
+          }
+        }
+      }
+    };
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/warn.mjs
+  var warn = createLogOnce("warn", "Base UI");
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/empty.mjs
+  function NOOP() {
+  }
+  var EMPTY_ARRAY = Object.freeze([]);
+  var EMPTY_OBJECT = Object.freeze({});
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/getStateAttributesProps.mjs
+  function getStateAttributesProps(state, customMapping) {
+    const props = {};
+    for (const key in state) {
+      const value = state[key];
+      if (customMapping?.hasOwnProperty(key)) {
+        const customProps = customMapping[key](value);
+        if (customProps != null) {
+          Object.assign(props, customProps);
+        }
+        continue;
+      }
+      if (value === true) {
+        props[`data-${key.toLowerCase()}`] = "";
+      } else if (value) {
+        props[`data-${key.toLowerCase()}`] = value.toString();
+      }
+    }
+    return props;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/resolveClassName.mjs
+  function resolveClassName(className, state) {
+    return typeof className === "function" ? className(state) : className;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/resolveStyle.mjs
+  function resolveStyle(style, state) {
+    return typeof style === "function" ? style(state) : style;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/merge-props/mergeProps.mjs
+  var EMPTY_PROPS = {};
+  function mergeProps(a, b, c, d, e) {
+    if (!c && !d && !e && !a) {
+      return createInitialMergedProps(b);
+    }
+    let merged = createInitialMergedProps(a);
+    if (b) {
+      merged = mergeInto(merged, b);
+    }
+    if (c) {
+      merged = mergeInto(merged, c);
+    }
+    if (d) {
+      merged = mergeInto(merged, d);
+    }
+    if (e) {
+      merged = mergeInto(merged, e);
+    }
+    return merged;
+  }
+  function mergePropsN(props) {
+    if (props.length === 0) {
+      return EMPTY_PROPS;
+    }
+    if (props.length === 1) {
+      return createInitialMergedProps(props[0]);
+    }
+    let merged = createInitialMergedProps(props[0]);
+    for (let i = 1; i < props.length; i += 1) {
+      merged = mergeInto(merged, props[i]);
+    }
+    return merged;
+  }
+  function createInitialMergedProps(inputProps) {
+    if (isPropsGetter(inputProps)) {
+      return {
+        ...inputProps(EMPTY_PROPS)
+      };
+    }
+    return copyInitialProps(inputProps);
+  }
+  function mergeInto(merged, inputProps) {
+    if (isPropsGetter(inputProps)) {
+      return inputProps(merged);
+    }
+    return mutablyMergeInto(merged, inputProps);
+  }
+  function copyInitialProps(inputProps) {
+    const copiedProps = {
+      ...inputProps
+    };
+    for (const propName in copiedProps) {
+      const propValue = copiedProps[propName];
+      if (isEventHandler(propName, propValue)) {
+        copiedProps[propName] = wrapEventHandler(propValue);
+      }
+    }
+    return copiedProps;
+  }
+  function mutablyMergeInto(mergedProps, externalProps) {
+    if (!externalProps) {
+      return mergedProps;
+    }
+    for (const propName in externalProps) {
+      const externalPropValue = externalProps[propName];
+      switch (propName) {
+        case "style": {
+          mergedProps[propName] = mergeObjects(mergedProps.style, externalPropValue);
+          break;
+        }
+        case "className": {
+          mergedProps[propName] = mergeClassNames(mergedProps.className, externalPropValue);
+          break;
+        }
+        default: {
+          if (isEventHandler(propName, externalPropValue)) {
+            mergedProps[propName] = mergeEventHandlers(mergedProps[propName], externalPropValue);
+          } else {
+            mergedProps[propName] = externalPropValue;
+          }
+        }
+      }
+    }
+    return mergedProps;
+  }
+  function isEventHandler(key, value) {
+    const code0 = key.charCodeAt(0);
+    const code1 = key.charCodeAt(1);
+    const code2 = key.charCodeAt(2);
+    return code0 === 111 && code1 === 110 && code2 >= 65 && code2 <= 90 && (typeof value === "function" || typeof value === "undefined");
+  }
+  function isPropsGetter(inputProps) {
+    return typeof inputProps === "function";
+  }
+  function mergeEventHandlers(ourHandler, theirHandler) {
+    if (!theirHandler) {
+      return ourHandler;
+    }
+    if (!ourHandler) {
+      return wrapEventHandler(theirHandler);
+    }
+    return (...args) => {
+      const event = args[0];
+      if (isSyntheticEvent(event)) {
+        const baseUIEvent = event;
+        makeEventPreventable(baseUIEvent);
+        const result2 = theirHandler(...args);
+        if (!baseUIEvent.baseUIHandlerPrevented) {
+          ourHandler?.(...args);
+        }
+        return result2;
+      }
+      const result = theirHandler(...args);
+      ourHandler?.(...args);
+      return result;
+    };
+  }
+  function wrapEventHandler(handler) {
+    if (!handler) {
+      return handler;
+    }
+    return (...args) => {
+      const event = args[0];
+      if (isSyntheticEvent(event)) {
+        makeEventPreventable(event);
+      }
+      return handler(...args);
+    };
+  }
+  function makeEventPreventable(event) {
+    event.preventBaseUIHandler = () => {
+      event.baseUIHandlerPrevented = true;
+    };
+    return event;
+  }
+  function mergeClassNames(ourClassName, theirClassName) {
+    if (theirClassName) {
+      if (ourClassName) {
+        return theirClassName + " " + ourClassName;
+      }
+      return theirClassName;
+    }
+    return ourClassName;
+  }
+  function isSyntheticEvent(event) {
+    return event != null && typeof event === "object" && "nativeEvent" in event;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/useRenderElement.mjs
+  var import_react = __toESM(require_react(), 1);
+  function useRenderElement(element, componentProps, params = {}) {
+    let renderProp = componentProps.render;
+    if (params.enabled !== false) {
+      renderProp = unwrapLazyRenderProp(renderProp);
+    }
+    const outProps = useRenderElementProps(componentProps, params, renderProp);
+    if (params.enabled === false) {
+      return null;
+    }
+    const state = params.state ?? EMPTY_OBJECT;
+    return evaluateRenderProp(element, renderProp, outProps, state);
+  }
+  function useRenderElementProps(componentProps, params, renderProp) {
+    const {
+      className: classNameProp,
+      style: styleProp
+    } = componentProps;
+    const {
+      state = EMPTY_OBJECT,
+      ref,
+      props,
+      stateAttributesMapping,
+      enabled = true
+    } = params;
+    const className = enabled ? resolveClassName(classNameProp, state) : void 0;
+    const style = enabled ? resolveStyle(styleProp, state) : void 0;
+    const stateProps = enabled ? getStateAttributesProps(state, stateAttributesMapping) : EMPTY_OBJECT;
+    const resolvedProps = enabled && props ? resolveRenderFunctionProps(props) : void 0;
+    const outProps = enabled ? mergeObjects(stateProps, resolvedProps) ?? {} : EMPTY_OBJECT;
+    if (typeof document !== "undefined") {
+      if (!enabled) {
+        void useMergedRefs(null, null);
+      } else if (Array.isArray(ref)) {
+        outProps.ref = useMergedRefsN([outProps.ref, getReactElementRef(renderProp), ...ref]);
+      } else {
+        outProps.ref = useMergedRefs(outProps.ref, getReactElementRef(renderProp), ref);
+      }
+    }
+    if (!enabled) {
+      return EMPTY_OBJECT;
+    }
+    if (className !== void 0) {
+      outProps.className = mergeClassNames(outProps.className, className);
+    }
+    if (style !== void 0) {
+      outProps.style = mergeObjects(outProps.style, style);
+    }
+    return outProps;
+  }
+  function resolveRenderFunctionProps(props) {
+    if (Array.isArray(props)) {
+      return mergePropsN(props);
+    }
+    return mergeProps(void 0, props);
+  }
+  var REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
+  var COMPONENT_IDENTIFIER_PATTERN = /^[A-Z][A-Za-z0-9$]*$/;
+  var LOWERCASE_CHARACTER_PATTERN = /[a-z]/;
+  function unwrapLazyRenderProp(render) {
+    if (render?.$$typeof !== REACT_LAZY_TYPE) {
+      return render;
+    }
+    const unwrapped = React4.Children.toArray(render)[0];
+    return /* @__PURE__ */ React4.isValidElement(unwrapped) ? unwrapped : render;
+  }
+  function evaluateRenderProp(element, render, props, state) {
+    if (render) {
+      if (typeof render === "function") {
+        if (true) {
+          warnIfRenderPropLooksLikeComponent(render);
+        }
+        return render(props, state);
+      }
+      const mergedProps = mergeProps(props, render.props);
+      mergedProps.ref = props.ref;
+      if (true) {
+        if (!/* @__PURE__ */ React4.isValidElement(render)) {
+          throw new Error(["Base UI: The `render` prop was provided an invalid React element as `React.isValidElement(render)` is `false`.", "A valid React element must be provided to the `render` prop because it is cloned with props to replace the default element.", "https://base-ui.com/r/invalid-render-prop"].join("\n"));
+        }
+      }
+      return /* @__PURE__ */ React4.cloneElement(render, mergedProps);
+    }
+    return renderTag(element, props);
+  }
+  function warnIfRenderPropLooksLikeComponent(renderFn) {
+    const functionName = renderFn.name;
+    if (functionName.length === 0) {
+      return;
+    }
+    if (!COMPONENT_IDENTIFIER_PATTERN.test(functionName)) {
+      return;
+    }
+    if (!LOWERCASE_CHARACTER_PATTERN.test(functionName)) {
+      return;
+    }
+    warn(`The \`render\` prop received a function named \`${functionName}\` that starts with an uppercase letter.`, "This usually means a React component was passed directly as `render={Component}`.", "Base UI calls `render` as a plain function, which can break the Rules of Hooks during reconciliation.", "If this is an intentional render callback, rename it to start with a lowercase letter.", "Use `render={<Component />}` or `render={(props) => <Component {...props} />}` instead.", "https://base-ui.com/r/invalid-render-prop");
+  }
+  function renderTag(Tag, props) {
+    if (Tag === "button") {
+      return /* @__PURE__ */ (0, import_react.createElement)("button", {
+        type: "button",
+        ...props,
+        key: props.key
+      });
+    }
+    if (Tag === "img") {
+      return /* @__PURE__ */ (0, import_react.createElement)("img", {
+        alt: "",
+        ...props,
+        key: props.key
+      });
+    }
+    return /* @__PURE__ */ React4.createElement(Tag, props);
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/safeReact.mjs
+  var React5 = __toESM(require_react(), 1);
+  var SafeReact = {
+    ...React5
+  };
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useStableCallback.mjs
+  var useInsertionEffect = SafeReact.useInsertionEffect;
+  var useSafeInsertionEffect = (
+    // React 17 doesn't have useInsertionEffect.
+    useInsertionEffect && // Preact replaces useInsertionEffect with useLayoutEffect and fires too late.
+    useInsertionEffect !== SafeReact.useLayoutEffect ? useInsertionEffect : (fn) => fn()
+  );
+  function useStableCallback(callback) {
+    const stable = useRefWithInit(createStableCallback).current;
+    stable.next = callback;
+    useSafeInsertionEffect(stable.effect);
+    return stable.trampoline;
+  }
+  function createStableCallback() {
+    const stable = {
+      next: void 0,
+      callback: assertNotCalled,
+      trampoline: (...args) => stable.callback?.(...args),
+      effect: () => {
+        stable.callback = stable.next;
+      }
+    };
+    return stable;
+  }
+  function assertNotCalled() {
+    if (true) {
+      throw (
+        /* minify-error-disabled */
+        new Error("Base UI: Cannot call an event handler while rendering.")
+      );
+    }
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useIsoLayoutEffect.mjs
+  var React6 = __toESM(require_react(), 1);
+  var noop = () => {
+  };
+  var useIsoLayoutEffect = typeof document !== "undefined" ? React6.useLayoutEffect : noop;
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/useOpenChangeComplete.mjs
+  var React8 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/useAnimationsFinished.mjs
+  var ReactDOM = __toESM(require_react_dom(), 1);
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useOnMount.mjs
+  var React7 = __toESM(require_react(), 1);
+  function useOnMount(fn) {
+    React7.useEffect(fn, EMPTY_ARRAY);
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useAnimationFrame.mjs
+  var EMPTY = null;
+  var LAST_RAF = globalThis.requestAnimationFrame;
+  var Scheduler = class {
+    /* This implementation uses an array as a backing data-structure for frame callbacks.
+     * It allows `O(1)` callback cancelling by inserting a `null` in the array, though it
+     * never calls the native `cancelAnimationFrame` if there are no frames left. This can
+     * be much more efficient if there is a call pattern that alterns as
+     * "request-cancel-request-cancel-…".
+     * But in the case of "request-request-…-cancel-cancel-…", it leaves the final animation
+     * frame to run anyway. We turn that frame into a `O(1)` no-op via `callbacksCount`. */
+    callbacks = [];
+    callbacksCount = 0;
+    nextId = 1;
+    startId = 1;
+    isScheduled = false;
+    tick = (timestamp) => {
+      this.isScheduled = false;
+      const currentCallbacks = this.callbacks;
+      const currentCallbacksCount = this.callbacksCount;
+      this.callbacks = [];
+      this.callbacksCount = 0;
+      this.startId = this.nextId;
+      if (currentCallbacksCount > 0) {
+        for (let i = 0; i < currentCallbacks.length; i += 1) {
+          currentCallbacks[i]?.(timestamp);
+        }
+      }
+    };
+    request(fn) {
+      const id = this.nextId;
+      this.nextId += 1;
+      this.callbacks.push(fn);
+      this.callbacksCount += 1;
+      const didRAFChange = LAST_RAF !== requestAnimationFrame && (LAST_RAF = requestAnimationFrame, true);
+      if (!this.isScheduled || didRAFChange) {
+        requestAnimationFrame(this.tick);
+        this.isScheduled = true;
+      }
+      return id;
+    }
+    cancel(id) {
+      const index2 = id - this.startId;
+      if (index2 < 0 || index2 >= this.callbacks.length) {
+        return;
+      }
+      if (this.callbacks[index2] === null) {
+        return;
+      }
+      this.callbacks[index2] = null;
+      this.callbacksCount -= 1;
+    }
+  };
+  var scheduler = new Scheduler();
+  var AnimationFrame = class _AnimationFrame {
+    static create() {
+      return new _AnimationFrame();
+    }
+    static request(fn) {
+      return scheduler.request(fn);
+    }
+    static cancel(id) {
+      return scheduler.cancel(id);
+    }
+    currentId = EMPTY;
+    /**
+     * Executes `fn` after `delay`, clearing any previously scheduled call.
+     */
+    request(fn) {
+      this.cancel();
+      this.currentId = scheduler.request(() => {
+        this.currentId = EMPTY;
+        fn();
+      });
+    }
+    cancel = () => {
+      if (this.currentId !== EMPTY) {
+        scheduler.cancel(this.currentId);
+        this.currentId = EMPTY;
+      }
+    };
+    disposeEffect = () => {
+      return this.cancel;
+    };
+  };
+  function useAnimationFrame() {
+    const timeout = useRefWithInit(AnimationFrame.create).current;
+    useOnMount(timeout.disposeEffect);
+    return timeout;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/resolveRef.mjs
+  function resolveRef(maybeRef) {
+    if (maybeRef == null) {
+      return maybeRef;
+    }
+    return "current" in maybeRef ? maybeRef.current : maybeRef;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/getFiniteAnimations.mjs
+  function getFiniteAnimations(element, options) {
+    return element.getAnimations(options).filter((animation) => {
+      const timing = animation.effect?.getTiming();
+      return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+    });
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/TransitionStatusDataAttributes.mjs
+  var startingStyle = "data-starting-style";
+  var endingStyle = "data-ending-style";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/useAnimationsFinished.mjs
+  var pendingCallbacks = null;
+  function flushBeforePaint(fn) {
+    if (!pendingCallbacks) {
+      const callbacks = [];
+      pendingCallbacks = callbacks;
+      queueMicrotask(() => {
+        pendingCallbacks = null;
+        ReactDOM.flushSync(() => {
+          for (const callback of callbacks) {
+            callback();
+          }
+        });
+      });
+    }
+    pendingCallbacks.push(fn);
+  }
+  function useAnimationsFinished(elementOrRef, waitForStartingStyleRemoved = false, batch = false) {
+    const frame = useAnimationFrame();
+    return useStableCallback((fnToExecute, signal = null) => {
+      frame.cancel();
+      const element = resolveRef(elementOrRef);
+      if (element == null) {
+        return;
+      }
+      const resolvedElement = element;
+      const done = () => {
+        if (!batch) {
+          ReactDOM.flushSync(fnToExecute);
+          return;
+        }
+        flushBeforePaint(() => {
+          if (!signal?.aborted) {
+            fnToExecute();
+          }
+        });
+      };
+      if (typeof resolvedElement.getAnimations !== "function" || globalThis.BASE_UI_ANIMATIONS_DISABLED) {
+        fnToExecute();
+        return;
+      }
+      function exec() {
+        Promise.all(getFiniteAnimations(resolvedElement).map((animation) => animation.finished.then(NOOP))).then(() => {
+          if (!signal?.aborted) {
+            done();
+          }
+        }, () => {
+          if (signal?.aborted) {
+            return;
+          }
+          const currentAnimations = getFiniteAnimations(resolvedElement);
+          if (currentAnimations.some((animation) => animation.pending || animation.playState !== "finished")) {
+            exec();
+            return;
+          }
+          done();
+        });
+      }
+      if (waitForStartingStyleRemoved) {
+        const startingStyleAttribute = startingStyle;
+        if (!resolvedElement.hasAttribute(startingStyleAttribute)) {
+          frame.request(exec);
+          return;
+        }
+        const attributeObserver = new MutationObserver(() => {
+          if (!resolvedElement.hasAttribute(startingStyleAttribute)) {
+            attributeObserver.disconnect();
+            exec();
+          }
+        });
+        attributeObserver.observe(resolvedElement, {
+          attributes: true,
+          attributeFilter: [startingStyleAttribute]
+        });
+        signal?.addEventListener("abort", () => attributeObserver.disconnect(), {
+          once: true
+        });
+        return;
+      }
+      frame.request(exec);
+    });
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/useOpenChangeComplete.mjs
+  function useOpenChangeComplete(parameters) {
+    const {
+      enabled = true,
+      open: open2,
+      ref,
+      batch = false,
+      onComplete: onCompleteParam
+    } = parameters;
+    const onComplete = useStableCallback(onCompleteParam);
+    const runOnceAnimationsFinish = useAnimationsFinished(ref, open2, batch);
+    React8.useEffect(() => {
+      if (!enabled) {
+        return void 0;
+      }
+      const abortController = new AbortController();
+      runOnceAnimationsFinish(onComplete, abortController.signal);
+      return () => {
+        abortController.abort();
+      };
+    }, [enabled, open2, onComplete, runOnceAnimationsFinish]);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/stateAttributesMapping.mjs
+  var STARTING_HOOK = {
+    [startingStyle]: ""
+  };
+  var ENDING_HOOK = {
+    [endingStyle]: ""
+  };
+  var transitionStatusMapping = {
+    transitionStatus(value) {
+      if (value === "starting") {
+        return STARTING_HOOK;
+      }
+      if (value === "ending") {
+        return ENDING_HOOK;
+      }
+      return null;
+    }
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/useTransitionStatus.mjs
+  var React9 = __toESM(require_react(), 1);
+  function useTransitionStatus(open2, enableIdleState = false, deferEndingState = false, animateInitialOpen = false) {
+    const [transitionStatus, setTransitionStatus] = React9.useState(open2 && enableIdleState ? "idle" : void 0);
+    const [mounted, setMounted] = React9.useState(open2 && !animateInitialOpen);
+    if (open2 && !mounted) {
+      setMounted(true);
+      setTransitionStatus("starting");
+    }
+    if (!open2 && mounted && transitionStatus !== "ending" && !deferEndingState) {
+      setTransitionStatus("ending");
+    }
+    if (!open2 && !mounted && transitionStatus === "ending") {
+      setTransitionStatus(void 0);
+    }
+    useIsoLayoutEffect(() => {
+      if (!open2 && mounted && transitionStatus !== "ending" && deferEndingState) {
+        const frame = AnimationFrame.request(() => {
+          setTransitionStatus("ending");
+        });
+        return () => {
+          AnimationFrame.cancel(frame);
+        };
+      }
+      return void 0;
+    }, [open2, mounted, transitionStatus, deferEndingState]);
+    useIsoLayoutEffect(() => {
+      if (!open2 || enableIdleState || transitionStatus === void 0) {
+        return void 0;
+      }
+      const frame = AnimationFrame.request(() => {
+        setTransitionStatus(void 0);
+      });
+      return () => {
+        AnimationFrame.cancel(frame);
+      };
+    }, [enableIdleState, open2, transitionStatus]);
+    useIsoLayoutEffect(() => {
+      if (!open2 || !enableIdleState) {
+        return void 0;
+      }
+      if (open2 && mounted && transitionStatus !== "idle") {
+        setTransitionStatus("starting");
+      }
+      const frame = AnimationFrame.request(() => {
+        setTransitionStatus("idle");
+      });
+      return () => {
+        AnimationFrame.cancel(frame);
+      };
+    }, [enableIdleState, open2, mounted, transitionStatus]);
+    return {
+      mounted,
+      setMounted,
+      transitionStatus
+    };
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useTimeout.mjs
+  var EMPTY2 = 0;
+  var Timeout = class _Timeout {
+    static create() {
+      return new _Timeout();
+    }
+    currentId = EMPTY2;
+    /**
+     * Executes `fn` after `delay`, clearing any previously scheduled call.
+     */
+    start(delay, fn) {
+      this.clear();
+      this.currentId = setTimeout(() => {
+        this.currentId = EMPTY2;
+        fn();
+      }, delay);
+    }
+    isStarted() {
+      return this.currentId !== EMPTY2;
+    }
+    clear = () => {
+      if (this.currentId !== EMPTY2) {
+        clearTimeout(this.currentId);
+        this.currentId = EMPTY2;
+      }
+    };
+    disposeEffect = () => {
+      return this.clear;
+    };
+  };
+  function useTimeout() {
+    const timeout = useRefWithInit(Timeout.create).current;
+    useOnMount(timeout.disposeEffect);
+    return timeout;
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useId.mjs
+  var React11 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useForcedRerendering.mjs
+  var React10 = __toESM(require_react(), 1);
+  function useForcedRerendering() {
+    const [, setState] = React10.useState({});
+    return React10.useCallback(() => {
+      setState({});
+    }, []);
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useId.mjs
+  var globalId = 0;
+  function useGlobalId(idOverride, prefix = "mui") {
+    const defaultId = React11.useRef(void 0);
+    const forceRerender = useForcedRerendering();
+    const id = idOverride ?? defaultId.current;
+    React11.useEffect(() => {
+      if (defaultId.current == null) {
+        globalId += 1;
+        defaultId.current = `${prefix}-${globalId}`;
+        if (idOverride == null) {
+          forceRerender();
+        }
+      }
+    }, [idOverride, prefix, forceRerender]);
+    return id;
+  }
+  var maybeReactUseId = SafeReact.useId;
+  function useId(idOverride, prefix) {
+    if (maybeReactUseId !== void 0) {
+      const reactId = maybeReactUseId();
+      return idOverride ?? (prefix ? `${prefix}-${reactId}` : reactId);
+    }
+    return useGlobalId(idOverride, prefix);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/useBaseUiId.mjs
+  function useBaseUiId(idOverride) {
+    return useId(idOverride, "base-ui");
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs
+  function createChangeEventDetails(reason, event, trigger, customProperties) {
+    let canceled = false;
+    let allowPropagation = false;
+    const custom = customProperties ?? EMPTY_OBJECT;
+    const details = {
+      reason,
+      event: event ?? new Event("base-ui"),
+      cancel() {
+        canceled = true;
+      },
+      allowPropagation() {
+        allowPropagation = true;
+      },
+      get isCanceled() {
+        return canceled;
+      },
+      get isPropagationAllowed() {
+        return allowPropagation;
+      },
+      trigger,
+      ...custom
+    };
+    return details;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/reason-parts.mjs
+  var reason_parts_exports = {};
+  __export(reason_parts_exports, {
+    cancelOpen: () => cancelOpen,
+    chipRemovePress: () => chipRemovePress,
+    clearPress: () => clearPress,
+    closePress: () => closePress,
+    closeWatcher: () => closeWatcher,
+    decrementPress: () => decrementPress,
+    disabled: () => disabled,
+    drag: () => drag,
+    escapeKey: () => escapeKey,
+    focusOut: () => focusOut,
+    imperativeAction: () => imperativeAction,
+    incrementPress: () => incrementPress,
+    initial: () => initial,
+    inputBlur: () => inputBlur,
+    inputChange: () => inputChange,
+    inputClear: () => inputClear,
+    inputPaste: () => inputPaste,
+    inputPress: () => inputPress,
+    itemPress: () => itemPress,
+    keyboard: () => keyboard,
+    linkPress: () => linkPress,
+    listNavigation: () => listNavigation,
+    missing: () => missing,
+    none: () => none,
+    outsidePress: () => outsidePress,
+    pointer: () => pointer,
+    popupClose: () => popupClose,
+    scrub: () => scrub,
+    siblingOpen: () => siblingOpen,
+    swipe: () => swipe,
+    trackPress: () => trackPress,
+    triggerFocus: () => triggerFocus,
+    triggerHover: () => triggerHover,
+    triggerPress: () => triggerPress,
+    wheel: () => wheel,
+    windowResize: () => windowResize
+  });
+  var none = "none";
+  var triggerPress = "trigger-press";
+  var triggerHover = "trigger-hover";
+  var triggerFocus = "trigger-focus";
+  var outsidePress = "outside-press";
+  var itemPress = "item-press";
+  var closePress = "close-press";
+  var linkPress = "link-press";
+  var clearPress = "clear-press";
+  var chipRemovePress = "chip-remove-press";
+  var trackPress = "track-press";
+  var incrementPress = "increment-press";
+  var decrementPress = "decrement-press";
+  var inputChange = "input-change";
+  var inputClear = "input-clear";
+  var inputBlur = "input-blur";
+  var inputPaste = "input-paste";
+  var inputPress = "input-press";
+  var focusOut = "focus-out";
+  var escapeKey = "escape-key";
+  var closeWatcher = "close-watcher";
+  var listNavigation = "list-navigation";
+  var keyboard = "keyboard";
+  var pointer = "pointer";
+  var drag = "drag";
+  var wheel = "wheel";
+  var scrub = "scrub";
+  var popupClose = "popup-close";
+  var cancelOpen = "cancel-open";
+  var siblingOpen = "sibling-open";
+  var disabled = "disabled";
+  var missing = "missing";
+  var initial = "initial";
+  var imperativeAction = "imperative-action";
+  var swipe = "swipe";
+  var windowResize = "window-resize";
+
+  // node_modules/.store/@floating-ui/utils@0.2.12-gOxTzMf36nCrbeHpEew-rw/node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs
+  function hasWindow() {
+    return typeof window !== "undefined";
+  }
+  function getNodeName(node) {
+    if (isNode(node)) {
+      return (node.nodeName || "").toLowerCase();
+    }
+    return "#document";
+  }
+  function getWindow(node) {
+    var _node$ownerDocument;
+    return (node == null || (_node$ownerDocument = node.ownerDocument) == null ? void 0 : _node$ownerDocument.defaultView) || window;
+  }
+  function getDocumentElement(node) {
+    var _ref;
+    return (_ref = (isNode(node) ? node.ownerDocument : node.document) || window.document) == null ? void 0 : _ref.documentElement;
+  }
+  function isNode(value) {
+    if (!hasWindow()) {
+      return false;
+    }
+    return value instanceof Node || value instanceof getWindow(value).Node;
+  }
+  function isElement(value) {
+    if (!hasWindow()) {
+      return false;
+    }
+    return value instanceof Element || value instanceof getWindow(value).Element;
+  }
+  function isHTMLElement(value) {
+    if (!hasWindow()) {
+      return false;
+    }
+    return value instanceof HTMLElement || value instanceof getWindow(value).HTMLElement;
+  }
+  function isShadowRoot(value) {
+    if (!hasWindow() || typeof ShadowRoot === "undefined") {
+      return false;
+    }
+    return value instanceof ShadowRoot || value instanceof getWindow(value).ShadowRoot;
+  }
+  function isOverflowElement(element) {
+    const {
+      overflow,
+      overflowX,
+      overflowY,
+      display
+    } = getComputedStyle2(element);
+    return /auto|scroll|overlay|hidden|clip/.test(overflow + overflowY + overflowX) && display !== "inline" && display !== "contents";
+  }
+  function isTableElement(element) {
+    return /^(table|td|th)$/.test(getNodeName(element));
+  }
+  function isTopLayer(element) {
+    try {
+      if (element.matches(":popover-open")) {
+        return true;
+      }
+    } catch (_e) {
+    }
+    try {
+      return element.matches(":modal");
+    } catch (_e) {
+      return false;
+    }
+  }
+  var willChangeRe = /transform|translate|scale|rotate|perspective|filter/;
+  var containRe = /paint|layout|strict|content/;
+  var isNotNone = (value) => !!value && value !== "none";
+  var isWebKitValue;
+  function isContainingBlock(elementOrCss) {
+    const css = isElement(elementOrCss) ? getComputedStyle2(elementOrCss) : elementOrCss;
+    return isNotNone(css.transform) || isNotNone(css.translate) || isNotNone(css.scale) || isNotNone(css.rotate) || isNotNone(css.perspective) || !isWebKit() && (isNotNone(css.backdropFilter) || isNotNone(css.filter)) || willChangeRe.test(css.willChange || "") || containRe.test(css.contain || "");
+  }
+  function getContainingBlock(element) {
+    let currentNode = getParentNode(element);
+    while (isHTMLElement(currentNode) && !isLastTraversableNode(currentNode)) {
+      if (isContainingBlock(currentNode)) {
+        return currentNode;
+      } else if (isTopLayer(currentNode)) {
+        return null;
+      }
+      currentNode = getParentNode(currentNode);
+    }
+    return null;
+  }
+  function isWebKit() {
+    if (isWebKitValue == null) {
+      isWebKitValue = typeof CSS !== "undefined" && CSS.supports && CSS.supports("-webkit-backdrop-filter", "none");
+    }
+    return isWebKitValue;
+  }
+  function isLastTraversableNode(node) {
+    return /^(html|body|#document)$/.test(getNodeName(node));
+  }
+  function getComputedStyle2(element) {
+    return getWindow(element).getComputedStyle(element);
+  }
+  function getNodeScroll(element) {
+    if (isElement(element)) {
+      return {
+        scrollLeft: element.scrollLeft,
+        scrollTop: element.scrollTop
+      };
+    }
+    return {
+      scrollLeft: element.scrollX,
+      scrollTop: element.scrollY
+    };
+  }
+  function getParentNode(node) {
+    if (getNodeName(node) === "html") {
+      return node;
+    }
+    const result = (
+      // Step into the shadow DOM of the parent of a slotted node.
+      node.assignedSlot || // DOM Element detected.
+      node.parentNode || // ShadowRoot detected.
+      isShadowRoot(node) && node.host || // Fallback.
+      getDocumentElement(node)
+    );
+    return isShadowRoot(result) ? result.host : result;
+  }
+  function getNearestOverflowAncestor(node) {
+    const parentNode = getParentNode(node);
+    if (isLastTraversableNode(parentNode)) {
+      return (node.ownerDocument || node).body;
+    }
+    if (isHTMLElement(parentNode) && isOverflowElement(parentNode)) {
+      return parentNode;
+    }
+    return getNearestOverflowAncestor(parentNode);
+  }
+  function getOverflowAncestors(node, list, traverseIframes) {
+    var _node$ownerDocument2;
+    if (list === void 0) {
+      list = [];
+    }
+    if (traverseIframes === void 0) {
+      traverseIframes = true;
+    }
+    const scrollableAncestor = getNearestOverflowAncestor(node);
+    const isBody = scrollableAncestor === ((_node$ownerDocument2 = node.ownerDocument) == null ? void 0 : _node$ownerDocument2.body);
+    const win = getWindow(scrollableAncestor);
+    if (isBody) {
+      const frameElement = getFrameElement(win);
+      return list.concat(win, win.visualViewport || [], isOverflowElement(scrollableAncestor) ? scrollableAncestor : [], frameElement && traverseIframes ? getOverflowAncestors(frameElement) : []);
+    } else {
+      return list.concat(scrollableAncestor, getOverflowAncestors(scrollableAncestor, [], traverseIframes));
+    }
+  }
+  function getFrameElement(win) {
+    return win.parent && Object.getPrototypeOf(win.parent) ? win.frameElement : null;
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/owner.mjs
+  function ownerDocument(node) {
+    return node?.ownerDocument || document;
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/addEventListener.mjs
+  function addEventListener(target, type, listener, options) {
+    target.addEventListener(type, listener, options);
+    return () => {
+      target.removeEventListener(type, listener, options);
+    };
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useValueAsRef.mjs
+  function useValueAsRef(value) {
+    const latest = useRefWithInit(createLatestRef, value).current;
+    latest.next = value;
+    useIsoLayoutEffect(latest.effect);
+    return latest;
+  }
+  function createLatestRef(value) {
+    const latest = {
+      current: value,
+      next: value,
+      effect: () => {
+        latest.current = latest.next;
+      }
+    };
+    return latest;
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/platform/parts.mjs
+  var parts_exports = {};
+  __export(parts_exports, {
+    engine: () => engine_exports,
+    env: () => env_exports,
+    mediaQuery: () => media_query_exports,
+    os: () => os_exports,
+    screenReader: () => screen_reader_exports
+  });
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/platform/os.mjs
+  var os_exports = {};
+  __export(os_exports, {
+    android: () => android,
+    apple: () => apple,
+    ios: () => ios,
+    linux: () => linux,
+    mac: () => mac,
+    windows: () => windows
+  });
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/platform/shared.mjs
+  function readRawData() {
+    if (typeof navigator === "undefined") {
+      return {
+        userAgent: "",
+        platform: "",
+        maxTouchPoints: 0
+      };
+    }
+    if (true) {
+      const uaData = navigator.userAgentData;
+      if (uaData && Array.isArray(uaData.brands)) {
+        return {
+          userAgent: uaData.brands.map(({
+            brand,
+            version: version2
+          }) => `${brand}/${version2}`).join(" "),
+          platform: uaData.platform ?? navigator.platform ?? "",
+          maxTouchPoints: navigator.maxTouchPoints ?? 0
+        };
+      }
+    }
+    return {
+      userAgent: navigator.userAgent,
+      platform: navigator.platform ?? "",
+      maxTouchPoints: navigator.maxTouchPoints ?? 0
+    };
+  }
+  var {
+    userAgent,
+    platform,
+    maxTouchPoints
+  } = readRawData();
+  var lowerUserAgent = userAgent.toLowerCase();
+  var lowerPlatform = platform.toLowerCase();
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/platform/os.mjs
+  var ios = /^i(os$|p)/.test(lowerPlatform) || lowerPlatform === "macintel" && maxTouchPoints > 1;
+  var ANDROID_STRING = "android";
+  var android = lowerPlatform === ANDROID_STRING || lowerUserAgent.includes(ANDROID_STRING);
+  var mac = !ios && lowerPlatform.startsWith("mac");
+  var windows = lowerPlatform.startsWith("win");
+  var linux = !android && /^(linux|chrome os)/.test(lowerPlatform);
+  var apple = mac || ios;
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/platform/engine.mjs
+  var engine_exports = {};
+  __export(engine_exports, {
+    blink: () => blink,
+    gecko: () => gecko,
+    webkit: () => webkit
+  });
+  var webkit = typeof CSS !== "undefined" && !!CSS.supports?.("-webkit-backdrop-filter:none");
+  var gecko = !webkit && lowerUserAgent.includes("firefox");
+  var blink = !webkit && lowerUserAgent.includes("chrom");
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/platform/screen-reader.mjs
+  var screen_reader_exports = {};
+  __export(screen_reader_exports, {
+    voiceOver: () => voiceOver
+  });
+  var voiceOver = apple;
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/platform/env.mjs
+  var env_exports = {};
+  __export(env_exports, {
+    jsdom: () => jsdom
+  });
+  var jsdom = /jsdom|happydom/.test(lowerUserAgent);
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/platform/media-query.mjs
+  var media_query_exports = {};
+  __export(media_query_exports, {
+    iOS: () => iOS
+  });
+  var iOS = "@supports (-webkit-touch-callout: none)";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/components/FloatingDelayGroup.mjs
+  var React12 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/utils/event.mjs
+  function isReactEvent(event) {
+    return "nativeEvent" in event;
+  }
+  function isVirtualClick(event) {
+    if (event.pointerType === "" && event.isTrusted) {
+      return true;
+    }
+    if (parts_exports.os.android && event.pointerType) {
+      return event.type === "click" && event.buttons === 1;
+    }
+    return event.detail === 0 && !event.pointerType;
+  }
+  function isMouseLikePointerType(pointerType, strict) {
+    const values = ["mouse", "pen"];
+    if (!strict) {
+      values.push("", void 0);
+    }
+    return values.includes(pointerType);
+  }
+  function isClickLikeEvent(event) {
+    const type = event.type;
+    return type === "click" || type === "mousedown" || type === "keydown" || type === "keyup";
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/shadowDom.mjs
+  function activeElement(doc) {
+    let element = doc.activeElement;
+    while (element?.shadowRoot?.activeElement != null) {
+      element = element.shadowRoot.activeElement;
+    }
+    return element;
+  }
+  function contains(parent, child) {
+    if (!parent || !child) {
+      return false;
+    }
+    const rootNode = child.getRootNode?.();
+    if (parent.contains(child)) {
+      return true;
+    }
+    if (rootNode && isShadowRoot(rootNode)) {
+      let next = child;
+      while (next) {
+        if (parent === next) {
+          return true;
+        }
+        next = next.parentNode || next.host;
+      }
+    }
+    return false;
+  }
+  function closest(node, selector) {
+    let current = node;
+    while (current) {
+      if (isElement(current) && current.matches(selector)) {
+        return current;
+      }
+      current = current.assignedSlot ?? current.parentNode ?? (isShadowRoot(current) ? current.host : null);
+    }
+    return null;
+  }
+  function getTarget(event) {
+    if ("composedPath" in event) {
+      return event.composedPath()[0] ?? event.target;
+    }
+    return event.target;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/utils/constants.mjs
+  var FOCUSABLE_ATTRIBUTE = "data-base-ui-focusable";
+  var TYPEABLE_SELECTOR = "input:not([type='hidden']):not([disabled]),[contenteditable]:not([contenteditable='false']),textarea:not([disabled])";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/CommonPopupDataAttributes.mjs
+  var open = "data-open";
+  var closed = "data-closed";
+  var anchorHidden = "data-anchor-hidden";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/CommonTriggerDataAttributes.mjs
+  var CommonTriggerDataAttributes_exports = {};
+  __export(CommonTriggerDataAttributes_exports, {
+    popupOpen: () => popupOpen,
+    pressed: () => pressed
+  });
+  var popupOpen = "data-popup-open";
+  var pressed = "data-pressed";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/popupStateMapping.mjs
+  var TRIGGER_HOOK = {
+    [popupOpen]: ""
+  };
+  var PRESSABLE_TRIGGER_HOOK = {
+    [popupOpen]: "",
+    [pressed]: ""
+  };
+  var POPUP_OPEN_HOOK = {
+    [open]: ""
+  };
+  var POPUP_CLOSED_HOOK = {
+    [closed]: ""
+  };
+  var ANCHOR_HIDDEN_HOOK = {
+    [anchorHidden]: ""
+  };
+  var triggerOpenStateMapping = {
+    open(value) {
+      if (value) {
+        return TRIGGER_HOOK;
+      }
+      return null;
+    }
+  };
+  var popupStateMapping = {
+    open(value) {
+      if (value) {
+        return POPUP_OPEN_HOOK;
+      }
+      return POPUP_CLOSED_HOOK;
+    },
+    anchorHidden(value) {
+      if (value) {
+        return ANCHOR_HIDDEN_HOOK;
+      }
+      return null;
+    }
+  };
+  var popupTransitionStateMapping = {
+    ...popupStateMapping,
+    ...transitionStatusMapping
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/trigger/TooltipTriggerDataAttributes.mjs
+  var popupOpen2 = CommonTriggerDataAttributes_exports.popupOpen;
+  var triggerDisabled = "data-trigger-disabled";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/utils/element.mjs
+  function isTargetInsideEnabledTrigger(target, triggerElements) {
+    if (!isElement(target)) {
+      return false;
+    }
+    const targetElement = target;
+    if (triggerElements.hasElement(targetElement)) {
+      return !targetElement.hasAttribute(triggerDisabled);
+    }
+    for (const [, trigger] of triggerElements.entries()) {
+      if (contains(trigger, targetElement)) {
+        return !trigger.hasAttribute(triggerDisabled);
+      }
+    }
+    return false;
+  }
+  function isEventTargetWithin(event, node) {
+    if (node == null) {
+      return false;
+    }
+    if ("composedPath" in event) {
+      return event.composedPath().includes(node);
+    }
+    const eventAgain = event;
+    return eventAgain.target != null && node.contains(eventAgain.target);
+  }
+  function isRootElement(element) {
+    return element.matches("html,body");
+  }
+  function isTypeableElement(element) {
+    return isHTMLElement(element) && element.matches(TYPEABLE_SELECTOR);
+  }
+  function isInteractiveElement(element) {
+    return closest(element, `button,a[href],[role="button"],select,[tabindex]:not([tabindex="-1"]),${TYPEABLE_SELECTOR}`) != null;
+  }
+  function matchesFocusVisible(element) {
+    if (!element || parts_exports.env.jsdom) {
+      return true;
+    }
+    try {
+      return element.matches(":focus-visible");
+    } catch (_e) {
+      return true;
+    }
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverShared.mjs
+  function resolveValue(value, pointerType) {
+    if (pointerType != null && !isMouseLikePointerType(pointerType)) {
+      return 0;
+    }
+    if (typeof value === "function") {
+      return value();
+    }
+    return value;
+  }
+  function getDelay(value, prop, pointerType) {
+    const result = resolveValue(value, pointerType);
+    if (typeof result === "number") {
+      return result;
+    }
+    return result?.[prop];
+  }
+  function getRestMs(value) {
+    if (typeof value === "function") {
+      return value();
+    }
+    return value;
+  }
+  function isClickLikeOpenEvent(openEventType, interactedInside) {
+    return interactedInside || openEventType === "click" || openEventType === "mousedown";
+  }
+  function isHoverOpenEvent(openEventType) {
+    return openEventType?.includes("mouse") && openEventType !== "mousedown";
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/components/FloatingDelayGroup.mjs
+  var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
+  var FloatingDelayGroupContext = /* @__PURE__ */ React12.createContext({
+    hasProvider: false,
+    timeoutMs: 0,
+    delayRef: {
+      current: 0
+    },
+    initialDelayRef: {
+      current: 0
+    },
+    timeout: new Timeout(),
+    currentIdRef: {
+      current: null
+    },
+    currentContextRef: {
+      current: null
+    }
+  });
+  if (true) FloatingDelayGroupContext.displayName = "FloatingDelayGroupContext";
+  function resetDelayRef(delayRef, initialDelayRef) {
+    delayRef.current = initialDelayRef.current;
+  }
+  function FloatingDelayGroup(props) {
+    const {
+      children,
+      delay,
+      timeoutMs = 0
+    } = props;
+    const delayRef = React12.useRef(delay);
+    const initialDelayRef = React12.useRef(delay);
+    const currentIdRef = React12.useRef(null);
+    const currentContextRef = React12.useRef(null);
+    const timeout = useTimeout();
+    useIsoLayoutEffect(() => {
+      initialDelayRef.current = delay;
+      if (!currentIdRef.current) {
+        delayRef.current = delay;
+        return;
+      }
+      delayRef.current = {
+        open: getDelay(delayRef.current, "open"),
+        close: getDelay(delay, "close")
+      };
+    }, [delay, currentIdRef, delayRef, initialDelayRef]);
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FloatingDelayGroupContext.Provider, {
+      value: React12.useMemo(() => ({
+        hasProvider: true,
+        delayRef,
+        initialDelayRef,
+        currentIdRef,
+        timeoutMs,
+        currentContextRef,
+        timeout
+      }), [timeoutMs, timeout]),
+      children
+    });
+  }
+  function useDelayGroup(store2, options = {
+    open: false
+  }) {
+    const {
+      open: open2
+    } = options;
+    const floatingId = store2.useState("floatingId");
+    const groupContext = React12.useContext(FloatingDelayGroupContext);
+    const {
+      currentIdRef,
+      delayRef,
+      timeoutMs,
+      initialDelayRef,
+      currentContextRef,
+      hasProvider,
+      timeout
+    } = groupContext;
+    const [isInstantPhase, setIsInstantPhase] = React12.useState(false);
+    const openRef = React12.useRef(open2);
+    useIsoLayoutEffect(() => {
+      openRef.current = open2;
+    }, [open2]);
+    useIsoLayoutEffect(() => {
+      function unset() {
+        currentContextRef.current?.setIsInstantPhase(false);
+        currentIdRef.current = null;
+        currentContextRef.current = null;
+        delayRef.current = initialDelayRef.current;
+        timeout.clear();
+      }
+      if (!currentIdRef.current) {
+        return void 0;
+      }
+      if (!open2 && currentIdRef.current === floatingId) {
+        setIsInstantPhase(false);
+        if (timeoutMs) {
+          const closingId = floatingId;
+          timeout.start(timeoutMs, () => {
+            if (store2.select("open") || currentIdRef.current && currentIdRef.current !== closingId) {
+              return;
+            }
+            unset();
+          });
+          return () => {
+            if (openRef.current || currentIdRef.current !== closingId) {
+              timeout.clear();
+            }
+          };
+        }
+        unset();
+      }
+      return void 0;
+    }, [open2, floatingId, currentIdRef, delayRef, timeoutMs, initialDelayRef, currentContextRef, timeout, store2]);
+    useIsoLayoutEffect(() => {
+      if (!open2) {
+        return;
+      }
+      const prevContext = currentContextRef.current;
+      const prevId = currentIdRef.current;
+      timeout.clear();
+      currentContextRef.current = {
+        onOpenChange: store2.setOpen,
+        setIsInstantPhase
+      };
+      currentIdRef.current = floatingId;
+      delayRef.current = {
+        open: 0,
+        close: getDelay(initialDelayRef.current, "close")
+      };
+      if (prevId !== null && prevId !== floatingId) {
+        setIsInstantPhase(true);
+        prevContext?.setIsInstantPhase(true);
+        prevContext?.onOpenChange(false, createChangeEventDetails(reason_parts_exports.none));
+      } else {
+        setIsInstantPhase(false);
+        prevContext?.setIsInstantPhase(false);
+      }
+    }, [open2, floatingId, store2, currentIdRef, delayRef, initialDelayRef, currentContextRef, timeout]);
+    useIsoLayoutEffect(() => {
+      return () => {
+        if (currentIdRef.current === floatingId) {
+          currentContextRef.current = null;
+          if (!openRef.current) {
+            return;
+          }
+          currentIdRef.current = null;
+          resetDelayRef(delayRef, initialDelayRef);
+          timeout.clear();
+        }
+      };
+    }, [currentContextRef, currentIdRef, delayRef, floatingId, initialDelayRef, timeout]);
+    return React12.useMemo(() => ({
+      activeIdRef: currentIdRef,
+      hasProvider,
+      delayRef,
+      isInstantPhase
+    }), [currentIdRef, hasProvider, delayRef, isInstantPhase]);
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/mergeCleanups.mjs
+  function mergeCleanups(...cleanups) {
+    return () => {
+      for (let i = 0; i < cleanups.length; i += 1) {
+        const cleanup = cleanups[i];
+        if (cleanup) {
+          cleanup();
+        }
+      }
+    };
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/FocusGuard.mjs
+  var React13 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/visuallyHidden.mjs
+  var visuallyHiddenBase = {
+    clipPath: "inset(50%)",
+    overflow: "hidden",
+    whiteSpace: "nowrap",
+    border: 0,
+    padding: 0,
+    width: 1,
+    height: 1,
+    margin: -1
+  };
+  var visuallyHidden = {
+    ...visuallyHiddenBase,
+    position: "fixed",
+    margin: 0,
+    top: 0,
+    left: 0
+  };
+  var visuallyHiddenInput = {
+    ...visuallyHiddenBase,
+    position: "absolute"
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/FocusGuard.mjs
+  var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
+  var FocusGuard = /* @__PURE__ */ React13.forwardRef(function FocusGuard2(props, ref) {
+    const [role, setRole] = React13.useState();
+    useIsoLayoutEffect(() => {
+      if (parts_exports.screenReader.voiceOver && parts_exports.engine.webkit) {
+        setRole("button");
+      }
+    }, []);
+    const restProps = {
+      tabIndex: 0,
+      // Role is only for VoiceOver
+      role
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", {
+      ...props,
+      ref,
+      style: visuallyHidden,
+      "aria-hidden": role ? void 0 : true,
+      ...restProps,
+      "data-base-ui-focus-guard": ""
+    });
+  });
+  if (true) FocusGuard.displayName = "FocusGuard";
+
+  // node_modules/.store/@floating-ui/utils@0.2.12-gOxTzMf36nCrbeHpEew-rw/node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
+  var min = Math.min;
+  var max = Math.max;
+  var round = Math.round;
+  var floor = Math.floor;
+  var createCoords = (v) => ({
+    x: v,
+    y: v
+  });
+  var oppositeSideMap = {
+    left: "right",
+    right: "left",
+    bottom: "top",
+    top: "bottom"
+  };
+  function clamp(start, value, end) {
+    return max(start, min(value, end));
+  }
+  function evaluate(value, param) {
+    return typeof value === "function" ? value(param) : value;
+  }
+  function getSide(placement) {
+    return placement.split("-")[0];
+  }
+  function getAlignment(placement) {
+    return placement.split("-")[1];
+  }
+  function getOppositeAxis(axis) {
+    return axis === "x" ? "y" : "x";
+  }
+  function getAxisLength(axis) {
+    return axis === "y" ? "height" : "width";
+  }
+  function getSideAxis(placement) {
+    const firstChar = placement[0];
+    return firstChar === "t" || firstChar === "b" ? "y" : "x";
+  }
+  function getAlignmentAxis(placement) {
+    return getOppositeAxis(getSideAxis(placement));
+  }
+  function getAlignmentSides(placement, rects, rtl) {
+    if (rtl === void 0) {
+      rtl = false;
+    }
+    const alignment = getAlignment(placement);
+    const alignmentAxis = getAlignmentAxis(placement);
+    const length = getAxisLength(alignmentAxis);
+    let mainAlignmentSide = alignmentAxis === "x" ? alignment === (rtl ? "end" : "start") ? "right" : "left" : alignment === "start" ? "bottom" : "top";
+    if (rects.reference[length] > rects.floating[length]) {
+      mainAlignmentSide = getOppositePlacement(mainAlignmentSide);
+    }
+    return [mainAlignmentSide, getOppositePlacement(mainAlignmentSide)];
+  }
+  function getExpandedPlacements(placement) {
+    const oppositePlacement = getOppositePlacement(placement);
+    return [getOppositeAlignmentPlacement(placement), oppositePlacement, getOppositeAlignmentPlacement(oppositePlacement)];
+  }
+  function getOppositeAlignmentPlacement(placement) {
+    return placement.includes("start") ? placement.replace("start", "end") : placement.replace("end", "start");
+  }
+  var lrPlacement = ["left", "right"];
+  var rlPlacement = ["right", "left"];
+  var tbPlacement = ["top", "bottom"];
+  var btPlacement = ["bottom", "top"];
+  function getSideList(side, isStart, rtl) {
+    switch (side) {
+      case "top":
+      case "bottom":
+        if (rtl) return isStart ? rlPlacement : lrPlacement;
+        return isStart ? lrPlacement : rlPlacement;
+      case "left":
+      case "right":
+        return isStart ? tbPlacement : btPlacement;
+      default:
+        return [];
+    }
+  }
+  function getOppositeAxisPlacements(placement, flipAlignment, direction, rtl) {
+    const alignment = getAlignment(placement);
+    let list = getSideList(getSide(placement), direction === "start", rtl);
+    if (alignment) {
+      list = list.map((side) => side + "-" + alignment);
+      if (flipAlignment) {
+        list = list.concat(list.map(getOppositeAlignmentPlacement));
+      }
+    }
+    return list;
+  }
+  function getOppositePlacement(placement) {
+    const side = getSide(placement);
+    return oppositeSideMap[side] + placement.slice(side.length);
+  }
+  function expandPaddingObject(padding) {
+    var _padding$top, _padding$right, _padding$bottom, _padding$left;
+    return {
+      top: (_padding$top = padding.top) != null ? _padding$top : 0,
+      right: (_padding$right = padding.right) != null ? _padding$right : 0,
+      bottom: (_padding$bottom = padding.bottom) != null ? _padding$bottom : 0,
+      left: (_padding$left = padding.left) != null ? _padding$left : 0
+    };
+  }
+  function getPaddingObject(padding) {
+    return typeof padding !== "number" ? expandPaddingObject(padding) : {
+      top: padding,
+      right: padding,
+      bottom: padding,
+      left: padding
+    };
+  }
+  function rectToClientRect(rect) {
+    const {
+      x,
+      y,
+      width,
+      height
+    } = rect;
+    return {
+      width,
+      height,
+      top: y,
+      left: x,
+      right: x + width,
+      bottom: y + height,
+      x,
+      y
+    };
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/utils/composite.mjs
+  function isHiddenByStyles(styles) {
+    return styles.visibility === "hidden" || styles.visibility === "collapse";
+  }
+  function isElementVisible(element, styles = element ? getComputedStyle2(element) : null) {
+    if (!element || !element.isConnected || !styles || isHiddenByStyles(styles)) {
+      return false;
+    }
+    if (typeof element.checkVisibility === "function") {
+      return element.checkVisibility();
+    }
+    return styles.display !== "none" && styles.display !== "contents";
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/utils/tabbable.mjs
+  var CANDIDATE_SELECTOR = 'a[href],button,input,select,textarea,summary,details,iframe,object,embed,[tabindex],[contenteditable]:not([contenteditable="false"]),audio[controls],video[controls]';
+  function getParentElement(element) {
+    const assignedSlot = element.assignedSlot;
+    if (assignedSlot) {
+      return assignedSlot;
+    }
+    if (element.parentElement) {
+      return element.parentElement;
+    }
+    const rootNode = element.getRootNode();
+    return isShadowRoot(rootNode) ? rootNode.host : null;
+  }
+  function getDetailsSummary(details) {
+    for (const child of Array.from(details.children)) {
+      if (getNodeName(child) === "summary") {
+        return child;
+      }
+    }
+    return null;
+  }
+  function isWithinOpenDetailsSummary(element, details) {
+    const summary = getDetailsSummary(details);
+    return !!summary && (element === summary || contains(summary, element));
+  }
+  function isFocusableCandidate(element) {
+    const nodeName = element ? getNodeName(element) : "";
+    return element != null && element.matches(CANDIDATE_SELECTOR) && (nodeName !== "summary" || element.parentElement != null && getNodeName(element.parentElement) === "details" && getDetailsSummary(element.parentElement) === element) && (nodeName !== "details" || getDetailsSummary(element) == null) && (nodeName !== "input" || element.type !== "hidden");
+  }
+  function isFocusableElement(element) {
+    if (!isFocusableCandidate(element) || !element.isConnected || element.matches(":disabled")) {
+      return false;
+    }
+    for (let current = element; current; current = getParentElement(current)) {
+      const isAncestor = current !== element;
+      const isSlot = getNodeName(current) === "slot";
+      if (current.hasAttribute("inert")) {
+        return false;
+      }
+      if (isAncestor && getNodeName(current) === "details" && !current.open && !isWithinOpenDetailsSummary(element, current) || current.hasAttribute("hidden") || !isSlot && !isVisibleInTabbableTree(current, isAncestor)) {
+        return false;
+      }
+    }
+    return true;
+  }
+  function isVisibleInTabbableTree(element, isAncestor) {
+    const styles = getComputedStyle2(element);
+    if (!isAncestor) {
+      return isElementVisible(element, styles);
+    }
+    return styles.display !== "none";
+  }
+  function getTabIndex(element) {
+    const tabIndex = element.tabIndex;
+    if (tabIndex < 0) {
+      const nodeName = getNodeName(element);
+      if (nodeName === "details" || nodeName === "audio" || nodeName === "video" || isHTMLElement(element) && element.isContentEditable) {
+        return 0;
+      }
+    }
+    return tabIndex;
+  }
+  function getNamedRadioInput(element) {
+    if (getNodeName(element) !== "input") {
+      return null;
+    }
+    const input = element;
+    return input.type === "radio" && input.name !== "" ? input : null;
+  }
+  function isTabbableRadio(element, candidates) {
+    const input = getNamedRadioInput(element);
+    if (!input) {
+      return true;
+    }
+    const checkedRadio = candidates.find((candidate) => {
+      const radio = getNamedRadioInput(candidate);
+      return radio?.name === input.name && radio.form === input.form && radio.checked;
+    });
+    if (checkedRadio) {
+      return checkedRadio === input;
+    }
+    return candidates.find((candidate) => {
+      const radio = getNamedRadioInput(candidate);
+      return radio?.name === input.name && radio.form === input.form;
+    }) === input;
+  }
+  function getComposedChildren(container) {
+    if (isHTMLElement(container) && getNodeName(container) === "slot") {
+      const assignedElements = container.assignedElements({
+        flatten: true
+      });
+      if (assignedElements.length > 0) {
+        return assignedElements;
+      }
+    }
+    if (isHTMLElement(container) && container.shadowRoot) {
+      return Array.from(container.shadowRoot.children);
+    }
+    return Array.from(container.children);
+  }
+  function appendCandidates(container, list) {
+    getComposedChildren(container).forEach((child) => {
+      if (isFocusableCandidate(child)) {
+        list.push(child);
+      }
+      appendCandidates(child, list);
+    });
+  }
+  function appendMatchingElements(container, selector, list) {
+    getComposedChildren(container).forEach((child) => {
+      if (isHTMLElement(child) && child.matches(selector)) {
+        list.push(child);
+      }
+      appendMatchingElements(child, selector, list);
+    });
+  }
+  function focusable(container) {
+    const candidates = [];
+    appendCandidates(container, candidates);
+    return candidates.filter(isFocusableElement);
+  }
+  function tabbable(container) {
+    const candidates = focusable(container);
+    return candidates.filter((element) => getTabIndex(element) >= 0 && isTabbableRadio(element, candidates));
+  }
+  function getTabbableIn(container, dir) {
+    const list = tabbable(container);
+    const len = list.length;
+    if (len === 0) {
+      return void 0;
+    }
+    const active = activeElement(ownerDocument(container));
+    const index2 = list.indexOf(active);
+    const nextIndex = index2 === -1 ? dir === 1 ? 0 : len - 1 : index2 + dir;
+    return list[nextIndex];
+  }
+  function getNextTabbable(referenceElement) {
+    return getTabbableIn(ownerDocument(referenceElement).body, 1) || referenceElement;
+  }
+  function getPreviousTabbable(referenceElement) {
+    return getTabbableIn(ownerDocument(referenceElement).body, -1) || referenceElement;
+  }
+  function isOutsideEvent(event, container) {
+    const containerElement = container || event.currentTarget;
+    const relatedTarget = event.relatedTarget;
+    return !relatedTarget || !contains(containerElement, relatedTarget);
+  }
+  function disableFocusInside(container) {
+    const tabbableElements = tabbable(container);
+    tabbableElements.forEach((element) => {
+      element.dataset.tabindex = element.getAttribute("tabindex") || "";
+      element.setAttribute("tabindex", "-1");
+    });
+  }
+  function enableFocusInside(container) {
+    const elements = [];
+    appendMatchingElements(container, "[data-tabindex]", elements);
+    elements.forEach((element) => {
+      const tabindex = element.dataset.tabindex;
+      delete element.dataset.tabindex;
+      if (tabindex) {
+        element.setAttribute("tabindex", tabindex);
+      } else {
+        element.removeAttribute("tabindex");
+      }
+    });
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/utils/nodes.mjs
+  function getNodeChildren(nodes, id, onlyOpenChildren = true) {
+    const directChildren = nodes.filter((node) => node.parentId === id);
+    return directChildren.flatMap((child) => [...!onlyOpenChildren || child.context?.open ? [child] : [], ...getNodeChildren(nodes, child.id, onlyOpenChildren)]);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/utils/createAttribute.mjs
+  function createAttribute(name) {
+    return `data-base-ui-${name}`;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/components/FloatingPortal.mjs
+  var React14 = __toESM(require_react(), 1);
+  var ReactDOM2 = __toESM(require_react_dom(), 1);
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/constants.mjs
+  var DISABLED_TRANSITIONS_STYLE = {
+    style: {
+      transition: "none"
+    }
+  };
+  var BASE_UI_SWIPE_IGNORE_ATTRIBUTE = "data-base-ui-swipe-ignore";
+  var LEGACY_SWIPE_IGNORE_ATTRIBUTE = "data-swipe-ignore";
+  var BASE_UI_SWIPE_IGNORE_SELECTOR = `[${BASE_UI_SWIPE_IGNORE_ATTRIBUTE}]`;
+  var LEGACY_SWIPE_IGNORE_SELECTOR = `[${LEGACY_SWIPE_IGNORE_ATTRIBUTE}]`;
+  var POPUP_COLLISION_AVOIDANCE = {
+    fallbackAxisSide: "end"
+  };
+  var ownerVisuallyHidden = {
+    clipPath: "inset(50%)",
+    position: "fixed",
+    top: 0,
+    left: 0
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/components/FloatingPortal.mjs
+  var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+  var PortalContext = /* @__PURE__ */ React14.createContext(null);
+  if (true) PortalContext.displayName = "PortalContext";
+  var usePortalContext = () => React14.useContext(PortalContext);
+  var attr = createAttribute("portal");
+  function useFloatingPortalNode(props = {}) {
+    const {
+      ref,
+      container: containerProp,
+      componentProps = EMPTY_OBJECT,
+      elementProps
+    } = props;
+    const uniqueId = useId();
+    const portalContext = usePortalContext();
+    const parentPortalNode = portalContext?.portalNode;
+    const [containerElement, setContainerElement] = React14.useState(null);
+    const [portalNode, setPortalNode] = React14.useState(null);
+    const setPortalNodeRef = useStableCallback((node) => {
+      if (node !== null) {
+        setPortalNode(node);
+      }
+    });
+    const containerRef = React14.useRef(null);
+    useIsoLayoutEffect(() => {
+      if (containerProp === null) {
+        if (containerRef.current) {
+          containerRef.current = null;
+          setPortalNode(null);
+          setContainerElement(null);
+        }
+        return;
+      }
+      const resolvedContainer = (containerProp && (isNode(containerProp) ? containerProp : containerProp.current)) ?? parentPortalNode ?? document.body;
+      if (resolvedContainer == null) {
+        if (containerRef.current) {
+          containerRef.current = null;
+          setPortalNode(null);
+          setContainerElement(null);
+        }
+        return;
+      }
+      if (containerRef.current !== resolvedContainer) {
+        containerRef.current = resolvedContainer;
+        setPortalNode(null);
+        setContainerElement(resolvedContainer);
+      }
+    }, [containerProp, parentPortalNode]);
+    const portalElement = useRenderElement("div", componentProps, {
+      ref: [ref, setPortalNodeRef],
+      props: [{
+        id: uniqueId,
+        [attr]: ""
+      }, elementProps]
+    });
+    const portalSubtree = containerElement && portalElement ? /* @__PURE__ */ ReactDOM2.createPortal(portalElement, containerElement) : null;
+    return {
+      node: portalNode,
+      // `id` and `render` props can override or remove the generated ID. Use the exact
+      // rendered value so `aria-owns` never points at an ID absent from the DOM.
+      nodeId: /* @__PURE__ */ React14.isValidElement(portalElement) ? portalElement.props.id : void 0,
+      subtree: portalSubtree
+    };
+  }
+  var FloatingPortal = /* @__PURE__ */ React14.forwardRef(function FloatingPortal2(componentProps, forwardedRef) {
+    const {
+      render,
+      className,
+      style,
+      children,
+      container,
+      portalOwnerRole,
+      ...elementProps
+    } = componentProps;
+    const {
+      node: portalNode,
+      nodeId: portalNodeId,
+      subtree: portalSubtree
+    } = useFloatingPortalNode({
+      container,
+      ref: forwardedRef,
+      componentProps,
+      elementProps
+    });
+    const beforeOutsideRef = React14.useRef(null);
+    const afterOutsideRef = React14.useRef(null);
+    const beforeInsideRef = React14.useRef(null);
+    const afterInsideRef = React14.useRef(null);
+    const [focusManagerState, setFocusManagerState] = React14.useState(null);
+    const focusInsideDisabledRef = React14.useRef(false);
+    const modal = focusManagerState?.modal;
+    const open2 = focusManagerState?.open;
+    const shouldRenderGuards = !!focusManagerState && !focusManagerState.modal && focusManagerState.open && !!portalNode;
+    React14.useEffect(() => {
+      if (!portalNode || modal) {
+        return void 0;
+      }
+      function onFocus(event) {
+        if (portalNode && event.relatedTarget && isOutsideEvent(event)) {
+          if (event.type === "focusin") {
+            if (focusInsideDisabledRef.current) {
+              enableFocusInside(portalNode);
+              focusInsideDisabledRef.current = false;
+            }
+          } else {
+            disableFocusInside(portalNode);
+            focusInsideDisabledRef.current = true;
+          }
+        }
+      }
+      return mergeCleanups(addEventListener(portalNode, "focusin", onFocus, true), addEventListener(portalNode, "focusout", onFocus, true));
+    }, [portalNode, modal]);
+    useIsoLayoutEffect(() => {
+      if (!portalNode || open2 !== true || !focusInsideDisabledRef.current) {
+        return;
+      }
+      enableFocusInside(portalNode);
+      focusInsideDisabledRef.current = false;
+    }, [open2, portalNode]);
+    const portalContextValue = React14.useMemo(() => ({
+      beforeOutsideRef,
+      afterOutsideRef,
+      beforeInsideRef,
+      afterInsideRef,
+      portalNode,
+      setFocusManagerState
+    }), [portalNode]);
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(React14.Fragment, {
+      children: [portalSubtree, /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(PortalContext.Provider, {
+        value: portalContextValue,
+        children: [shouldRenderGuards && portalNode && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(FocusGuard, {
+          "data-type": "outside",
+          ref: beforeOutsideRef,
+          onFocus: (event) => {
+            if (isOutsideEvent(event, portalNode)) {
+              beforeInsideRef.current?.focus();
+            } else {
+              const domReference = focusManagerState ? focusManagerState.domReference : null;
+              const prevTabbable = getPreviousTabbable(domReference);
+              prevTabbable?.focus();
+            }
+          }
+        }), shouldRenderGuards && portalNode && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", {
+          role: portalOwnerRole,
+          "aria-owns": portalNodeId,
+          style: ownerVisuallyHidden
+        }), portalNode && /* @__PURE__ */ ReactDOM2.createPortal(children, portalNode), shouldRenderGuards && portalNode && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(FocusGuard, {
+          "data-type": "outside",
+          ref: afterOutsideRef,
+          onFocus: (event) => {
+            if (isOutsideEvent(event, portalNode)) {
+              afterInsideRef.current?.focus();
+            } else {
+              const domReference = focusManagerState ? focusManagerState.domReference : null;
+              const nextTabbable = getNextTabbable(domReference);
+              nextTabbable?.focus();
+              if (focusManagerState?.closeOnFocusOut) {
+                focusManagerState?.onOpenChange(false, createChangeEventDetails(reason_parts_exports.focusOut, event.nativeEvent));
+              }
+            }
+          }
+        })]
+      })]
+    });
+  });
+  if (true) FloatingPortal.displayName = "FloatingPortal";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/components/FloatingTree.mjs
+  var React15 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/utils/createEventEmitter.mjs
+  function createEventEmitter() {
+    const map = /* @__PURE__ */ new Map();
+    return {
+      emit(event, data) {
+        map.get(event)?.forEach((listener) => listener(data));
+      },
+      on(event, listener) {
+        if (!map.has(event)) {
+          map.set(event, /* @__PURE__ */ new Set());
+        }
+        map.get(event).add(listener);
+      },
+      off(event, listener) {
+        map.get(event)?.delete(listener);
+      }
+    };
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/components/FloatingTree.mjs
+  var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+  var FloatingNodeContext = /* @__PURE__ */ React15.createContext(null);
+  if (true) FloatingNodeContext.displayName = "FloatingNodeContext";
+  var FloatingTreeContext = /* @__PURE__ */ React15.createContext(null);
+  if (true) FloatingTreeContext.displayName = "FloatingTreeContext";
+  var useFloatingParentNodeId = () => React15.useContext(FloatingNodeContext)?.id || null;
+  var useFloatingTree = (externalTree) => {
+    const contextTree = React15.useContext(FloatingTreeContext);
+    return externalTree ?? contextTree;
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/hooks/useClientPoint.mjs
+  var React16 = __toESM(require_react(), 1);
+  function createVirtualElement(domElement, data) {
+    let offsetX = null;
+    let offsetY = null;
+    let isAutoUpdateEvent = false;
+    return {
+      contextElement: domElement || void 0,
+      getBoundingClientRect() {
+        const domRect = domElement?.getBoundingClientRect() || {
+          width: 0,
+          height: 0,
+          x: 0,
+          y: 0
+        };
+        const isXAxis = data.axis === "x" || data.axis === "both";
+        const isYAxis = data.axis === "y" || data.axis === "both";
+        const canTrackCursorOnAutoUpdate = ["mouseenter", "mousemove"].includes(data.dataRef.current.openEvent?.type || "") && data.pointerType !== "touch";
+        const width = data.axis === "y" ? domRect.width : 0;
+        const height = data.axis === "x" ? domRect.height : 0;
+        let x = domRect.x;
+        let y = domRect.y;
+        if (offsetX == null && data.x && isXAxis) {
+          offsetX = domRect.x - data.x;
+        }
+        if (offsetY == null && data.y && isYAxis) {
+          offsetY = domRect.y - data.y;
+        }
+        x -= offsetX || 0;
+        y -= offsetY || 0;
+        if (!isAutoUpdateEvent || canTrackCursorOnAutoUpdate) {
+          x = isXAxis && data.x != null ? data.x : x;
+          y = isYAxis && data.y != null ? data.y : y;
+        }
+        isAutoUpdateEvent = true;
+        return {
+          width,
+          height,
+          x,
+          y,
+          top: y,
+          right: x + width,
+          bottom: y + height,
+          left: x
+        };
+      }
+    };
+  }
+  function isMouseBasedEvent(event) {
+    return event != null && event.clientX != null;
+  }
+  function useClientPoint(store2, props = {}) {
+    const {
+      enabled = true,
+      axis = "both"
+    } = props;
+    const open2 = store2.useState("open");
+    const floating = store2.useState("floatingElement");
+    const domReference = store2.useState("domReferenceElement");
+    const dataRef = store2.context.dataRef;
+    const initialRef = React16.useRef(false);
+    const cleanupListenerRef = React16.useRef(null);
+    const [pointerType, setPointerType] = React16.useState();
+    const [reactive, setReactive] = React16.useState([]);
+    const resetReference = useStableCallback((reference2) => {
+      store2.set("positionReference", reference2);
+    });
+    const setReference = useStableCallback((newX, newY, referenceElement) => {
+      if (initialRef.current) {
+        return;
+      }
+      if (dataRef.current.openEvent && !isMouseBasedEvent(dataRef.current.openEvent)) {
+        return;
+      }
+      store2.set("positionReference", createVirtualElement(referenceElement ?? domReference, {
+        x: newX,
+        y: newY,
+        axis,
+        dataRef,
+        pointerType
+      }));
+    });
+    const handleReferenceEnterOrMove = useStableCallback((event) => {
+      if (!open2) {
+        setReference(event.clientX, event.clientY, event.currentTarget);
+      } else if (!cleanupListenerRef.current) {
+        setReference(event.clientX, event.clientY, event.currentTarget);
+        setReactive([]);
+      }
+    });
+    const openCheck = isMouseLikePointerType(pointerType) ? floating : open2;
+    React16.useEffect(() => {
+      if (!enabled) {
+        resetReference(domReference);
+        return void 0;
+      }
+      if (!openCheck) {
+        return void 0;
+      }
+      function cleanupListener() {
+        cleanupListenerRef.current?.();
+        cleanupListenerRef.current = null;
+      }
+      const win = getWindow(floating);
+      function handleMouseMove(event) {
+        const target = getTarget(event);
+        if (!contains(floating, target)) {
+          setReference(event.clientX, event.clientY);
+        } else {
+          cleanupListener();
+        }
+      }
+      if (!dataRef.current.openEvent || isMouseBasedEvent(dataRef.current.openEvent)) {
+        cleanupListenerRef.current = addEventListener(win, "mousemove", handleMouseMove);
+      } else {
+        resetReference(domReference);
+      }
+      return cleanupListener;
+    }, [openCheck, enabled, floating, dataRef, domReference, store2, setReference, resetReference, reactive]);
+    React16.useEffect(() => () => {
+      store2.set("positionReference", null);
+    }, [store2]);
+    React16.useEffect(() => {
+      if (enabled && !floating) {
+        initialRef.current = false;
+      }
+    }, [enabled, floating]);
+    React16.useEffect(() => {
+      if (!enabled && open2) {
+        initialRef.current = true;
+      }
+    }, [enabled, open2]);
+    const reference = React16.useMemo(() => {
+      function setPointerTypeRef(event) {
+        setPointerType(event.pointerType);
+      }
+      return {
+        onPointerDown: setPointerTypeRef,
+        onPointerEnter: setPointerTypeRef,
+        onMouseMove: handleReferenceEnterOrMove,
+        onMouseEnter: handleReferenceEnterOrMove
+      };
+    }, [handleReferenceEnterOrMove]);
+    return React16.useMemo(() => enabled ? {
+      reference,
+      trigger: reference
+    } : {}, [enabled, reference]);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/hooks/useDismiss.mjs
+  var React17 = __toESM(require_react(), 1);
+  function alwaysFalse() {
+    return false;
+  }
+  function normalizeProp(normalizable) {
+    return {
+      escapeKey: typeof normalizable === "boolean" ? normalizable : normalizable?.escapeKey ?? false,
+      outsidePress: typeof normalizable === "boolean" ? normalizable : normalizable?.outsidePress ?? true
+    };
+  }
+  function useDismiss(store2, props = {}) {
+    const {
+      enabled = true,
+      escapeKey: escapeKey2 = true,
+      outsidePress: outsidePressProp = true,
+      outsidePressEvent = "sloppy",
+      referencePress = alwaysFalse,
+      bubbles,
+      externalTree
+    } = props;
+    const open2 = store2.useState("open");
+    const floatingElement = store2.useState("floatingElement");
+    const {
+      dataRef,
+      events
+    } = store2.context;
+    const tree = useFloatingTree(externalTree);
+    const outsidePressFn = useStableCallback(typeof outsidePressProp === "function" ? outsidePressProp : () => false);
+    const outsidePress2 = typeof outsidePressProp === "function" ? outsidePressFn : outsidePressProp;
+    const outsidePressEnabled = outsidePress2 !== false;
+    const getOutsidePressEventProp = useStableCallback(() => outsidePressEvent);
+    const {
+      escapeKey: escapeKeyBubbles,
+      outsidePress: outsidePressBubbles
+    } = normalizeProp(bubbles);
+    const pressStartedInsideRef = React17.useRef(false);
+    const pressStartPreventedRef = React17.useRef(false);
+    const suppressNextOutsideClickRef = React17.useRef(false);
+    const sawPressWhileOpenRef = React17.useRef(false);
+    const isComposingRef = React17.useRef(false);
+    const currentPointerTypeRef = React17.useRef("");
+    const touchStateRef = React17.useRef(null);
+    const cancelDismissOnEndTimeout = useTimeout();
+    const clearInsideReactTreeTimeout = useTimeout();
+    const compositionTimeout = useTimeout();
+    const clearInsideReactTree = useStableCallback(() => {
+      clearInsideReactTreeTimeout.clear();
+      dataRef.current.insideReactTree = false;
+    });
+    const hasBlockingChild = useStableCallback((bubbleKey) => {
+      const nodeId = dataRef.current.floatingContext?.nodeId;
+      const children = tree ? getNodeChildren(tree.nodesRef.current, nodeId) : [];
+      return children.some((child) => child.context?.open && !child.context.dataRef.current[bubbleKey]);
+    });
+    const isEventWithinOwnElements = useStableCallback((event) => {
+      return isEventTargetWithin(event, store2.select("floatingElement")) || isEventTargetWithin(event, store2.select("domReferenceElement"));
+    });
+    const closeOnReferencePress = useStableCallback((event) => {
+      if (!referencePress()) {
+        return;
+      }
+      store2.setOpen(false, createChangeEventDetails(reason_parts_exports.triggerPress, event.nativeEvent));
+    });
+    const closeOnEscapeKeyDown = useStableCallback((event) => {
+      if (!open2 || !enabled || !escapeKey2 || event.key !== "Escape") {
+        return;
+      }
+      const native = isReactEvent(event) ? event.nativeEvent : event;
+      if (isComposingRef.current || native.isComposing) {
+        return;
+      }
+      if (!escapeKeyBubbles && hasBlockingChild("__escapeKeyBubbles")) {
+        return;
+      }
+      const eventDetails = createChangeEventDetails(reason_parts_exports.escapeKey, native);
+      store2.setOpen(false, eventDetails);
+      if (!eventDetails.isCanceled) {
+        event.preventDefault();
+      }
+      if (!escapeKeyBubbles && !eventDetails.isPropagationAllowed) {
+        event.stopPropagation();
+      }
+    });
+    const markInsideReactTree = useStableCallback(() => {
+      dataRef.current.insideReactTree = true;
+      clearInsideReactTreeTimeout.start(0, clearInsideReactTree);
+    });
+    const markPressStartedInsideReactTree = useStableCallback((event) => {
+      if (!open2 || !enabled || event.button !== 0) {
+        return;
+      }
+      const target = getTarget(event.nativeEvent);
+      if (!contains(store2.select("floatingElement"), target)) {
+        return;
+      }
+      if (!pressStartedInsideRef.current) {
+        pressStartedInsideRef.current = true;
+        pressStartPreventedRef.current = false;
+      }
+    });
+    const markInsidePressStartPrevented = useStableCallback((event) => {
+      if (!open2 || !enabled) {
+        return;
+      }
+      if (!(event.defaultPrevented || event.nativeEvent.defaultPrevented)) {
+        return;
+      }
+      if (pressStartedInsideRef.current) {
+        pressStartPreventedRef.current = true;
+      }
+    });
+    React17.useEffect(() => {
+      function handleOpenChange(details) {
+        if (!details.open) {
+          sawPressWhileOpenRef.current = false;
+        }
+      }
+      events.on("openchange", handleOpenChange);
+      return () => {
+        events.off("openchange", handleOpenChange);
+      };
+    }, [events]);
+    React17.useEffect(() => clearInsideReactTree, [clearInsideReactTree]);
+    React17.useEffect(() => {
+      if (!open2 || !enabled) {
+        if (!open2) {
+          sawPressWhileOpenRef.current = false;
+          isComposingRef.current = false;
+          currentPointerTypeRef.current = "";
+          touchStateRef.current = null;
+        }
+        return clearInsideReactTree;
+      }
+      dataRef.current.__escapeKeyBubbles = escapeKeyBubbles;
+      dataRef.current.__outsidePressBubbles = outsidePressBubbles;
+      const preventedPressSuppressionTimeout = new Timeout();
+      const doc = ownerDocument(floatingElement);
+      function handleCompositionStart() {
+        compositionTimeout.clear();
+        isComposingRef.current = true;
+      }
+      function handleCompositionEnd() {
+        isComposingRef.current = true;
+        compositionTimeout.start(
+          // 0ms or 1ms don't work in Safari. 5ms appears to consistently work.
+          // Only apply to WebKit for the test to remain 0ms.
+          parts_exports.engine.webkit ? 5 : 0,
+          () => {
+            isComposingRef.current = false;
+          }
+        );
+      }
+      function suppressImmediateOutsideClickAfterPreventedStart() {
+        suppressNextOutsideClickRef.current = true;
+        preventedPressSuppressionTimeout.start(0, () => {
+          suppressNextOutsideClickRef.current = false;
+        });
+      }
+      function resetPressStartState() {
+        pressStartedInsideRef.current = false;
+        pressStartPreventedRef.current = false;
+      }
+      function getOutsidePressEvent() {
+        const type = currentPointerTypeRef.current;
+        const computedType = type === "pen" || !type ? "mouse" : type;
+        const outsidePressEventValue = getOutsidePressEventProp();
+        const resolved = typeof outsidePressEventValue === "function" ? outsidePressEventValue() : outsidePressEventValue;
+        if (typeof resolved === "string") {
+          return resolved;
+        }
+        return resolved[computedType];
+      }
+      function shouldIgnoreEvent(event) {
+        const computedOutsidePressEvent = getOutsidePressEvent();
+        return computedOutsidePressEvent === "intentional" && event.type !== "click" || computedOutsidePressEvent === "sloppy" && event.type === "click";
+      }
+      function isEventWithinFloatingTree(event) {
+        const nodeId = dataRef.current.floatingContext?.nodeId;
+        const targetIsInsideChildren = tree && getNodeChildren(tree.nodesRef.current, nodeId).some((node) => isEventTargetWithin(event, node.context?.elements.floating));
+        return isEventWithinOwnElements(event) || targetIsInsideChildren;
+      }
+      function closeOnPressOutside(event) {
+        if (shouldIgnoreEvent(event)) {
+          if (event.type !== "click" && !isEventWithinOwnElements(event)) {
+            preventedPressSuppressionTimeout.clear();
+            suppressNextOutsideClickRef.current = false;
+          }
+          clearInsideReactTree();
+          return;
+        }
+        if (dataRef.current.insideReactTree) {
+          clearInsideReactTree();
+          return;
+        }
+        const target = getTarget(event);
+        const inertSelector = `[${createAttribute("inert")}]`;
+        const targetRoot = isElement(target) ? target.getRootNode() : null;
+        const markers = Array.from((isShadowRoot(targetRoot) ? targetRoot : ownerDocument(store2.select("floatingElement"))).querySelectorAll(inertSelector));
+        const triggers = store2.context.triggerElements;
+        if (target && (triggers.hasElement(target) || triggers.hasMatchingElement((trigger) => contains(trigger, target)))) {
+          return;
+        }
+        let targetRootAncestor = isElement(target) ? target : null;
+        while (targetRootAncestor && !isLastTraversableNode(targetRootAncestor)) {
+          const nextParent = getParentNode(targetRootAncestor);
+          if (isLastTraversableNode(nextParent) || !isElement(nextParent)) {
+            break;
+          }
+          targetRootAncestor = nextParent;
+        }
+        if (markers.length && isElement(target) && !isRootElement(target) && // Clicked on a direct ancestor (e.g. FloatingOverlay).
+        !contains(target, store2.select("floatingElement")) && // If the target root element contains none of the markers, then the
+        // element was injected after the floating element rendered.
+        markers.every((marker) => !contains(targetRootAncestor, marker))) {
+          return;
+        }
+        if (isHTMLElement(target) && !("touches" in event)) {
+          const lastTraversableNode = isLastTraversableNode(target);
+          const style = getComputedStyle2(target);
+          const scrollRe = /auto|scroll/;
+          const isScrollableX = lastTraversableNode || scrollRe.test(style.overflowX);
+          const isScrollableY = lastTraversableNode || scrollRe.test(style.overflowY);
+          const canScrollX = isScrollableX && target.clientWidth > 0 && target.scrollWidth > target.clientWidth;
+          const canScrollY = isScrollableY && target.clientHeight > 0 && target.scrollHeight > target.clientHeight;
+          const isRTL4 = style.direction === "rtl";
+          const pressedVerticalScrollbar = canScrollY && (isRTL4 ? event.offsetX <= target.offsetWidth - target.clientWidth : event.offsetX > target.clientWidth);
+          const pressedHorizontalScrollbar = canScrollX && event.offsetY > target.clientHeight;
+          if (pressedVerticalScrollbar || pressedHorizontalScrollbar) {
+            return;
+          }
+        }
+        if (isEventWithinFloatingTree(event)) {
+          return;
+        }
+        if (getOutsidePressEvent() === "intentional") {
+          if (event.detail !== 0 && !isVirtualClick(event) && !sawPressWhileOpenRef.current) {
+            return;
+          }
+          if (suppressNextOutsideClickRef.current) {
+            preventedPressSuppressionTimeout.clear();
+            suppressNextOutsideClickRef.current = false;
+            return;
+          }
+        }
+        if (typeof outsidePress2 === "function" && !outsidePress2(event)) {
+          return;
+        }
+        if (hasBlockingChild("__outsidePressBubbles")) {
+          return;
+        }
+        store2.setOpen(false, createChangeEventDetails(reason_parts_exports.outsidePress, event));
+        clearInsideReactTree();
+      }
+      function handlePointerDown(event) {
+        if (getOutsidePressEvent() !== "sloppy" || event.pointerType === "touch" || !store2.select("open") || !enabled || isEventWithinOwnElements(event)) {
+          return;
+        }
+        closeOnPressOutside(event);
+      }
+      function handleTouchStart(event) {
+        if (getOutsidePressEvent() !== "sloppy" || !store2.select("open") || !enabled || isEventWithinOwnElements(event)) {
+          return;
+        }
+        const touch = event.touches[0];
+        if (touch) {
+          touchStateRef.current = {
+            startTime: Date.now(),
+            startX: touch.clientX,
+            startY: touch.clientY,
+            dismissOnTouchEnd: false,
+            dismissOnMouseDown: true
+          };
+          cancelDismissOnEndTimeout.start(1e3, () => {
+            if (touchStateRef.current) {
+              touchStateRef.current.dismissOnTouchEnd = false;
+              touchStateRef.current.dismissOnMouseDown = false;
+            }
+          });
+        }
+      }
+      function addTargetEventListenerOnce(event, listener) {
+        const target = getTarget(event);
+        if (!target) {
+          return;
+        }
+        const unsubscribe2 = addEventListener(target, event.type, () => {
+          listener(event);
+          unsubscribe2();
+        });
+      }
+      function handleTouchStartCapture(event) {
+        currentPointerTypeRef.current = "touch";
+        addTargetEventListenerOnce(event, handleTouchStart);
+      }
+      function closeOnPressOutsideCapture(event) {
+        cancelDismissOnEndTimeout.clear();
+        if (event.type === "pointerdown") {
+          if (event.button === 0) {
+            sawPressWhileOpenRef.current = true;
+          }
+          currentPointerTypeRef.current = event.pointerType;
+        }
+        if (event.type === "mousedown" && touchStateRef.current && !touchStateRef.current.dismissOnMouseDown) {
+          return;
+        }
+        addTargetEventListenerOnce(event, (targetEvent) => {
+          if (targetEvent.type === "pointerdown") {
+            handlePointerDown(targetEvent);
+          } else {
+            closeOnPressOutside(targetEvent);
+          }
+        });
+      }
+      function handlePressEndCapture(event) {
+        if (event.type === "pointercancel") {
+          sawPressWhileOpenRef.current = false;
+        }
+        if (!pressStartedInsideRef.current) {
+          return;
+        }
+        const pressStartedInsideDefaultPrevented = pressStartPreventedRef.current;
+        resetPressStartState();
+        if (getOutsidePressEvent() !== "intentional") {
+          return;
+        }
+        if (event.type === "pointercancel") {
+          if (pressStartedInsideDefaultPrevented) {
+            suppressImmediateOutsideClickAfterPreventedStart();
+          }
+          return;
+        }
+        if (isEventWithinFloatingTree(event)) {
+          return;
+        }
+        if (pressStartedInsideDefaultPrevented) {
+          suppressImmediateOutsideClickAfterPreventedStart();
+          return;
+        }
+        if (typeof outsidePress2 === "function" && !outsidePress2(event)) {
+          return;
+        }
+        preventedPressSuppressionTimeout.clear();
+        suppressNextOutsideClickRef.current = true;
+        clearInsideReactTree();
+      }
+      function handleTouchMove(event) {
+        if (getOutsidePressEvent() !== "sloppy" || !touchStateRef.current || isEventWithinOwnElements(event)) {
+          return;
+        }
+        const touch = event.touches[0];
+        if (!touch) {
+          return;
+        }
+        const deltaX = Math.abs(touch.clientX - touchStateRef.current.startX);
+        const deltaY = Math.abs(touch.clientY - touchStateRef.current.startY);
+        const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+        if (distance > 5) {
+          touchStateRef.current.dismissOnTouchEnd = true;
+        }
+        if (distance > 10) {
+          closeOnPressOutside(event);
+          cancelDismissOnEndTimeout.clear();
+          touchStateRef.current = null;
+        }
+      }
+      function handleTouchMoveCapture(event) {
+        addTargetEventListenerOnce(event, handleTouchMove);
+      }
+      function handleTouchEnd(event) {
+        if (getOutsidePressEvent() !== "sloppy" || !touchStateRef.current || isEventWithinOwnElements(event)) {
+          return;
+        }
+        if (touchStateRef.current.dismissOnTouchEnd) {
+          closeOnPressOutside(event);
+        }
+        cancelDismissOnEndTimeout.clear();
+        touchStateRef.current = null;
+      }
+      function handleTouchEndCapture(event) {
+        addTargetEventListenerOnce(event, handleTouchEnd);
+      }
+      const unsubscribe = mergeCleanups(escapeKey2 && mergeCleanups(addEventListener(doc, "keydown", closeOnEscapeKeyDown), addEventListener(doc, "compositionstart", handleCompositionStart), addEventListener(doc, "compositionend", handleCompositionEnd)), outsidePressEnabled && mergeCleanups(addEventListener(doc, "click", closeOnPressOutsideCapture, true), addEventListener(doc, "pointerdown", closeOnPressOutsideCapture, true), addEventListener(doc, "pointerup", handlePressEndCapture, true), addEventListener(doc, "pointercancel", handlePressEndCapture, true), addEventListener(doc, "mousedown", closeOnPressOutsideCapture, true), addEventListener(doc, "mouseup", handlePressEndCapture, true), addEventListener(doc, "touchstart", handleTouchStartCapture, {
+        capture: true,
+        passive: true
+      }), addEventListener(doc, "touchmove", handleTouchMoveCapture, {
+        capture: true,
+        passive: true
+      }), addEventListener(doc, "touchend", handleTouchEndCapture, {
+        capture: true,
+        passive: true
+      })));
+      return () => {
+        unsubscribe();
+        preventedPressSuppressionTimeout.clear();
+        resetPressStartState();
+        suppressNextOutsideClickRef.current = false;
+      };
+    }, [dataRef, floatingElement, escapeKey2, outsidePressEnabled, outsidePress2, open2, enabled, escapeKeyBubbles, outsidePressBubbles, closeOnEscapeKeyDown, clearInsideReactTree, getOutsidePressEventProp, hasBlockingChild, isEventWithinOwnElements, tree, store2, cancelDismissOnEndTimeout, compositionTimeout]);
+    const reference = React17.useMemo(() => ({
+      onKeyDown: closeOnEscapeKeyDown,
+      onPointerDown: closeOnReferencePress,
+      onClick: closeOnReferencePress
+    }), [closeOnEscapeKeyDown, closeOnReferencePress]);
+    const floating = React17.useMemo(() => ({
+      onKeyDown: closeOnEscapeKeyDown,
+      // `onMouseDown` may be blocked if `event.preventDefault()` is called in
+      // `onPointerDown`, such as with <NumberField.ScrubArea>.
+      // See https://github.com/mui/base-ui/pull/3379
+      onPointerDown: markInsidePressStartPrevented,
+      onMouseDown: markInsidePressStartPrevented,
+      onClickCapture: markInsideReactTree,
+      onMouseDownCapture(event) {
+        markInsideReactTree();
+        markPressStartedInsideReactTree(event);
+      },
+      onPointerDownCapture(event) {
+        markInsideReactTree();
+        markPressStartedInsideReactTree(event);
+      },
+      onMouseUpCapture: markInsideReactTree,
+      onTouchEndCapture: markInsideReactTree,
+      onTouchMoveCapture: markInsideReactTree
+    }), [closeOnEscapeKeyDown, markInsideReactTree, markPressStartedInsideReactTree, markInsidePressStartPrevented]);
+    return React17.useMemo(() => enabled ? {
+      reference,
+      floating,
+      trigger: reference
+    } : {}, [enabled, reference, floating]);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/popups/popupHandle.mjs
+  var BasePopupHandle = class {
+    /**
+     * Stores of every root currently using this handle, in attach order. A handle is meant to be used
+     * by a single mounted root, but roots can transiently overlap (e.g. during an animated route
+     * transition), so this stack lets `attachStore`'s cleanup restore the previous root instead of
+     * leaving a still-mounted root uncontrollable when a newer overlapping root detaches first.
+     */
+    attachedStores = [];
+    /**
+     * Store of the root that currently controls the handle: the most recently attached one still
+     * mounted, or `null` when no root is attached. Imperative methods are no-ops while this is `null`.
+     */
+    attachedStoreValue = null;
+    /**
+     * Listeners notified when `attachedStore` changes, so detached triggers can follow the store pointer.
+     */
+    storeListeners = /* @__PURE__ */ new Set();
+    /**
+     * Creates a handle backed by the store used while no root is attached.
+     *
+     * @param fallbackStore Inert, closed store handed to detached triggers while no root is attached,
+     * so they can render and register without a mounted root. Triggers register into whichever store
+     * `store` currently resolves to, so while detached they live in this store's trigger map and
+     * migrate themselves to the root's store (and back) as it attaches/detaches.
+     * @param componentName Component name used to prefix dev warnings, e.g. `'Menu'` produces
+     * `MenuHandle.open()` in warning text.
+     * @param throwOnMissingTrigger Whether `open(triggerId)` throws when no trigger with that id is
+     * registered. Anchored popups (Menu, Popover, Tooltip, PreviewCard) need a trigger to anchor to,
+     * so they throw; Dialog is not anchored and instead opens unassociated with a dev warning.
+     */
+    constructor(fallbackStore, componentName, throwOnMissingTrigger = true) {
+      this.fallbackStore = fallbackStore;
+      this.componentName = componentName;
+      this.throwOnMissingTrigger = throwOnMissingTrigger;
+    }
+    get attachedStore() {
+      return this.attachedStoreValue;
+    }
+    /**
+     * Store that detached triggers read from: the attached root's store, or an inert fallback store
+     * used while no root is attached.
+     * @internal
+     */
+    get store() {
+      return this.attachedStoreValue ?? this.fallbackStore;
+    }
+    /**
+     * Stable fallback store used for server rendering and hydration. Root stores cannot be recorded on
+     * the handle during render because a handle can be shared by concurrent server-rendered requests.
+     * @internal
+     */
+    get serverStore() {
+      return this.fallbackStore;
+    }
+    /**
+     * Subscribes to changes of the attached store pointer so detached triggers re-render and re-bind
+     * when a root attaches or detaches. Returns a function that removes the listener.
+     * @internal
+     */
+    subscribeStore(listener) {
+      this.storeListeners.add(listener);
+      return () => {
+        this.storeListeners.delete(listener);
+      };
+    }
+    /**
+     * Points the handle at a root's store and notifies subscribers so detached triggers re-render and
+     * re-register into it (their registration effect migrates them when the store pointer changes).
+     * Returns a cleanup function that detaches the store again.
+     * @internal
+     */
+    attachStore(newStore) {
+      this.attachedStores.push(newStore);
+      this.setActiveStore(newStore);
+      if (true) {
+        if (this.attachedStores.length > 1) {
+          const dev = this;
+          (dev.overlapWarningFrame ??= AnimationFrame.create()).request(() => {
+            if (this.attachedStores.length > 1) {
+              console.warn("Base UI: A handle is attached to more than one mounted root at the same time. The most recently mounted root takes over and the previous one stops being controlled by the handle. A handle should be used by a single root that stays mounted for the lifetime of the handle.");
+            }
+          });
+        }
+      }
+      return () => {
+        const index2 = this.attachedStores.lastIndexOf(newStore);
+        if (index2 !== -1) {
+          this.attachedStores.splice(index2, 1);
+        }
+        this.setActiveStore(this.attachedStores[this.attachedStores.length - 1] ?? null);
+      };
+    }
+    /**
+     * Sets the store that currently controls the handle and notifies subscribers when it changes, so
+     * detached triggers re-render and migrate their registration to the new store.
+     */
+    setActiveStore(store2) {
+      if (this.attachedStoreValue !== store2) {
+        this.attachedStoreValue = store2;
+        this.storeListeners.forEach((listener) => {
+          listener();
+        });
+      }
+    }
+    /**
+     * Opens the attached root's store and associates it with the trigger with the given id, or a
+     * no-op (with a dev warning) while no root is attached. Shared by every concrete handle's public
+     * `open()` method, which only narrows the parameter type.
+     *
+     * When a trigger id is given but no matching trigger is registered, anchored popups throw (see
+     * `throwOnMissingTrigger`); Dialog opens unassociated with a dev warning instead.
+     *
+     * This method should only be called in an event handler or an effect (not during rendering).
+     *
+     * @param triggerId ID of the trigger to associate with the popup, or `null`/`undefined` to open
+     * without associating any trigger.
+     */
+    openByTrigger(triggerId) {
+      const attachedStore = this.attachedStore;
+      if (attachedStore === null) {
+        if (true) {
+          console.warn(`Base UI: ${this.componentName}Handle.open() was called while no root using this handle is mounted. The call was ignored; mount a root with this handle before opening it imperatively.`);
+        }
+        return;
+      }
+      let triggerElement;
+      if (triggerId) {
+        for (let i = this.attachedStores.length - 1; i >= 0 && !triggerElement; i -= 1) {
+          triggerElement = this.attachedStores[i].context.triggerElements.getById(triggerId);
+        }
+        triggerElement ??= this.fallbackStore.context.triggerElements.getById(triggerId);
+      }
+      if (triggerId && !triggerElement) {
+        if (this.throwOnMissingTrigger) {
+          throw new Error(true ? `Base UI: ${this.componentName}Handle.open() was called with the trigger id "${triggerId}", but no matching trigger is registered with this handle. An anchored popup cannot open without a trigger to anchor to. Pass the id of a mounted ${this.componentName}.Trigger that has this handle set on its "handle" prop.` : formatErrorMessage_default(99, this.componentName, triggerId, this.componentName));
+        }
+        if (true) {
+          console.warn(`Base UI: ${this.componentName}Handle.open: No trigger found with id "${triggerId}". The popup will open, but the trigger will not be associated with it.`);
+        }
+      }
+      attachedStore.setOpen(true, createChangeEventDetails(reason_parts_exports.imperativeAction, void 0, triggerElement));
+    }
+    /**
+     * Closes the popup by setting the attached root's store to closed, or a no-op (with a dev warning)
+     * while no root is attached. Shared by every concrete handle's public `close()` method.
+     *
+     * This method should only be called in an event handler or an effect (not during rendering).
+     */
+    closePopup() {
+      const attachedStore = this.attachedStore;
+      if (attachedStore === null) {
+        if (true) {
+          console.warn(`Base UI: ${this.componentName}Handle.close() was called while no root using this handle is mounted. The call was ignored.`);
+        }
+        return;
+      }
+      attachedStore.setOpen(false, createChangeEventDetails(reason_parts_exports.imperativeAction));
+    }
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/popups/popupStoreUtils.mjs
+  var React19 = __toESM(require_react(), 1);
+  var ReactDOM3 = __toESM(require_react_dom(), 1);
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/hooks/useSyncedFloatingRootContext.mjs
+  function useSyncedFloatingRootContext(options) {
+    const {
+      popupStore,
+      treatPopupAsFloatingElement = false,
+      floatingRootContext: store2,
+      floatingId,
+      nested,
+      onOpenChange
+    } = options;
+    const open2 = popupStore.useState("open");
+    const referenceElement = popupStore.useState("activeTriggerElement");
+    const floatingElement = popupStore.useState(treatPopupAsFloatingElement ? "popupElement" : "positionerElement");
+    const handleOpenChange = onOpenChange;
+    popupStore.useSyncedValue("floatingId", floatingId);
+    useIsoLayoutEffect(() => {
+      const valuesToSync = {
+        open: open2,
+        floatingId,
+        referenceElement,
+        floatingElement
+      };
+      if (isElement(referenceElement)) {
+        valuesToSync.domReferenceElement = referenceElement;
+      }
+      if (store2.state.positionReference === store2.state.referenceElement) {
+        valuesToSync.positionReference = referenceElement;
+      }
+      store2.update(valuesToSync);
+    }, [open2, floatingId, referenceElement, floatingElement, store2]);
+    store2.context.onOpenChange = handleOpenChange;
+    store2.context.nested = nested;
+    return store2;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/useUnmountAfterClose.mjs
+  var React18 = __toESM(require_react(), 1);
+  function useUnmountAfterClose(parameters) {
+    const {
+      open: open2,
+      ref,
+      preventUnmountOnClose,
+      setPreventUnmountOnClose: setPreventUnmountOnCloseParam,
+      onUnmount,
+      animateInitialOpen
+    } = parameters;
+    const setPreventUnmountOnClose = useStableCallback(setPreventUnmountOnCloseParam);
+    const {
+      mounted,
+      setMounted,
+      transitionStatus
+    } = useTransitionStatus(open2, false, false, animateInitialOpen);
+    const preventUnmountingOnClose = open2 ? false : preventUnmountOnClose;
+    useIsoLayoutEffect(() => {
+      if (open2) {
+        setPreventUnmountOnClose(false);
+      }
+    }, [open2, setPreventUnmountOnClose]);
+    const mountedRef = React18.useRef(mounted);
+    const pendingUnmountRef = React18.useRef(false);
+    const rerender = useForcedRerendering();
+    const unmount = () => {
+      mountedRef.current = false;
+      setMounted(false);
+      onUnmount();
+    };
+    useIsoLayoutEffect(() => {
+      mountedRef.current = mounted;
+      if (pendingUnmountRef.current) {
+        pendingUnmountRef.current = false;
+        if (!open2 && mounted) {
+          unmount();
+        }
+      }
+    });
+    const forceUnmount = useStableCallback(() => {
+      if (!mountedRef.current) {
+        return;
+      }
+      if (open2) {
+        pendingUnmountRef.current = true;
+        rerender();
+        return;
+      }
+      unmount();
+    });
+    useOpenChangeComplete({
+      enabled: mounted && !open2 && !preventUnmountingOnClose,
+      open: open2,
+      ref,
+      onComplete() {
+        if (!open2) {
+          forceUnmount();
+        }
+      }
+    });
+    return {
+      mounted,
+      transitionStatus,
+      preventUnmountingOnClose,
+      forceUnmount
+    };
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/popups/popupStoreUtils.mjs
+  var FOCUSABLE_POPUP_PROPS = {
+    tabIndex: -1,
+    [FOCUSABLE_ATTRIBUTE]: ""
+  };
+  function usePopupRootStore(createStore, treatPopupAsFloatingElement = false) {
+    const floatingId = useId();
+    const nested = useFloatingParentNodeId() != null;
+    const store2 = useRefWithInit(() => createStore(floatingId, nested)).current;
+    useSyncedFloatingRootContext({
+      popupStore: store2,
+      treatPopupAsFloatingElement,
+      floatingRootContext: store2.state.floatingRootContext,
+      floatingId,
+      nested,
+      onOpenChange: store2.setOpen
+    });
+    return store2;
+  }
+  function PopupHandleAttachment({
+    handle,
+    store: store2
+  }) {
+    useIsoLayoutEffect(() => {
+      return handle.attachStore(store2);
+    }, [handle, store2]);
+    return null;
+  }
+  function syncTriggerCount(store2) {
+    const triggerCount = store2.context.triggerElements.size;
+    if (store2.select("open") && store2.state.triggerCount !== triggerCount) {
+      store2.set("triggerCount", triggerCount);
+    }
+  }
+  function useTriggerRegistration(id, store2) {
+    const registrationRef = React19.useRef(null);
+    return useStableCallback((element) => {
+      const registration = registrationRef.current;
+      if (registration !== null) {
+        if (registration.element === element && registration.store === store2 && registration.id === id) {
+          return;
+        }
+        registrationRef.current = null;
+        const registeredStore = registration.store;
+        if (registeredStore.context.triggerElements.getById(registration.id) === registration.element) {
+          registeredStore.context.triggerElements.delete(registration.id);
+          syncTriggerCount(registeredStore);
+        }
+      }
+      if (element !== null && id !== void 0) {
+        registrationRef.current = {
+          store: store2,
+          id,
+          element
+        };
+        store2.context.triggerElements.add(id, element);
+        syncTriggerCount(store2);
+      }
+    });
+  }
+  function createPopupOpenState(state, open2, trigger, preventUnmountOnClose = false) {
+    let preventUnmountingOnClose = state.preventUnmountingOnClose;
+    if (open2) {
+      preventUnmountingOnClose = false;
+    } else if (preventUnmountOnClose) {
+      preventUnmountingOnClose = true;
+    }
+    const triggerId = trigger?.id ?? null;
+    let activeTriggerId = state.activeTriggerId;
+    let activeTriggerElement = state.activeTriggerElement;
+    if (triggerId || open2) {
+      activeTriggerId = triggerId;
+      activeTriggerElement = trigger ?? null;
+    }
+    return {
+      open: open2,
+      preventUnmountingOnClose,
+      activeTriggerId,
+      activeTriggerElement,
+      // An open request without a trigger (a handle's `open(null)` or `openWithPayload()`) must not
+      // be reassociated with a lone registered trigger later on. Controlled and default opens never
+      // pass through here, so they keep claiming a lone trigger. A close request keeps the flag: a
+      // controlled root may decline it and stay open, so the Root clears the flag only once the
+      // popup is effectively closed.
+      openedWithoutTrigger: open2 ? trigger == null : state.openedWithoutTrigger
+    };
+  }
+  function attachPreventUnmountOnClose(eventDetails) {
+    let preventUnmountOnClose = false;
+    eventDetails.preventUnmountOnClose = () => {
+      preventUnmountOnClose = true;
+    };
+    return () => preventUnmountOnClose;
+  }
+  function applyPopupOpenChange(store2, nextOpen, eventDetails, options = {}) {
+    const reason = eventDetails.reason;
+    const isHover = reason === reason_parts_exports.triggerHover;
+    const isFocusOpen = nextOpen && reason === reason_parts_exports.triggerFocus;
+    const isDismissClose = !nextOpen && (reason === reason_parts_exports.triggerPress || reason === reason_parts_exports.escapeKey);
+    const shouldPreventUnmountOnClose = attachPreventUnmountOnClose(eventDetails);
+    store2.context.onOpenChange?.(nextOpen, eventDetails);
+    if (eventDetails.isCanceled) {
+      return;
+    }
+    options.onBeforeDispatch?.();
+    store2.state.floatingRootContext.dispatchOpenChange(nextOpen, eventDetails);
+    const changeState = () => {
+      const popupOpenState = createPopupOpenState(store2.state, nextOpen, eventDetails.trigger, shouldPreventUnmountOnClose());
+      const updatedState = {
+        ...options.extraState,
+        ...popupOpenState
+      };
+      if (isFocusOpen) {
+        updatedState.instantType = "focus";
+      } else if (isDismissClose) {
+        updatedState.instantType = "dismiss";
+      } else if (isHover) {
+        updatedState.instantType = void 0;
+      }
+      store2.update(updatedState);
+    };
+    if (isHover) {
+      ReactDOM3.flushSync(changeState);
+    } else {
+      changeState();
+    }
+  }
+  function useTriggerDataForwarding(triggerId, triggerElementRef, store2, stateUpdates) {
+    const isMountedByThisTrigger = store2.useState("isMountedByTrigger", triggerId);
+    const baseRegisterTrigger = useTriggerRegistration(triggerId, store2);
+    const applyTriggerData = useStableCallback((element) => {
+      const open2 = store2.select("open");
+      const activeTriggerId = store2.select("activeTriggerId");
+      if (activeTriggerId === triggerId) {
+        const changes = {
+          activeTriggerElement: element,
+          ...open2 ? stateUpdates : null
+        };
+        store2.update(changes);
+        return;
+      }
+      if (activeTriggerId == null && open2 && !store2.state.openedWithoutTrigger) {
+        const changes = {
+          activeTriggerId: triggerId ?? null,
+          activeTriggerElement: element,
+          ...stateUpdates
+        };
+        store2.update(changes);
+      }
+    });
+    const registerTrigger = useStableCallback((element) => {
+      baseRegisterTrigger(element);
+      if (element) {
+        applyTriggerData(element);
+      }
+    });
+    useIsoLayoutEffect(() => {
+      registerTrigger(triggerElementRef.current);
+      return () => registerTrigger(null);
+    }, [registerTrigger, triggerElementRef, store2, triggerId]);
+    useIsoLayoutEffect(() => {
+      if (isMountedByThisTrigger) {
+        const changes = {
+          activeTriggerElement: triggerElementRef.current,
+          ...stateUpdates
+        };
+        store2.update(changes);
+      }
+    }, [isMountedByThisTrigger, store2, triggerElementRef, ...Object.values(stateUpdates)]);
+    return {
+      registerTrigger,
+      isMountedByThisTrigger
+    };
+  }
+  function useImplicitActiveTrigger(store2, options = {}) {
+    const {
+      closeOnActiveTriggerUnmount = false
+    } = options;
+    const resolvedActiveTriggerIdRef = React19.useRef(null);
+    const open2 = store2.useState("open");
+    const reactiveTriggerCount = store2.useState("triggerCount");
+    const activeTriggerId = store2.useState("activeTriggerId");
+    const reactiveActiveTriggerElement = store2.useState("activeTriggerElement");
+    useIsoLayoutEffect(() => {
+      if (!open2) {
+        resolvedActiveTriggerIdRef.current = null;
+        if (store2.state.triggerCount !== 0) {
+          store2.set("triggerCount", 0);
+        }
+        if (store2.state.openedWithoutTrigger) {
+          store2.set("openedWithoutTrigger", false);
+        }
+        return;
+      }
+      const triggerCount = store2.context.triggerElements.size;
+      const stateUpdates = {};
+      if (store2.state.triggerCount !== triggerCount) {
+        stateUpdates.triggerCount = triggerCount;
+      }
+      const currentActiveTriggerId = store2.select("activeTriggerId");
+      let lostActiveTriggerId = null;
+      if (currentActiveTriggerId) {
+        const activeTriggerElement = store2.context.triggerElements.getById(currentActiveTriggerId);
+        if (!activeTriggerElement) {
+          for (const [triggerId, triggerElement] of store2.context.triggerElements.entries()) {
+            if (triggerElement === store2.state.activeTriggerElement) {
+              stateUpdates.activeTriggerId = triggerId;
+              stateUpdates.activeTriggerElement = triggerElement;
+              resolvedActiveTriggerIdRef.current = triggerId;
+              break;
+            }
+          }
+          if (stateUpdates.activeTriggerId === void 0) {
+            if (resolvedActiveTriggerIdRef.current === currentActiveTriggerId) {
+              lostActiveTriggerId = currentActiveTriggerId;
+            } else {
+              resolvedActiveTriggerIdRef.current = null;
+            }
+          }
+        } else {
+          resolvedActiveTriggerIdRef.current = currentActiveTriggerId;
+          if (activeTriggerElement !== store2.state.activeTriggerElement) {
+            stateUpdates.activeTriggerElement = activeTriggerElement;
+          }
+        }
+      } else {
+        resolvedActiveTriggerIdRef.current = null;
+      }
+      if (!lostActiveTriggerId && !currentActiveTriggerId && !store2.state.openedWithoutTrigger && triggerCount === 1) {
+        const iteratorResult = store2.context.triggerElements.entries().next();
+        if (!iteratorResult.done) {
+          const [implicitTriggerId, implicitTriggerElement] = iteratorResult.value;
+          stateUpdates.activeTriggerId = implicitTriggerId;
+          stateUpdates.activeTriggerElement = implicitTriggerElement;
+          resolvedActiveTriggerIdRef.current = implicitTriggerId;
+        }
+      }
+      if (stateUpdates.triggerCount !== void 0 || stateUpdates.activeTriggerId !== void 0 || stateUpdates.activeTriggerElement !== void 0) {
+        store2.update(stateUpdates);
+      }
+      if (lostActiveTriggerId) {
+        if (closeOnActiveTriggerUnmount) {
+          queueMicrotask(() => {
+            if (store2.select("open") && store2.select("activeTriggerId") === lostActiveTriggerId && !store2.context.triggerElements.getById(lostActiveTriggerId)) {
+              const eventDetails = createChangeEventDetails(reason_parts_exports.none);
+              store2.setOpen(false, eventDetails);
+              if (!eventDetails.isCanceled) {
+                store2.update({
+                  activeTriggerId: null,
+                  activeTriggerElement: null
+                });
+              }
+            }
+          });
+        }
+      }
+    }, [open2, store2, reactiveTriggerCount, activeTriggerId, reactiveActiveTriggerElement, closeOnActiveTriggerUnmount]);
+  }
+  function useOpenStateTransitions(open2, store2, onUnmount, animateInitialOpen) {
+    const {
+      mounted,
+      transitionStatus,
+      forceUnmount
+    } = useUnmountAfterClose({
+      open: open2,
+      ref: store2.context.popupRef,
+      preventUnmountOnClose: store2.useState("preventUnmountingOnClose"),
+      setPreventUnmountOnClose: (preventUnmountOnClose) => store2.set("preventUnmountingOnClose", preventUnmountOnClose),
+      animateInitialOpen,
+      onUnmount() {
+        store2.update({
+          activeTriggerId: null,
+          activeTriggerElement: null,
+          mounted: false,
+          preventUnmountingOnClose: false
+        });
+        onUnmount?.();
+        store2.context.onOpenChangeComplete?.(false);
+      }
+    });
+    useRefWithInit(() => {
+      store2.set("mounted", mounted);
+      return null;
+    });
+    store2.useSyncedValues({
+      mounted,
+      transitionStatus
+    });
+    return {
+      forceUnmount,
+      transitionStatus
+    };
+  }
+  function usePopupInteractionProps(store2, statePart) {
+    store2.useSyncedValues(statePart);
+    useIsoLayoutEffect(() => () => {
+      store2.update({
+        activeTriggerProps: EMPTY_OBJECT,
+        inactiveTriggerProps: EMPTY_OBJECT,
+        popupProps: EMPTY_OBJECT
+      });
+    }, [store2]);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/popups/popupTriggerMap.mjs
+  var devElementIdsByMap;
+  function getDevElementIds(map) {
+    devElementIdsByMap ??= /* @__PURE__ */ new WeakMap();
+    let elementIds = devElementIdsByMap.get(map);
+    if (!elementIds) {
+      elementIds = /* @__PURE__ */ new WeakMap();
+      devElementIdsByMap.set(map, elementIds);
+    }
+    return elementIds;
+  }
+  var PopupTriggerMap = class {
+    idMap = /* @__PURE__ */ new Map();
+    /**
+     * Adds a trigger element with the given ID.
+     *
+     * Note: The provided element is assumed to not be registered under multiple IDs.
+     */
+    add(id, element) {
+      if (true) {
+        const elementIds = getDevElementIds(this);
+        const existingId = elementIds.get(element);
+        if (existingId !== void 0 && existingId !== id) {
+          throw new Error("Base UI: A trigger element cannot be registered under multiple IDs in PopupTriggerMap.");
+        }
+        const previousElement = this.idMap.get(id);
+        if (previousElement !== void 0 && previousElement !== element) {
+          elementIds.delete(previousElement);
+        }
+        elementIds.set(element, id);
+      }
+      this.idMap.set(id, element);
+    }
+    /**
+     * Removes the trigger element with the given ID.
+     */
+    delete(id) {
+      if (true) {
+        const element = this.idMap.get(id);
+        if (element !== void 0) {
+          devElementIdsByMap?.get(this)?.delete(element);
+        }
+      }
+      this.idMap.delete(id);
+    }
+    /**
+     * Whether the given element is registered as a trigger.
+     */
+    hasElement(element) {
+      for (const registered of this.idMap.values()) {
+        if (registered === element) {
+          return true;
+        }
+      }
+      return false;
+    }
+    /**
+     * Whether there is a registered trigger element matching the given predicate.
+     */
+    hasMatchingElement(predicate) {
+      for (const element of this.idMap.values()) {
+        if (predicate(element)) {
+          return true;
+        }
+      }
+      return false;
+    }
+    /**
+     * Returns the trigger element associated with the given ID, or undefined if no such element exists.
+     */
+    getById(id) {
+      return this.idMap.get(id);
+    }
+    /**
+     * Returns an iterable of all registered trigger entries, where each entry is a tuple of [id, element].
+     */
+    entries() {
+      return this.idMap.entries();
+    }
+    /**
+     * Returns an iterable of all registered trigger elements.
+     */
+    elements() {
+      return this.idMap.values();
+    }
+    /**
+     * Returns the number of registered trigger elements.
+     */
+    get size() {
+      return this.idMap.size;
+    }
+  };
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/store/useStore.mjs
+  var React21 = __toESM(require_react(), 1);
+  var import_shim = __toESM(require_shim(), 1);
+  var import_with_selector = __toESM(require_with_selector(), 1);
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/fastHooks.mjs
+  var React20 = __toESM(require_react(), 1);
+  var hooks = [];
+  var currentInstance = void 0;
+  function getInstance() {
+    return currentInstance;
+  }
+  function register(hook) {
+    hooks.push(hook);
+  }
+  function fastComponent(fn) {
+    const FastComponent = (props, forwardedRef) => {
+      const instance = useRefWithInit(createInstance).current;
+      let result;
+      try {
+        currentInstance = instance;
+        for (const hook of hooks) {
+          hook.before(instance);
+        }
+        result = fn(props, forwardedRef);
+        for (const hook of hooks) {
+          hook.after(instance);
+        }
+        instance.didInitialize = true;
+      } finally {
+        currentInstance = void 0;
+      }
+      return result;
+    };
+    FastComponent.displayName = fn.displayName || fn.name;
+    return FastComponent;
+  }
+  function fastComponentRef(fn) {
+    return /* @__PURE__ */ React20.forwardRef(fastComponent(fn));
+  }
+  function createInstance() {
+    return {
+      didInitialize: false
+    };
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/store/useStore.mjs
+  var canUseRawUseSyncExternalStore = isReactVersionAtLeast(19);
+  var useStoreImplementation = canUseRawUseSyncExternalStore ? useStoreFast : useStoreLegacy;
+  function useStore(store2, selector, a1, a2, a3) {
+    return useStoreImplementation(store2, selector, a1, a2, a3);
+  }
+  function useStoreR19(store2, selector, a1, a2, a3) {
+    const getSelection = React21.useCallback(() => selector(store2.getSnapshot(), a1, a2, a3), [store2, selector, a1, a2, a3]);
+    return (0, import_shim.useSyncExternalStore)(store2.subscribe, getSelection, getSelection);
+  }
+  register({
+    before(instance) {
+      instance.syncIndex = 0;
+      if (!instance.didInitialize) {
+        instance.syncTick = 1;
+        instance.syncHooks = [];
+        instance.didChangeStore = true;
+        instance.getSnapshot = () => {
+          let didChange2 = false;
+          for (let i = 0; i < instance.syncHooks.length; i += 1) {
+            const hook = instance.syncHooks[i];
+            const value = hook.selector(hook.store.state, hook.a1, hook.a2, hook.a3);
+            if (!Object.is(hook.value, value)) {
+              didChange2 = true;
+              hook.value = value;
+            }
+          }
+          if (didChange2) {
+            instance.syncTick += 1;
+          }
+          return instance.syncTick;
+        };
+      }
+    },
+    after(instance) {
+      if (instance.syncHooks.length > 0) {
+        if (instance.didChangeStore) {
+          instance.didChangeStore = false;
+          instance.subscribe = (onStoreChange) => {
+            const stores = /* @__PURE__ */ new Set();
+            for (const hook of instance.syncHooks) {
+              stores.add(hook.store);
+            }
+            const unsubscribes = [];
+            for (const store2 of stores) {
+              unsubscribes.push(store2.subscribe(onStoreChange));
+            }
+            return () => {
+              for (const unsubscribe of unsubscribes) {
+                unsubscribe();
+              }
+            };
+          };
+        }
+        (0, import_shim.useSyncExternalStore)(instance.subscribe, instance.getSnapshot, instance.getSnapshot);
+      }
+    }
+  });
+  function useStoreFast(store2, selector, a1, a2, a3) {
+    const instance = getInstance();
+    if (!instance) {
+      return useStoreR19(store2, selector, a1, a2, a3);
+    }
+    const index2 = instance.syncIndex;
+    instance.syncIndex += 1;
+    let hook;
+    if (!instance.didInitialize) {
+      hook = {
+        store: store2,
+        selector,
+        a1,
+        a2,
+        a3,
+        value: selector(store2.getSnapshot(), a1, a2, a3)
+      };
+      instance.syncHooks.push(hook);
+    } else {
+      hook = instance.syncHooks[index2];
+      if (hook.store !== store2 || hook.selector !== selector || !Object.is(hook.a1, a1) || !Object.is(hook.a2, a2) || !Object.is(hook.a3, a3)) {
+        if (hook.store !== store2) {
+          instance.didChangeStore = true;
+        }
+        hook.store = store2;
+        hook.selector = selector;
+        hook.a1 = a1;
+        hook.a2 = a2;
+        hook.a3 = a3;
+        hook.value = selector(store2.getSnapshot(), a1, a2, a3);
+      }
+    }
+    return hook.value;
+  }
+  function useStoreLegacy(store2, selector, a1, a2, a3) {
+    return (0, import_with_selector.useSyncExternalStoreWithSelector)(store2.subscribe, store2.getSnapshot, store2.getSnapshot, (state) => selector(state, a1, a2, a3));
+  }
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/store/Store.mjs
+  var Store = class {
+    /**
+     * Creates a store with the given initial state, constructing the class it is called on.
+     * Calling it on a generic base class (e.g. `ReactStore.create(...)`) constructs that
+     * class but degrades the inferred instance type to `Store`; use `new` there instead.
+     */
+    static create(state) {
+      return new this(state);
+    }
+    /**
+     * The current state of the store.
+     * This property is updated immediately when the state changes as a result of calling {@link setState}, {@link update}, or {@link set}.
+     * To subscribe to state changes, use the {@link useState} method. The value returned by {@link useState} is updated after the component renders (similarly to React's useState).
+     * The values can be used directly (to avoid subscribing to the store) in effects or event handlers.
+     *
+     * Do not modify properties in state directly. Instead, use the provided methods to ensure proper state management and listener notification.
+     */
+    // Internal state to handle recursive `setState()` calls
+    constructor(state) {
+      this.state = state;
+      this.listeners = /* @__PURE__ */ new Set();
+      this.updateTick = 0;
+    }
+    /**
+     * Registers a listener that will be called whenever the store's state changes.
+     *
+     * @param fn The listener function to be called on state changes.
+     * @returns A function to unsubscribe the listener.
+     */
+    subscribe = (fn) => {
+      this.listeners.add(fn);
+      return () => {
+        this.listeners.delete(fn);
+      };
+    };
+    /**
+     * Returns the current state of the store.
+     */
+    getSnapshot = () => {
+      return this.state;
+    };
+    /**
+     * Updates the entire store's state and notifies all registered listeners.
+     *
+     * @param newState The new state to set for the store.
+     */
+    setState(newState) {
+      if (this.state === newState) {
+        return;
+      }
+      this.state = newState;
+      this.updateTick += 1;
+      const currentTick = this.updateTick;
+      for (const listener of this.listeners) {
+        if (currentTick !== this.updateTick) {
+          return;
+        }
+        listener(newState);
+      }
+    }
+    /**
+     * Merges the provided changes into the current state and notifies listeners if there are changes.
+     * Each value must match its state key. Pass an exact known subset rather than a broad
+     * `Partial<State>`, which may contain `undefined` for required state fields.
+     *
+     * @param changes An object containing the changes to apply to the current state.
+     */
+    update(changes) {
+      for (const key in changes) {
+        if (!Object.is(this.state[key], changes[key])) {
+          this.setState({
+            ...this.state,
+            ...changes
+          });
+          return;
+        }
+      }
+    }
+    /**
+     * Sets a specific key in the store's state to a new value and notifies listeners if the value has changed.
+     *
+     * @param key The key in the store's state to update.
+     * @param value The new value to set for the specified key.
+     */
+    set(key, value) {
+      if (!Object.is(this.state[key], value)) {
+        this.setState({
+          ...this.state,
+          [key]: value
+        });
+      }
+    }
+    /**
+     * Gives the state a new reference and updates all registered listeners.
+     */
+    notifyAll() {
+      const newState = {
+        ...this.state
+      };
+      this.setState(newState);
+    }
+    use(selector, a1, a2, a3) {
+      return useStore(this, selector, a1, a2, a3);
+    }
+  };
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/store/ReactStore.mjs
+  var React22 = __toESM(require_react(), 1);
+  var ReactStore = class extends Store {
+    /**
+     * Creates a new ReactStore instance.
+     *
+     * @param state Initial state of the store.
+     * @param context Non-reactive context values.
+     * @param selectors Optional selectors for use with `useState`.
+     */
+    constructor(state, context = {}, selectors3) {
+      super(state);
+      this.context = context;
+      this.selectors = selectors3;
+    }
+    /**
+     * Non-reactive values such as refs, callbacks, etc.
+     */
+    /**
+     * Synchronizes a single external value into the store.
+     *
+     * Note that the while the value in `state` is updated immediately, the value returned
+     * by `useState` is updated before the next render (similarly to React's `useState`).
+     */
+    useSyncedValue(key, value) {
+      React22.useDebugValue(key);
+      const store2 = this;
+      useIsoLayoutEffect(() => {
+        if (store2.state[key] !== value) {
+          store2.set(key, value);
+        }
+      }, [store2, key, value]);
+    }
+    /**
+     * Synchronizes a single external value into the store and
+     * cleans it up (sets to `undefined`) on unmount.
+     *
+     * Note that the while the value in `state` is updated immediately, the value returned
+     * by `useState` is updated before the next render (similarly to React's `useState`).
+     */
+    useSyncedValueWithCleanup(key, value) {
+      const store2 = this;
+      useIsoLayoutEffect(() => {
+        if (store2.state[key] !== value) {
+          store2.set(key, value);
+        }
+        return () => {
+          store2.set(key, void 0);
+        };
+      }, [store2, key, value]);
+    }
+    /**
+     * Synchronizes multiple external values into the store.
+     * Each value must match its state key. Pass an exact known subset rather than a broad
+     * `Partial<State>`, which may contain `undefined` for required state fields.
+     *
+     * Note that the while the values in `state` are updated immediately, the values returned
+     * by `useState` are updated before the next render (similarly to React's `useState`).
+     *
+     * @param statePart An exact subset of state fields to synchronize. Unknown keys are not accepted.
+     */
+    useSyncedValues(statePart) {
+      const store2 = this;
+      if (true) {
+        React22.useDebugValue(statePart, (p) => Object.keys(p));
+        const keys = React22.useRef(Object.keys(statePart)).current;
+        const nextKeys = Object.keys(statePart);
+        if (keys.length !== nextKeys.length || keys.some((key, index2) => key !== nextKeys[index2])) {
+          console.error("ReactStore.useSyncedValues expects the same prop keys on every render. Keys should be stable.");
+        }
+      }
+      const dependencies = Object.values(statePart);
+      useIsoLayoutEffect(() => {
+        store2.update(statePart);
+      }, [store2, ...dependencies]);
+    }
+    /**
+     * Registers a controllable prop pair (`controlled`, `defaultValue`) for a specific key. If `controlled`
+     * is non-undefined, the store's state at `key` is updated to match `controlled`.
+     */
+    useControlledProp(key, controlled) {
+      React22.useDebugValue(key);
+      const store2 = this;
+      const isControlled = controlled !== void 0;
+      useIsoLayoutEffect(() => {
+        if (isControlled && !Object.is(store2.state[key], controlled)) {
+          store2.setState({
+            ...store2.state,
+            [key]: controlled
+          });
+        }
+      }, [store2, key, controlled, isControlled]);
+      if (true) {
+        const cache = this.controlledValues ??= /* @__PURE__ */ new Map();
+        if (!cache.has(key)) {
+          cache.set(key, isControlled);
+        }
+        const previouslyControlled = cache.get(key);
+        if (previouslyControlled !== void 0 && previouslyControlled !== isControlled) {
+          console.error(`A component is changing the ${previouslyControlled ? "" : "un"}controlled state of ${key.toString()} to be ${previouslyControlled ? "un" : ""}controlled. Elements should not switch from uncontrolled to controlled (or vice versa).`);
+        }
+      }
+    }
+    /** Gets the current value from the store using a selector with the provided key.
+     *
+     * @param key Key of the selector to use.
+     */
+    select(key, a1, a2, a3) {
+      const selector = this.selectors[key];
+      return selector(this.state, a1, a2, a3);
+    }
+    /**
+     * Returns a value from the store's state using a selector function.
+     * Used to subscribe to specific parts of the state.
+     * This methods causes a rerender whenever the selected state changes.
+     *
+     * @param key Key of the selector to use.
+     */
+    useState(key, a1, a2, a3) {
+      React22.useDebugValue(key);
+      return useStore(this, this.selectors[key], a1, a2, a3);
+    }
+    /**
+     * Wraps a function with `useStableCallback` to ensure it has a stable reference
+     * and assigns it to the context.
+     *
+     * @param key Key of the event callback. Must be a function in the context.
+     * @param fn Function to assign.
+     */
+    useContextCallback(key, fn) {
+      React22.useDebugValue(key);
+      const stableFunction = useStableCallback(fn ?? NOOP);
+      this.context[key] = stableFunction;
+    }
+    /**
+     * Returns a stable setter function for a specific key in the store's state.
+     * It's commonly used to pass as a ref callback to React elements.
+     *
+     * @param key Key of the state to set.
+     */
+    useStateSetter(key) {
+      const ref = React22.useRef(void 0);
+      if (ref.current === void 0) {
+        ref.current = (value) => {
+          this.set(key, value);
+        };
+      }
+      return ref.current;
+    }
+    /**
+     * Observes changes derived from the store's selectors and calls the listener when the selected value changes.
+     *
+     * @param key Key of the selector to observe.
+     * @param listener Listener function called when the selector result changes.
+     */
+    observe(selector, listener) {
+      let selectFn;
+      if (typeof selector === "function") {
+        selectFn = selector;
+      } else {
+        selectFn = this.selectors[selector];
+      }
+      let prevValue = selectFn(this.state);
+      listener(prevValue, prevValue, this);
+      return this.subscribe((nextState) => {
+        const nextValue = selectFn(nextState);
+        if (!Object.is(prevValue, nextValue)) {
+          const oldValue = prevValue;
+          prevValue = nextValue;
+          listener(nextValue, oldValue, this);
+        }
+      });
+    }
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/components/FloatingRootStore.mjs
+  var selectors = {
+    open: (state) => state.open,
+    transitionStatus: (state) => state.transitionStatus,
+    domReferenceElement: (state) => state.domReferenceElement,
+    referenceElement: (state) => state.positionReference ?? state.referenceElement,
+    floatingElement: (state) => state.floatingElement,
+    floatingId: (state) => state.floatingId
+  };
+  var FloatingRootStore = class extends ReactStore {
+    constructor(options) {
+      const {
+        syncOnly,
+        nested,
+        onOpenChange,
+        triggerElements,
+        ...initialState
+      } = options;
+      super({
+        ...initialState,
+        positionReference: initialState.referenceElement,
+        domReferenceElement: initialState.referenceElement
+      }, {
+        onOpenChange,
+        dataRef: {
+          current: {}
+        },
+        events: createEventEmitter(),
+        nested,
+        triggerElements
+      }, selectors);
+      this.syncOnly = syncOnly;
+    }
+    /**
+     * Syncs the event used by hover logic to distinguish hover-open from click-like interaction.
+     */
+    syncOpenEvent = (newOpen, event) => {
+      if (!newOpen || !this.state.open || // Prevent a pending hover-open from overwriting a click-open event, while allowing
+      // click events to upgrade a hover-open.
+      event != null && isClickLikeEvent(event)) {
+        this.context.dataRef.current.openEvent = newOpen ? event : void 0;
+      }
+    };
+    /**
+     * Runs the root-owned side effects for an open state change.
+     */
+    dispatchOpenChange = (newOpen, eventDetails) => {
+      this.syncOpenEvent(newOpen, eventDetails.event);
+      const details = {
+        open: newOpen,
+        reason: eventDetails.reason,
+        nativeEvent: eventDetails.event,
+        nested: this.context.nested,
+        triggerElement: eventDetails.trigger
+      };
+      this.context.events.emit("openchange", details);
+    };
+    /**
+     * Emits the `openchange` event through the internal event emitter and calls the `onOpenChange` handler with the provided arguments.
+     *
+     * @param newOpen The new open state.
+     * @param eventDetails Details about the event that triggered the open state change.
+     */
+    setOpen = (newOpen, eventDetails) => {
+      if (this.syncOnly) {
+        this.context.onOpenChange?.(newOpen, eventDetails);
+        return;
+      }
+      this.dispatchOpenChange(newOpen, eventDetails);
+      this.context.onOpenChange?.(newOpen, eventDetails);
+    };
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/popups/store.mjs
+  function createInitialPopupStoreState(triggerElements, floatingId, nested = false) {
+    return {
+      open: false,
+      openProp: void 0,
+      mounted: false,
+      transitionStatus: void 0,
+      floatingRootContext: new FloatingRootStore({
+        open: false,
+        transitionStatus: void 0,
+        floatingElement: null,
+        referenceElement: null,
+        triggerElements,
+        floatingId,
+        syncOnly: true,
+        nested,
+        onOpenChange: void 0
+      }),
+      floatingId,
+      triggerCount: 0,
+      preventUnmountingOnClose: false,
+      payload: void 0,
+      activeTriggerId: null,
+      activeTriggerElement: null,
+      openedWithoutTrigger: false,
+      triggerIdProp: void 0,
+      popupElement: null,
+      positionerElement: null,
+      activeTriggerProps: EMPTY_OBJECT,
+      inactiveTriggerProps: EMPTY_OBJECT,
+      popupProps: EMPTY_OBJECT
+    };
+  }
+  var activeTriggerIdSelector = (state) => state.triggerIdProp ?? state.activeTriggerId;
+  var openSelector = (state) => state.openProp ?? state.open;
+  var popupIdSelector = (state) => {
+    const popupId = state.popupElement?.id ?? state.floatingId;
+    return popupId || void 0;
+  };
+  function triggerOwnsOpenPopup(state, triggerId) {
+    return triggerId !== void 0 && openSelector(state) && activeTriggerIdSelector(state) === triggerId;
+  }
+  function triggerOwnsOpenPopupOrIsOnlyTrigger(state, triggerId) {
+    if (triggerOwnsOpenPopup(state, triggerId)) {
+      return true;
+    }
+    return triggerId !== void 0 && openSelector(state) && activeTriggerIdSelector(state) == null && !state.openedWithoutTrigger && state.triggerCount === 1;
+  }
+  var popupStoreSelectors = {
+    open: openSelector,
+    mounted: (state) => state.mounted,
+    // `open` is written synchronously on an open change; `mounted`/`transitionStatus` sync in a
+    // layout effect. Match useTransitionStatus so a retained popup does not miss its starting phase.
+    transitionStatus: (state) => openSelector(state) && !state.mounted ? "starting" : state.transitionStatus,
+    floatingRootContext: (state) => state.floatingRootContext,
+    triggerCount: (state) => state.triggerCount,
+    preventUnmountingOnClose: (state) => state.preventUnmountingOnClose,
+    payload: (state) => state.payload,
+    activeTriggerId: activeTriggerIdSelector,
+    activeTriggerElement: (state) => state.mounted ? state.activeTriggerElement : null,
+    popupId: popupIdSelector,
+    /**
+     * Whether the trigger with the given ID was used to open the popup.
+     */
+    isTriggerActive: (state, triggerId) => triggerId !== void 0 && activeTriggerIdSelector(state) === triggerId,
+    /**
+     * Whether the popup is open and was activated by a trigger with the given ID.
+     */
+    isOpenedByTrigger: (state, triggerId) => triggerOwnsOpenPopup(state, triggerId),
+    /**
+     * Whether the popup is mounted and was activated by a trigger with the given ID.
+     */
+    isMountedByTrigger: (state, triggerId) => triggerId !== void 0 && activeTriggerIdSelector(state) === triggerId && state.mounted,
+    triggerProps: (state, isActive) => isActive ? state.activeTriggerProps : state.inactiveTriggerProps,
+    /**
+     * Popup id for the trigger that currently owns the open popup.
+     */
+    triggerPopupId: (state, triggerId) => triggerOwnsOpenPopupOrIsOnlyTrigger(state, triggerId) ? popupIdSelector(state) : void 0,
+    popupProps: (state) => state.popupProps,
+    popupElement: (state) => state.popupElement,
+    positionerElement: (state) => state.positionerElement
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/popups/usePopupHandleStore.mjs
+  var React23 = __toESM(require_react(), 1);
+  var import_shim2 = __toESM(require_shim(), 1);
+  function usePopupHandleStore(handle) {
+    const subscribe = React23.useCallback((listener) => {
+      if (handle === void 0) {
+        return NOOP;
+      }
+      return handle.subscribeStore(listener);
+    }, [handle]);
+    const getSnapshot = React23.useCallback(() => {
+      return handle === void 0 ? void 0 : handle.store;
+    }, [handle]);
+    return (0, import_shim2.useSyncExternalStore)(subscribe, getSnapshot, () => handle?.serverStore);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/hooks/useFocus.mjs
+  var React24 = __toESM(require_react(), 1);
+  var isMacSafari = parts_exports.os.mac && parts_exports.engine.webkit;
+  function useFocus(store2, props = {}) {
+    const {
+      enabled = true,
+      delay
+    } = props;
+    const {
+      events,
+      dataRef
+    } = store2.context;
+    const blockFocusRef = React24.useRef(false);
+    const blockedReferenceRef = React24.useRef(null);
+    const keyboardModalityRef = React24.useRef(true);
+    const timeout = useTimeout();
+    React24.useEffect(() => {
+      const domReference = store2.select("domReferenceElement");
+      if (!enabled) {
+        return void 0;
+      }
+      const win = getWindow(domReference);
+      function onBlur() {
+        const currentDomReference = store2.select("domReferenceElement");
+        if (!store2.select("open") && isHTMLElement(currentDomReference) && currentDomReference === activeElement(ownerDocument(currentDomReference))) {
+          blockFocusRef.current = true;
+          blockedReferenceRef.current = currentDomReference;
+        }
+      }
+      function onKeyDown() {
+        keyboardModalityRef.current = true;
+      }
+      function onPointerDown() {
+        keyboardModalityRef.current = false;
+      }
+      return mergeCleanups(addEventListener(win, "blur", onBlur), isMacSafari && addEventListener(win, "keydown", onKeyDown, true), isMacSafari && addEventListener(win, "pointerdown", onPointerDown, true));
+    }, [store2, enabled]);
+    React24.useEffect(() => {
+      if (!enabled) {
+        return void 0;
+      }
+      function onOpenChangeLocal(details) {
+        if (details.reason === reason_parts_exports.triggerPress || details.reason === reason_parts_exports.escapeKey) {
+          const referenceElement = store2.select("domReferenceElement");
+          if (isElement(referenceElement)) {
+            blockedReferenceRef.current = referenceElement;
+            blockFocusRef.current = true;
+          }
+        }
+      }
+      events.on("openchange", onOpenChangeLocal);
+      return () => {
+        events.off("openchange", onOpenChangeLocal);
+      };
+    }, [events, enabled, store2]);
+    const reference = React24.useMemo(() => {
+      function resetBlockedFocus() {
+        blockFocusRef.current = false;
+        blockedReferenceRef.current = null;
+      }
+      return {
+        onMouseLeave() {
+          resetBlockedFocus();
+        },
+        onFocus(event) {
+          const focusTarget = event.currentTarget;
+          if (blockFocusRef.current) {
+            if (blockedReferenceRef.current === focusTarget) {
+              return;
+            }
+            resetBlockedFocus();
+          }
+          const target = getTarget(event.nativeEvent);
+          if (isElement(target)) {
+            if (isMacSafari && !event.relatedTarget) {
+              if (!keyboardModalityRef.current && !isTypeableElement(target)) {
+                return;
+              }
+            } else if (!matchesFocusVisible(target)) {
+              return;
+            }
+          }
+          const movedFromOtherEnabledTrigger = isTargetInsideEnabledTrigger(event.relatedTarget, store2.context.triggerElements);
+          const {
+            nativeEvent,
+            currentTarget
+          } = event;
+          if (store2.select("open") && movedFromOtherEnabledTrigger || !delay) {
+            store2.setOpen(true, createChangeEventDetails(reason_parts_exports.triggerFocus, nativeEvent, currentTarget));
+            return;
+          }
+          timeout.start(delay, () => {
+            if (blockFocusRef.current) {
+              return;
+            }
+            store2.setOpen(true, createChangeEventDetails(reason_parts_exports.triggerFocus, nativeEvent, currentTarget));
+          });
+        },
+        onBlur(event) {
+          resetBlockedFocus();
+          const relatedTarget = event.relatedTarget;
+          const nativeEvent = event.nativeEvent;
+          const movedToFocusGuard = isElement(relatedTarget) && relatedTarget.hasAttribute(createAttribute("focus-guard")) && relatedTarget.getAttribute("data-type") === "outside";
+          timeout.start(0, () => {
+            const domReference = store2.select("domReferenceElement");
+            const activeEl = activeElement(ownerDocument(domReference));
+            if (!relatedTarget && activeEl === domReference) {
+              return;
+            }
+            if (contains(dataRef.current.floatingContext?.refs.floating.current, activeEl) || contains(domReference, activeEl) || movedToFocusGuard) {
+              return;
+            }
+            const nextFocusedElement = relatedTarget ?? activeEl;
+            if (isTargetInsideEnabledTrigger(nextFocusedElement, store2.context.triggerElements)) {
+              return;
+            }
+            store2.setOpen(false, createChangeEventDetails(reason_parts_exports.triggerFocus, nativeEvent));
+          });
+        }
+      };
+    }, [dataRef, delay, store2, timeout]);
+    return React24.useMemo(() => enabled ? {
+      reference,
+      trigger: reference
+    } : {}, [enabled, reference]);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverFloatingInteraction.mjs
+  var React25 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverInteractionSharedState.mjs
+  var HoverInteraction = class _HoverInteraction {
+    pointerType = void 0;
+    interactedInside = false;
+    handler = void 0;
+    blockMouseMove = true;
+    performedPointerEventsMutation = false;
+    pointerEventsScopeElement = null;
+    pointerEventsReferenceElement = null;
+    pointerEventsFloatingElement = null;
+    restTimeoutPending = false;
+    openChangeTimeout = new Timeout();
+    restTimeout = new Timeout();
+    handleCloseOptions = void 0;
+    static create() {
+      return new _HoverInteraction();
+    }
+    dispose = () => {
+      this.openChangeTimeout.clear();
+      this.restTimeout.clear();
+    };
+    disposeEffect = () => {
+      return this.dispose;
+    };
+  };
+  var pointerEventsMutationOwnerByScopeElement = /* @__PURE__ */ new WeakMap();
+  function clearSafePolygonPointerEventsMutation(instance) {
+    if (!instance.performedPointerEventsMutation) {
+      return;
+    }
+    const scopeElement = instance.pointerEventsScopeElement;
+    if (scopeElement && pointerEventsMutationOwnerByScopeElement.get(scopeElement) === instance) {
+      instance.pointerEventsScopeElement?.style.removeProperty("pointer-events");
+      instance.pointerEventsReferenceElement?.style.removeProperty("pointer-events");
+      instance.pointerEventsFloatingElement?.style.removeProperty("pointer-events");
+      pointerEventsMutationOwnerByScopeElement.delete(scopeElement);
+    }
+    instance.performedPointerEventsMutation = false;
+    instance.pointerEventsScopeElement = null;
+    instance.pointerEventsReferenceElement = null;
+    instance.pointerEventsFloatingElement = null;
+  }
+  function applySafePolygonPointerEventsMutation(instance, options) {
+    const {
+      scopeElement,
+      referenceElement,
+      floatingElement
+    } = options;
+    const existingOwner = pointerEventsMutationOwnerByScopeElement.get(scopeElement);
+    if (existingOwner && existingOwner !== instance) {
+      clearSafePolygonPointerEventsMutation(existingOwner);
+    }
+    clearSafePolygonPointerEventsMutation(instance);
+    instance.performedPointerEventsMutation = true;
+    instance.pointerEventsScopeElement = scopeElement;
+    instance.pointerEventsReferenceElement = referenceElement;
+    instance.pointerEventsFloatingElement = floatingElement;
+    pointerEventsMutationOwnerByScopeElement.set(scopeElement, instance);
+    scopeElement.style.pointerEvents = "none";
+    referenceElement.style.pointerEvents = "auto";
+    floatingElement.style.pointerEvents = "auto";
+  }
+  function useHoverInteractionSharedState(store2) {
+    const data = store2.context.dataRef.current;
+    const instance = useRefWithInit(() => data.hoverInteractionState ?? HoverInteraction.create()).current;
+    if (!data.hoverInteractionState) {
+      data.hoverInteractionState = instance;
+    }
+    useOnMount(data.hoverInteractionState.disposeEffect);
+    return data.hoverInteractionState;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverFloatingInteraction.mjs
+  function useHoverFloatingInteraction(store2, parameters = {}) {
+    const {
+      enabled = true,
+      closeDelay: closeDelayProp = 0,
+      nodeId: nodeIdProp
+    } = parameters;
+    const open2 = store2.useState("open");
+    const floatingElement = store2.useState("floatingElement");
+    const domReferenceElement = store2.useState("domReferenceElement");
+    const {
+      dataRef
+    } = store2.context;
+    const tree = useFloatingTree();
+    const parentId = useFloatingParentNodeId();
+    const instance = useHoverInteractionSharedState(store2);
+    const childClosedTimeout = useTimeout();
+    const isClickLikeOpenEvent2 = useStableCallback(() => {
+      return isClickLikeOpenEvent(dataRef.current.openEvent?.type, instance.interactedInside);
+    });
+    const isHoverOpen = useStableCallback(() => {
+      return isHoverOpenEvent(dataRef.current.openEvent?.type);
+    });
+    const clearPointerEvents = useStableCallback(() => {
+      clearSafePolygonPointerEventsMutation(instance);
+    });
+    useIsoLayoutEffect(() => {
+      if (!open2) {
+        instance.pointerType = void 0;
+        instance.restTimeoutPending = false;
+        instance.interactedInside = false;
+        clearPointerEvents();
+      }
+    }, [open2, instance, clearPointerEvents]);
+    React25.useEffect(() => {
+      return clearPointerEvents;
+    }, [clearPointerEvents]);
+    useIsoLayoutEffect(() => {
+      if (!enabled) {
+        return void 0;
+      }
+      if (open2 && instance.handleCloseOptions?.blockPointerEvents && isHoverOpen() && isElement(domReferenceElement) && floatingElement) {
+        const ref = domReferenceElement;
+        const floatingEl = floatingElement;
+        const doc = ownerDocument(floatingElement);
+        const parentFloating = tree?.nodesRef.current.find((node) => node.id === parentId)?.context?.elements.floating;
+        if (parentFloating) {
+          parentFloating.style.pointerEvents = "";
+        }
+        const cachedScopeElement = instance.pointerEventsScopeElement !== floatingEl ? instance.pointerEventsScopeElement : null;
+        const parentScopeElement = parentFloating !== floatingEl ? parentFloating : null;
+        const scopeElement = instance.handleCloseOptions?.getScope?.() ?? cachedScopeElement ?? parentScopeElement ?? closest(ref, "[data-rootownerid]") ?? doc.body;
+        applySafePolygonPointerEventsMutation(instance, {
+          scopeElement,
+          referenceElement: ref,
+          floatingElement: floatingEl
+        });
+        return () => {
+          clearPointerEvents();
+        };
+      }
+      return void 0;
+    }, [enabled, open2, domReferenceElement, floatingElement, instance, isHoverOpen, tree, parentId, clearPointerEvents]);
+    React25.useEffect(() => {
+      if (!enabled) {
+        return void 0;
+      }
+      function hasParentChildren() {
+        return !!(tree && parentId && getNodeChildren(tree.nodesRef.current, parentId).length > 0);
+      }
+      function closeWithDelay(event) {
+        const closeDelay = getDelay(closeDelayProp, "close", instance.pointerType);
+        const close = () => {
+          store2.setOpen(false, createChangeEventDetails(reason_parts_exports.triggerHover, event));
+          tree?.events.emit("floating.closed", event);
+        };
+        if (closeDelay) {
+          instance.openChangeTimeout.start(closeDelay, close);
+        } else {
+          instance.openChangeTimeout.clear();
+          close();
+        }
+      }
+      function handleInteractInside(event) {
+        const target = getTarget(event);
+        if (!isInteractiveElement(target)) {
+          instance.interactedInside = false;
+          return;
+        }
+        instance.interactedInside = closest(target, "[aria-haspopup]") != null;
+      }
+      function onFloatingMouseEnter() {
+        instance.openChangeTimeout.clear();
+        childClosedTimeout.clear();
+        tree?.events.off("floating.closed", onNodeClosed);
+        clearPointerEvents();
+      }
+      function onFloatingMouseLeave(event) {
+        if (hasParentChildren() && tree) {
+          tree.events.on("floating.closed", onNodeClosed);
+          return;
+        }
+        if (isTargetInsideEnabledTrigger(event.relatedTarget, store2.context.triggerElements)) {
+          return;
+        }
+        const currentNodeId = dataRef.current.floatingContext?.nodeId ?? nodeIdProp;
+        const relatedTarget = event.relatedTarget;
+        const isMovingIntoDescendantFloating = tree && currentNodeId && isElement(relatedTarget) && getNodeChildren(tree.nodesRef.current, currentNodeId, false).some((node) => contains(node.context?.elements.floating, relatedTarget));
+        if (isMovingIntoDescendantFloating) {
+          return;
+        }
+        if (instance.handler) {
+          instance.handler(event);
+          return;
+        }
+        clearPointerEvents();
+        if (isHoverOpen() && !isClickLikeOpenEvent2()) {
+          closeWithDelay(event);
+        }
+      }
+      function onNodeClosed(event) {
+        if (!tree || !parentId || hasParentChildren()) {
+          return;
+        }
+        childClosedTimeout.start(0, () => {
+          tree.events.off("floating.closed", onNodeClosed);
+          store2.setOpen(false, createChangeEventDetails(reason_parts_exports.triggerHover, event));
+          tree.events.emit("floating.closed", event);
+        });
+      }
+      const floating = floatingElement;
+      return mergeCleanups(floating && addEventListener(floating, "mouseenter", onFloatingMouseEnter), floating && addEventListener(floating, "mouseleave", onFloatingMouseLeave), floating && addEventListener(floating, "pointerdown", handleInteractInside, true), () => {
+        tree?.events.off("floating.closed", onNodeClosed);
+      });
+    }, [enabled, floatingElement, store2, dataRef, closeDelayProp, nodeIdProp, isHoverOpen, isClickLikeOpenEvent2, clearPointerEvents, instance, tree, parentId, childClosedTimeout]);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/hooks/useHoverReferenceInteraction.mjs
+  var React26 = __toESM(require_react(), 1);
+  var ReactDOM4 = __toESM(require_react_dom(), 1);
+  var EMPTY_REF = {
+    current: null
+  };
+  function useHoverReferenceInteraction(store2, props = {}) {
+    const {
+      enabled = true,
+      delay = 0,
+      handleClose = null,
+      mouseOnly = false,
+      restMs = 0,
+      move: move2 = true,
+      triggerElementRef = EMPTY_REF,
+      externalTree,
+      isActiveTrigger = true,
+      getHandleCloseContext,
+      isClosing,
+      shouldOpen: shouldOpenProp,
+      guardStaleOpen = false
+    } = props;
+    const {
+      dataRef,
+      events
+    } = store2.context;
+    const tree = useFloatingTree(externalTree);
+    const instance = useHoverInteractionSharedState(store2);
+    const isHoverCloseActiveRef = React26.useRef(false);
+    const handleCloseRef = useValueAsRef(handleClose);
+    const delayRef = useValueAsRef(delay);
+    const restMsRef = useValueAsRef(restMs);
+    const enabledRef = useValueAsRef(enabled);
+    const shouldOpenRef = useValueAsRef(shouldOpenProp);
+    const isClosingRef = useValueAsRef(isClosing);
+    const isClickLikeOpenEvent2 = useStableCallback(() => {
+      return isClickLikeOpenEvent(dataRef.current.openEvent?.type, instance.interactedInside);
+    });
+    const checkShouldOpen = useStableCallback(() => {
+      return shouldOpenRef.current?.() !== false;
+    });
+    const isOverInactiveTrigger = useStableCallback((currentDomReference, currentTarget, target) => {
+      const allTriggers = store2.context.triggerElements;
+      if (allTriggers.hasElement(currentTarget)) {
+        return !currentDomReference || !contains(currentDomReference, currentTarget);
+      }
+      if (!isElement(target)) {
+        return false;
+      }
+      const targetElement = target;
+      return allTriggers.hasMatchingElement((trigger) => contains(trigger, targetElement)) && (!currentDomReference || !contains(currentDomReference, targetElement));
+    });
+    const cleanupMouseMoveHandler = useStableCallback(() => {
+      if (!instance.handler) {
+        return;
+      }
+      const doc = ownerDocument(store2.select("domReferenceElement"));
+      doc.removeEventListener("mousemove", instance.handler);
+      instance.handler = void 0;
+    });
+    const clearPointerEvents = useStableCallback(() => {
+      clearSafePolygonPointerEventsMutation(instance);
+    });
+    if (isActiveTrigger) {
+      instance.handleCloseOptions = handleClose?.__options;
+    }
+    React26.useEffect(() => cleanupMouseMoveHandler, [cleanupMouseMoveHandler]);
+    React26.useEffect(() => {
+      if (!enabled) {
+        return void 0;
+      }
+      function onOpenChangeLocal(details) {
+        if (!details.open) {
+          isHoverCloseActiveRef.current = details.reason === reason_parts_exports.triggerHover;
+          cleanupMouseMoveHandler();
+          instance.openChangeTimeout.clear();
+          instance.restTimeout.clear();
+          instance.blockMouseMove = true;
+          instance.restTimeoutPending = false;
+        } else {
+          isHoverCloseActiveRef.current = false;
+        }
+      }
+      events.on("openchange", onOpenChangeLocal);
+      return () => {
+        events.off("openchange", onOpenChangeLocal);
+      };
+    }, [enabled, events, instance, cleanupMouseMoveHandler]);
+    React26.useEffect(() => {
+      if (!enabled) {
+        return void 0;
+      }
+      function closeWithDelay(event, runElseBranch = true) {
+        const closeDelay = getDelay(delayRef.current, "close", instance.pointerType);
+        if (closeDelay) {
+          instance.openChangeTimeout.start(closeDelay, () => {
+            store2.setOpen(false, createChangeEventDetails(reason_parts_exports.triggerHover, event));
+            tree?.events.emit("floating.closed", event);
+          });
+        } else if (runElseBranch) {
+          instance.openChangeTimeout.clear();
+          store2.setOpen(false, createChangeEventDetails(reason_parts_exports.triggerHover, event));
+          tree?.events.emit("floating.closed", event);
+        }
+      }
+      const trigger = triggerElementRef.current ?? (isActiveTrigger ? store2.select("domReferenceElement") : null);
+      if (!isElement(trigger)) {
+        return void 0;
+      }
+      function onMouseEnter(event) {
+        instance.openChangeTimeout.clear();
+        instance.blockMouseMove = false;
+        if (mouseOnly && !isMouseLikePointerType(instance.pointerType)) {
+          return;
+        }
+        const restMsValue = getRestMs(restMsRef.current);
+        const openDelay = getDelay(delayRef.current, "open", instance.pointerType);
+        const eventTarget = getTarget(event);
+        const currentTarget = event.currentTarget ?? null;
+        const currentDomReference = store2.select("domReferenceElement");
+        let triggerNode = currentTarget;
+        if (isElement(eventTarget) && !store2.context.triggerElements.hasElement(eventTarget)) {
+          for (const triggerElement of store2.context.triggerElements.elements()) {
+            if (contains(triggerElement, eventTarget)) {
+              triggerNode = triggerElement;
+              break;
+            }
+          }
+        }
+        if (isElement(currentTarget) && isElement(currentDomReference) && !store2.context.triggerElements.hasElement(currentTarget) && contains(currentTarget, currentDomReference)) {
+          triggerNode = currentDomReference;
+        }
+        const isOverInactive = triggerNode == null ? false : isOverInactiveTrigger(currentDomReference, triggerNode, eventTarget);
+        const isOpen = store2.select("open");
+        const isInClosingTransition = isClosingRef.current?.() ?? store2.select("transitionStatus") === "ending";
+        const isHoverCloseTransition = !isOpen && isInClosingTransition && isHoverCloseActiveRef.current;
+        const isReenteringSameTriggerDuringCloseTransition = !isOverInactive && isElement(triggerNode) && isElement(currentDomReference) && contains(currentDomReference, triggerNode) && isHoverCloseTransition;
+        const isRestOnlyDelay = restMsValue > 0 && !openDelay;
+        const shouldOpenImmediately = isOverInactive && (isOpen || isHoverCloseTransition) || isReenteringSameTriggerDuringCloseTransition;
+        const shouldOpen = !isOpen || isOverInactive;
+        if (shouldOpenImmediately) {
+          if (checkShouldOpen()) {
+            store2.setOpen(true, createChangeEventDetails(reason_parts_exports.triggerHover, event, triggerNode));
+          }
+          return;
+        }
+        if (isRestOnlyDelay) {
+          return;
+        }
+        if (openDelay) {
+          instance.openChangeTimeout.start(openDelay, () => {
+            if (shouldOpen && checkShouldOpen()) {
+              store2.setOpen(true, createChangeEventDetails(reason_parts_exports.triggerHover, event, triggerNode));
+            }
+          });
+        } else if (shouldOpen) {
+          if (checkShouldOpen()) {
+            store2.setOpen(true, createChangeEventDetails(reason_parts_exports.triggerHover, event, triggerNode));
+          }
+        }
+      }
+      function onMouseLeave(event) {
+        if (isClickLikeOpenEvent2()) {
+          clearPointerEvents();
+          return;
+        }
+        cleanupMouseMoveHandler();
+        const domReferenceElement = store2.select("domReferenceElement");
+        const doc = ownerDocument(domReferenceElement);
+        instance.restTimeout.clear();
+        instance.restTimeoutPending = false;
+        const handleCloseContextBase = dataRef.current.floatingContext ?? getHandleCloseContext?.();
+        if (isTargetInsideEnabledTrigger(event.relatedTarget, store2.context.triggerElements)) {
+          return;
+        }
+        if (handleCloseRef.current && handleCloseContextBase) {
+          if (!store2.select("open")) {
+            instance.openChangeTimeout.clear();
+          }
+          const currentTrigger = triggerElementRef.current;
+          instance.handler = handleCloseRef.current({
+            ...handleCloseContextBase,
+            tree,
+            x: event.clientX,
+            y: event.clientY,
+            onClose() {
+              clearPointerEvents();
+              cleanupMouseMoveHandler();
+              if (enabledRef.current && !isClickLikeOpenEvent2() && currentTrigger === store2.select("domReferenceElement")) {
+                closeWithDelay(event, true);
+              }
+            }
+          });
+          doc.addEventListener("mousemove", instance.handler);
+          instance.handler(event);
+          return;
+        }
+        const shouldClose = instance.pointerType === "touch" ? !contains(store2.select("floatingElement"), event.relatedTarget) : true;
+        if (shouldClose) {
+          closeWithDelay(event);
+        }
+      }
+      function onMouseOut(event) {
+        if (contains(trigger, event.relatedTarget)) {
+          return;
+        }
+        instance.openChangeTimeout.clear();
+        instance.restTimeout.clear();
+        instance.restTimeoutPending = false;
+      }
+      const staleOpenGuard = guardStaleOpen ? addEventListener(trigger, "mouseout", onMouseOut) : void 0;
+      if (move2) {
+        return mergeCleanups(addEventListener(trigger, "mousemove", onMouseEnter, {
+          once: true
+        }), addEventListener(trigger, "mouseenter", onMouseEnter), addEventListener(trigger, "mouseleave", onMouseLeave), staleOpenGuard);
+      }
+      return mergeCleanups(addEventListener(trigger, "mouseenter", onMouseEnter), addEventListener(trigger, "mouseleave", onMouseLeave), staleOpenGuard);
+    }, [cleanupMouseMoveHandler, clearPointerEvents, dataRef, delayRef, store2, enabled, handleCloseRef, instance, isActiveTrigger, isOverInactiveTrigger, isClickLikeOpenEvent2, mouseOnly, move2, restMsRef, triggerElementRef, tree, enabledRef, getHandleCloseContext, isClosingRef, checkShouldOpen, guardStaleOpen]);
+    return React26.useMemo(() => {
+      if (!enabled) {
+        return void 0;
+      }
+      function setPointerRef(event) {
+        instance.pointerType = event.pointerType;
+      }
+      return {
+        onPointerDown: setPointerRef,
+        onPointerEnter: setPointerRef,
+        onMouseMove(event) {
+          const {
+            nativeEvent
+          } = event;
+          const trigger = event.currentTarget;
+          const currentDomReference = store2.select("domReferenceElement");
+          const currentOpen = store2.select("open");
+          const isOverInactive = isOverInactiveTrigger(currentDomReference, trigger, event.target);
+          if (mouseOnly && !isMouseLikePointerType(instance.pointerType)) {
+            return;
+          }
+          if (currentOpen && isOverInactive && instance.handleCloseOptions?.blockPointerEvents) {
+            const floatingElement = store2.select("floatingElement");
+            if (floatingElement) {
+              const scopeElement = instance.handleCloseOptions?.getScope?.() ?? trigger.ownerDocument.body;
+              applySafePolygonPointerEventsMutation(instance, {
+                scopeElement,
+                referenceElement: trigger,
+                floatingElement
+              });
+            }
+          }
+          const restMsValue = getRestMs(restMsRef.current);
+          if (currentOpen && !isOverInactive || restMsValue === 0) {
+            return;
+          }
+          if (!isOverInactive && instance.restTimeoutPending && event.movementX ** 2 + event.movementY ** 2 < 2) {
+            return;
+          }
+          instance.restTimeout.clear();
+          function handleMouseMove() {
+            instance.restTimeoutPending = false;
+            if (isClickLikeOpenEvent2()) {
+              return;
+            }
+            const latestOpen = store2.select("open");
+            if (!instance.blockMouseMove && (!latestOpen || isOverInactive) && checkShouldOpen()) {
+              store2.setOpen(true, createChangeEventDetails(reason_parts_exports.triggerHover, nativeEvent, trigger));
+            }
+          }
+          if (instance.pointerType === "touch") {
+            ReactDOM4.flushSync(() => {
+              handleMouseMove();
+            });
+          } else if (isOverInactive && currentOpen) {
+            handleMouseMove();
+          } else {
+            instance.restTimeoutPending = true;
+            instance.restTimeout.start(restMsValue, handleMouseMove);
+          }
+        }
+      };
+    }, [enabled, instance, isClickLikeOpenEvent2, isOverInactiveTrigger, mouseOnly, store2, restMsRef, checkShouldOpen]);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/safePolygon.mjs
+  var CURSOR_SPEED_THRESHOLD = 0.1;
+  var CURSOR_SPEED_THRESHOLD_SQUARED = CURSOR_SPEED_THRESHOLD * CURSOR_SPEED_THRESHOLD;
+  var POLYGON_BUFFER = 0.5;
+  function hasIntersectingEdge(pointX, pointY, xi, yi, xj, yj) {
+    return yi >= pointY !== yj >= pointY && pointX <= (xj - xi) * (pointY - yi) / (yj - yi) + xi;
+  }
+  function isPointInQuadrilateral(pointX, pointY, x1, y1, x2, y2, x3, y3, x4, y4) {
+    let isInsideValue = false;
+    if (hasIntersectingEdge(pointX, pointY, x1, y1, x2, y2)) {
+      isInsideValue = !isInsideValue;
+    }
+    if (hasIntersectingEdge(pointX, pointY, x2, y2, x3, y3)) {
+      isInsideValue = !isInsideValue;
+    }
+    if (hasIntersectingEdge(pointX, pointY, x3, y3, x4, y4)) {
+      isInsideValue = !isInsideValue;
+    }
+    if (hasIntersectingEdge(pointX, pointY, x4, y4, x1, y1)) {
+      isInsideValue = !isInsideValue;
+    }
+    return isInsideValue;
+  }
+  function isInsideRect(pointX, pointY, rect) {
+    return pointX >= rect.x && pointX <= rect.x + rect.width && pointY >= rect.y && pointY <= rect.y + rect.height;
+  }
+  function isInsideAxisAlignedRect(pointX, pointY, x1, y1, x2, y2) {
+    const minX = Math.min(x1, x2);
+    const maxX = Math.max(x1, x2);
+    const minY = Math.min(y1, y2);
+    const maxY = Math.max(y1, y2);
+    return pointX >= minX && pointX <= maxX && pointY >= minY && pointY <= maxY;
+  }
+  function safePolygon(options = {}) {
+    const {
+      blockPointerEvents = false
+    } = options;
+    const timeout = new Timeout();
+    const fn = ({
+      x,
+      y,
+      placement,
+      elements,
+      onClose,
+      nodeId,
+      tree
+    }) => {
+      const side = placement?.split("-")[0];
+      let hasLanded = false;
+      let lastX = null;
+      let lastY = null;
+      let lastCursorTime = typeof performance !== "undefined" ? performance.now() : 0;
+      function isCursorMovingSlowly(nextX, nextY) {
+        const currentTime = performance.now();
+        const elapsedTime = currentTime - lastCursorTime;
+        if (lastX === null || lastY === null || elapsedTime === 0) {
+          lastX = nextX;
+          lastY = nextY;
+          lastCursorTime = currentTime;
+          return false;
+        }
+        const deltaX = nextX - lastX;
+        const deltaY = nextY - lastY;
+        const distanceSquared = deltaX * deltaX + deltaY * deltaY;
+        const thresholdSquared = elapsedTime * elapsedTime * CURSOR_SPEED_THRESHOLD_SQUARED;
+        lastX = nextX;
+        lastY = nextY;
+        lastCursorTime = currentTime;
+        return distanceSquared < thresholdSquared;
+      }
+      function close() {
+        timeout.clear();
+        onClose();
+      }
+      return function onMouseMove(event) {
+        timeout.clear();
+        const domReference = elements.domReference;
+        const floating = elements.floating;
+        if (!domReference || !floating || side == null || x == null || y == null) {
+          return void 0;
+        }
+        const {
+          clientX,
+          clientY
+        } = event;
+        const target = getTarget(event);
+        const isLeave = event.type === "mouseleave";
+        const isOverFloatingEl = contains(floating, target);
+        const isOverReferenceEl = contains(domReference, target);
+        if (isOverFloatingEl) {
+          hasLanded = true;
+          if (!isLeave) {
+            return void 0;
+          }
+        }
+        if (isOverReferenceEl) {
+          hasLanded = false;
+          if (!isLeave) {
+            hasLanded = true;
+            return void 0;
+          }
+        }
+        if (isLeave && isElement(event.relatedTarget) && contains(floating, event.relatedTarget)) {
+          return void 0;
+        }
+        function hasOpenChildNode() {
+          return Boolean(tree && getNodeChildren(tree.nodesRef.current, nodeId).length > 0);
+        }
+        function closeIfNoOpenChild() {
+          if (!hasOpenChildNode()) {
+            close();
+          }
+        }
+        if (hasOpenChildNode()) {
+          return void 0;
+        }
+        const refRect = domReference.getBoundingClientRect();
+        const rect = floating.getBoundingClientRect();
+        const cursorLeaveFromRight = x > rect.right - rect.width / 2;
+        const cursorLeaveFromBottom = y > rect.bottom - rect.height / 2;
+        const isFloatingWider = rect.width > refRect.width;
+        const isFloatingTaller = rect.height > refRect.height;
+        const left = (isFloatingWider ? refRect : rect).left;
+        const right = (isFloatingWider ? refRect : rect).right;
+        const top = (isFloatingTaller ? refRect : rect).top;
+        const bottom = (isFloatingTaller ? refRect : rect).bottom;
+        if (side === "top" && y >= refRect.bottom - 1 || side === "bottom" && y <= refRect.top + 1 || side === "left" && x >= refRect.right - 1 || side === "right" && x <= refRect.left + 1) {
+          closeIfNoOpenChild();
+          return void 0;
+        }
+        let isInsideTroughRect = false;
+        switch (side) {
+          case "top":
+            isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, left, refRect.top + 1, right, rect.bottom - 1);
+            break;
+          case "bottom":
+            isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, left, rect.top + 1, right, refRect.bottom - 1);
+            break;
+          case "left":
+            isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, rect.right - 1, bottom, refRect.left + 1, top);
+            break;
+          case "right":
+            isInsideTroughRect = isInsideAxisAlignedRect(clientX, clientY, refRect.right - 1, bottom, rect.left + 1, top);
+            break;
+          default:
+        }
+        if (isInsideTroughRect) {
+          return void 0;
+        }
+        if (hasLanded && !isInsideRect(clientX, clientY, refRect)) {
+          closeIfNoOpenChild();
+          return void 0;
+        }
+        if (!isLeave && isCursorMovingSlowly(clientX, clientY)) {
+          closeIfNoOpenChild();
+          return void 0;
+        }
+        let isInsidePolygon = false;
+        switch (side) {
+          case "top": {
+            const cursorXOffset = isFloatingWider ? POLYGON_BUFFER / 2 : POLYGON_BUFFER * 4;
+            const cursorPointOneX = isFloatingWider ? x + cursorXOffset : cursorLeaveFromRight ? x + cursorXOffset : x - cursorXOffset;
+            const cursorPointTwoX = isFloatingWider ? x - cursorXOffset : cursorLeaveFromRight ? x + cursorXOffset : x - cursorXOffset;
+            const cursorPointY = y + POLYGON_BUFFER + 1;
+            const commonYLeft = cursorLeaveFromRight ? rect.bottom - POLYGON_BUFFER : isFloatingWider ? rect.bottom - POLYGON_BUFFER : rect.top;
+            const commonYRight = cursorLeaveFromRight ? isFloatingWider ? rect.bottom - POLYGON_BUFFER : rect.top : rect.bottom - POLYGON_BUFFER;
+            isInsidePolygon = isPointInQuadrilateral(clientX, clientY, cursorPointOneX, cursorPointY, cursorPointTwoX, cursorPointY, rect.left, commonYLeft, rect.right, commonYRight);
+            break;
+          }
+          case "bottom": {
+            const cursorXOffset = isFloatingWider ? POLYGON_BUFFER / 2 : POLYGON_BUFFER * 4;
+            const cursorPointOneX = isFloatingWider ? x + cursorXOffset : cursorLeaveFromRight ? x + cursorXOffset : x - cursorXOffset;
+            const cursorPointTwoX = isFloatingWider ? x - cursorXOffset : cursorLeaveFromRight ? x + cursorXOffset : x - cursorXOffset;
+            const cursorPointY = y - POLYGON_BUFFER;
+            const commonYLeft = cursorLeaveFromRight ? rect.top + POLYGON_BUFFER : isFloatingWider ? rect.top + POLYGON_BUFFER : rect.bottom;
+            const commonYRight = cursorLeaveFromRight ? isFloatingWider ? rect.top + POLYGON_BUFFER : rect.bottom : rect.top + POLYGON_BUFFER;
+            isInsidePolygon = isPointInQuadrilateral(clientX, clientY, cursorPointOneX, cursorPointY, cursorPointTwoX, cursorPointY, rect.left, commonYLeft, rect.right, commonYRight);
+            break;
+          }
+          case "left": {
+            const cursorYOffset = isFloatingTaller ? POLYGON_BUFFER / 2 : POLYGON_BUFFER * 4;
+            const cursorPointOneY = isFloatingTaller ? y + cursorYOffset : cursorLeaveFromBottom ? y + cursorYOffset : y - cursorYOffset;
+            const cursorPointTwoY = isFloatingTaller ? y - cursorYOffset : cursorLeaveFromBottom ? y + cursorYOffset : y - cursorYOffset;
+            const cursorPointX = x + POLYGON_BUFFER + 1;
+            const commonXTop = cursorLeaveFromBottom ? rect.right - POLYGON_BUFFER : isFloatingTaller ? rect.right - POLYGON_BUFFER : rect.left;
+            const commonXBottom = cursorLeaveFromBottom ? isFloatingTaller ? rect.right - POLYGON_BUFFER : rect.left : rect.right - POLYGON_BUFFER;
+            isInsidePolygon = isPointInQuadrilateral(clientX, clientY, commonXTop, rect.top, commonXBottom, rect.bottom, cursorPointX, cursorPointOneY, cursorPointX, cursorPointTwoY);
+            break;
+          }
+          case "right": {
+            const cursorYOffset = isFloatingTaller ? POLYGON_BUFFER / 2 : POLYGON_BUFFER * 4;
+            const cursorPointOneY = isFloatingTaller ? y + cursorYOffset : cursorLeaveFromBottom ? y + cursorYOffset : y - cursorYOffset;
+            const cursorPointTwoY = isFloatingTaller ? y - cursorYOffset : cursorLeaveFromBottom ? y + cursorYOffset : y - cursorYOffset;
+            const cursorPointX = x - POLYGON_BUFFER;
+            const commonXTop = cursorLeaveFromBottom ? rect.left + POLYGON_BUFFER : isFloatingTaller ? rect.left + POLYGON_BUFFER : rect.right;
+            const commonXBottom = cursorLeaveFromBottom ? isFloatingTaller ? rect.left + POLYGON_BUFFER : rect.right : rect.left + POLYGON_BUFFER;
+            isInsidePolygon = isPointInQuadrilateral(clientX, clientY, cursorPointX, cursorPointOneY, cursorPointX, cursorPointTwoY, commonXTop, rect.top, commonXBottom, rect.bottom);
+            break;
+          }
+          default:
+        }
+        if (!isInsidePolygon) {
+          closeIfNoOpenChild();
+        } else if (!hasLanded) {
+          timeout.start(40, closeIfNoOpenChild);
+        }
+        return void 0;
+      };
+    };
+    fn.__options = {
+      ...options,
+      blockPointerEvents
+    };
+    return fn;
+  }
+
+  // node_modules/.store/@floating-ui/core@1.8.0-3V8aS7jJHHGcsCINjP9-5A/node_modules/@floating-ui/core/dist/floating-ui.core.mjs
+  function computeCoordsFromPlacement(_ref, placement, rtl) {
+    let {
+      reference,
+      floating
+    } = _ref;
+    const sideAxis = getSideAxis(placement);
+    const alignmentAxis = getAlignmentAxis(placement);
+    const alignLength = getAxisLength(alignmentAxis);
+    const side = getSide(placement);
+    const isVertical = sideAxis === "y";
+    const commonX = reference.x + reference.width / 2 - floating.width / 2;
+    const commonY = reference.y + reference.height / 2 - floating.height / 2;
+    const commonAlign = reference[alignLength] / 2 - floating[alignLength] / 2;
+    let coords;
+    switch (side) {
+      case "top":
+        coords = {
+          x: commonX,
+          y: reference.y - floating.height
+        };
+        break;
+      case "bottom":
+        coords = {
+          x: commonX,
+          y: reference.y + reference.height
+        };
+        break;
+      case "right":
+        coords = {
+          x: reference.x + reference.width,
+          y: commonY
+        };
+        break;
+      case "left":
+        coords = {
+          x: reference.x - floating.width,
+          y: commonY
+        };
+        break;
+      default:
+        coords = {
+          x: reference.x,
+          y: reference.y
+        };
+    }
+    const alignment = getAlignment(placement);
+    if (alignment) {
+      coords[alignmentAxis] += commonAlign * (alignment === "end" ? 1 : -1) * (rtl && isVertical ? -1 : 1);
+    }
+    return coords;
+  }
+  async function detectOverflow(state, options) {
+    var _await$platform$isEle;
+    if (options === void 0) {
+      options = {};
+    }
+    const {
+      x,
+      y,
+      platform: platform3,
+      rects,
+      elements,
+      strategy
+    } = state;
+    const {
+      boundary = "clippingAncestors",
+      rootBoundary = "viewport",
+      elementContext = "floating",
+      altBoundary = false,
+      padding = 0
+    } = evaluate(options, state);
+    const paddingObject = getPaddingObject(padding);
+    const altContext = elementContext === "floating" ? "reference" : "floating";
+    const element = elements[altBoundary ? altContext : elementContext];
+    const clippingClientRect = rectToClientRect(await platform3.getClippingRect({
+      element: ((_await$platform$isEle = await (platform3.isElement == null ? void 0 : platform3.isElement(element))) != null ? _await$platform$isEle : true) ? element : element.contextElement || await (platform3.getDocumentElement == null ? void 0 : platform3.getDocumentElement(elements.floating)),
+      boundary,
+      rootBoundary,
+      strategy
+    }));
+    const rect = elementContext === "floating" ? {
+      x,
+      y,
+      width: rects.floating.width,
+      height: rects.floating.height
+    } : rects.reference;
+    const offsetParent = await (platform3.getOffsetParent == null ? void 0 : platform3.getOffsetParent(elements.floating));
+    const offsetScale = await (platform3.isElement == null ? void 0 : platform3.isElement(offsetParent)) && await (platform3.getScale == null ? void 0 : platform3.getScale(offsetParent)) || {
+      x: 1,
+      y: 1
+    };
+    const elementClientRect = rectToClientRect(platform3.convertOffsetParentRelativeRectToViewportRelativeRect ? await platform3.convertOffsetParentRelativeRectToViewportRelativeRect({
+      elements,
+      rect,
+      offsetParent,
+      strategy
+    }) : rect);
+    return {
+      top: (clippingClientRect.top - elementClientRect.top + paddingObject.top) / offsetScale.y,
+      bottom: (elementClientRect.bottom - clippingClientRect.bottom + paddingObject.bottom) / offsetScale.y,
+      left: (clippingClientRect.left - elementClientRect.left + paddingObject.left) / offsetScale.x,
+      right: (elementClientRect.right - clippingClientRect.right + paddingObject.right) / offsetScale.x
+    };
+  }
+  var MAX_RESET_COUNT = 50;
+  var computePosition = async (reference, floating, config) => {
+    const {
+      placement = "bottom",
+      strategy = "absolute",
+      middleware = [],
+      platform: platform3
+    } = config;
+    const platformWithDetectOverflow = platform3.detectOverflow ? platform3 : {
+      ...platform3,
+      detectOverflow
+    };
+    const rtl = await (platform3.isRTL == null ? void 0 : platform3.isRTL(floating));
+    let rects = await platform3.getElementRects({
+      reference,
+      floating,
+      strategy
+    });
+    let {
+      x,
+      y
+    } = computeCoordsFromPlacement(rects, placement, rtl);
+    let statefulPlacement = placement;
+    let resetCount = 0;
+    const middlewareData = {};
+    for (let i = 0; i < middleware.length; i++) {
+      const currentMiddleware = middleware[i];
+      if (!currentMiddleware) {
+        continue;
+      }
+      const {
+        name,
+        fn
+      } = currentMiddleware;
+      const {
+        x: nextX,
+        y: nextY,
+        data,
+        reset
+      } = await fn({
+        x,
+        y,
+        initialPlacement: placement,
+        placement: statefulPlacement,
+        strategy,
+        middlewareData,
+        rects,
+        platform: platformWithDetectOverflow,
+        elements: {
+          reference,
+          floating
+        }
+      });
+      x = nextX != null ? nextX : x;
+      y = nextY != null ? nextY : y;
+      middlewareData[name] = {
+        ...middlewareData[name],
+        ...data
+      };
+      if (reset && resetCount < MAX_RESET_COUNT) {
+        resetCount++;
+        if (typeof reset === "object") {
+          if (reset.placement) {
+            statefulPlacement = reset.placement;
+          }
+          if (reset.rects) {
+            rects = reset.rects === true ? await platform3.getElementRects({
+              reference,
+              floating,
+              strategy
+            }) : reset.rects;
+          }
+          ({
+            x,
+            y
+          } = computeCoordsFromPlacement(rects, statefulPlacement, rtl));
+        }
+        i = -1;
+      }
+    }
+    return {
+      x,
+      y,
+      placement: statefulPlacement,
+      strategy,
+      middlewareData
+    };
+  };
+  var flip = function(options) {
+    if (options === void 0) {
+      options = {};
+    }
+    return {
+      name: "flip",
+      options,
+      async fn(state) {
+        var _middlewareData$arrow, _middlewareData$flip;
+        const {
+          placement,
+          middlewareData,
+          rects,
+          initialPlacement,
+          platform: platform3,
+          elements
+        } = state;
+        const {
+          mainAxis: checkMainAxis = true,
+          crossAxis: checkCrossAxis = true,
+          fallbackPlacements: specifiedFallbackPlacements,
+          fallbackStrategy = "bestFit",
+          fallbackAxisSideDirection = "none",
+          flipAlignment = true,
+          ...detectOverflowOptions
+        } = evaluate(options, state);
+        if ((_middlewareData$arrow = middlewareData.arrow) != null && _middlewareData$arrow.alignmentOffset) {
+          return {};
+        }
+        const side = getSide(placement);
+        const initialSideAxis = getSideAxis(initialPlacement);
+        const isBasePlacement = getSide(initialPlacement) === initialPlacement;
+        const rtl = await (platform3.isRTL == null ? void 0 : platform3.isRTL(elements.floating));
+        const fallbackPlacements = specifiedFallbackPlacements || (isBasePlacement || !flipAlignment ? [getOppositePlacement(initialPlacement)] : getExpandedPlacements(initialPlacement));
+        const hasFallbackAxisSideDirection = fallbackAxisSideDirection !== "none";
+        if (!specifiedFallbackPlacements && hasFallbackAxisSideDirection) {
+          fallbackPlacements.push(...getOppositeAxisPlacements(initialPlacement, flipAlignment, fallbackAxisSideDirection, rtl));
+        }
+        const placements2 = [initialPlacement, ...fallbackPlacements];
+        const overflow = await platform3.detectOverflow(state, detectOverflowOptions);
+        const overflows = [];
+        let overflowsData = ((_middlewareData$flip = middlewareData.flip) == null ? void 0 : _middlewareData$flip.overflows) || [];
+        if (checkMainAxis) {
+          overflows.push(overflow[side]);
+        }
+        if (checkCrossAxis) {
+          const sides2 = getAlignmentSides(placement, rects, rtl);
+          overflows.push(overflow[sides2[0]], overflow[sides2[1]]);
+        }
+        overflowsData = [...overflowsData, {
+          placement,
+          overflows
+        }];
+        if (!overflows.every((side2) => side2 <= 0)) {
+          var _middlewareData$flip2, _overflowsData$filter;
+          const nextIndex = (((_middlewareData$flip2 = middlewareData.flip) == null ? void 0 : _middlewareData$flip2.index) || 0) + 1;
+          const nextPlacement = placements2[nextIndex];
+          if (nextPlacement) {
+            const ignoreCrossAxisOverflow = checkCrossAxis === "alignment" ? initialSideAxis !== getSideAxis(nextPlacement) : false;
+            if (!ignoreCrossAxisOverflow || // We leave the current main axis only if every placement on that axis
+            // overflows the main axis.
+            overflowsData.every((d) => getSideAxis(d.placement) === initialSideAxis ? d.overflows[0] > 0 : true)) {
+              return {
+                data: {
+                  index: nextIndex,
+                  overflows: overflowsData
+                },
+                reset: {
+                  placement: nextPlacement
+                }
+              };
+            }
+          }
+          let resetPlacement = (_overflowsData$filter = overflowsData.filter((d) => d.overflows[0] <= 0).sort((a, b) => a.overflows[1] - b.overflows[1])[0]) == null ? void 0 : _overflowsData$filter.placement;
+          if (!resetPlacement) {
+            switch (fallbackStrategy) {
+              case "bestFit": {
+                var _overflowsData$filter2;
+                const placement2 = (_overflowsData$filter2 = overflowsData.filter((d) => {
+                  if (hasFallbackAxisSideDirection) {
+                    const currentSideAxis = getSideAxis(d.placement);
+                    return currentSideAxis === initialSideAxis || // Create a bias to the `y` side axis due to horizontal
+                    // reading directions favoring greater width.
+                    currentSideAxis === "y";
+                  }
+                  return true;
+                }).map((d) => [d.placement, d.overflows.filter((overflow2) => overflow2 > 0).reduce((acc, overflow2) => acc + overflow2, 0)]).sort((a, b) => a[1] - b[1])[0]) == null ? void 0 : _overflowsData$filter2[0];
+                if (placement2) {
+                  resetPlacement = placement2;
+                }
+                break;
+              }
+              case "initialPlacement":
+                resetPlacement = initialPlacement;
+                break;
+            }
+          }
+          if (placement !== resetPlacement) {
+            return {
+              reset: {
+                placement: resetPlacement
+              }
+            };
+          }
+        }
+        return {};
+      }
+    };
+  };
+  var originSides = /* @__PURE__ */ new Set(["left", "top"]);
+  async function convertValueToCoords(state, options) {
+    const {
+      placement,
+      platform: platform3,
+      elements
+    } = state;
+    const rtl = await (platform3.isRTL == null ? void 0 : platform3.isRTL(elements.floating));
+    const side = getSide(placement);
+    const alignment = getAlignment(placement);
+    const isVertical = getSideAxis(placement) === "y";
+    const mainAxisMulti = originSides.has(side) ? -1 : 1;
+    const crossAxisMulti = rtl && isVertical ? -1 : 1;
+    const rawValue = evaluate(options, state);
+    let {
+      mainAxis,
+      crossAxis,
+      alignmentAxis
+    } = typeof rawValue === "number" ? {
+      mainAxis: rawValue,
+      crossAxis: 0,
+      alignmentAxis: null
+    } : {
+      mainAxis: rawValue.mainAxis || 0,
+      crossAxis: rawValue.crossAxis || 0,
+      alignmentAxis: rawValue.alignmentAxis
+    };
+    if (alignment && typeof alignmentAxis === "number") {
+      crossAxis = alignment === "end" ? alignmentAxis * -1 : alignmentAxis;
+    }
+    return isVertical ? {
+      x: crossAxis * crossAxisMulti,
+      y: mainAxis * mainAxisMulti
+    } : {
+      x: mainAxis * mainAxisMulti,
+      y: crossAxis * crossAxisMulti
+    };
+  }
+  var offset = function(options) {
+    if (options === void 0) {
+      options = 0;
+    }
+    return {
+      name: "offset",
+      options,
+      async fn(state) {
+        var _middlewareData$offse, _middlewareData$arrow;
+        const {
+          x,
+          y,
+          placement,
+          middlewareData
+        } = state;
+        const diffCoords = await convertValueToCoords(state, options);
+        if (placement === ((_middlewareData$offse = middlewareData.offset) == null ? void 0 : _middlewareData$offse.placement) && (_middlewareData$arrow = middlewareData.arrow) != null && _middlewareData$arrow.alignmentOffset) {
+          return {};
+        }
+        return {
+          x: x + diffCoords.x,
+          y: y + diffCoords.y,
+          data: {
+            ...diffCoords,
+            placement
+          }
+        };
+      }
+    };
+  };
+  var shift = function(options) {
+    if (options === void 0) {
+      options = {};
+    }
+    return {
+      name: "shift",
+      options,
+      async fn(state) {
+        const {
+          x,
+          y,
+          placement,
+          platform: platform3
+        } = state;
+        const {
+          mainAxis: checkMainAxis = true,
+          crossAxis: checkCrossAxis = false,
+          limiter = {
+            fn: (_ref) => {
+              let {
+                x: x2,
+                y: y2
+              } = _ref;
+              return {
+                x: x2,
+                y: y2
+              };
+            }
+          },
+          ...detectOverflowOptions
+        } = evaluate(options, state);
+        const coords = {
+          x,
+          y
+        };
+        const overflow = await platform3.detectOverflow(state, detectOverflowOptions);
+        const crossAxis = getSideAxis(placement);
+        const mainAxis = getOppositeAxis(crossAxis);
+        let mainAxisCoord = coords[mainAxis];
+        let crossAxisCoord = coords[crossAxis];
+        const clampCoord = (axis, coord) => clamp(coord + overflow[axis === "y" ? "top" : "left"], coord, coord - overflow[axis === "y" ? "bottom" : "right"]);
+        if (checkMainAxis) {
+          mainAxisCoord = clampCoord(mainAxis, mainAxisCoord);
+        }
+        if (checkCrossAxis) {
+          crossAxisCoord = clampCoord(crossAxis, crossAxisCoord);
+        }
+        const limitedCoords = limiter.fn({
+          ...state,
+          [mainAxis]: mainAxisCoord,
+          [crossAxis]: crossAxisCoord
+        });
+        return {
+          ...limitedCoords,
+          data: {
+            x: limitedCoords.x - x,
+            y: limitedCoords.y - y,
+            enabled: {
+              [mainAxis]: checkMainAxis,
+              [crossAxis]: checkCrossAxis
+            }
+          }
+        };
+      }
+    };
+  };
+  var limitShift = function(options) {
+    if (options === void 0) {
+      options = {};
+    }
+    return {
+      options,
+      fn(state) {
+        var _rawOffset$mainAxis, _rawOffset$crossAxis;
+        const {
+          x,
+          y,
+          placement,
+          rects,
+          middlewareData
+        } = state;
+        const {
+          offset: offset4 = 0,
+          mainAxis: checkMainAxis = true,
+          crossAxis: checkCrossAxis = true
+        } = evaluate(options, state);
+        const coords = {
+          x,
+          y
+        };
+        const crossAxis = getSideAxis(placement);
+        const mainAxis = getOppositeAxis(crossAxis);
+        let mainAxisCoord = coords[mainAxis];
+        let crossAxisCoord = coords[crossAxis];
+        const rawOffset = evaluate(offset4, state);
+        const computedOffset = typeof rawOffset === "number" ? {
+          mainAxis: rawOffset,
+          crossAxis: 0
+        } : {
+          mainAxis: (_rawOffset$mainAxis = rawOffset.mainAxis) != null ? _rawOffset$mainAxis : 0,
+          crossAxis: (_rawOffset$crossAxis = rawOffset.crossAxis) != null ? _rawOffset$crossAxis : 0
+        };
+        if (checkMainAxis) {
+          const len = mainAxis === "y" ? "height" : "width";
+          const limitMin = rects.reference[mainAxis] - rects.floating[len] + computedOffset.mainAxis;
+          const limitMax = rects.reference[mainAxis] + rects.reference[len] - computedOffset.mainAxis;
+          if (mainAxisCoord < limitMin) {
+            mainAxisCoord = limitMin;
+          } else if (mainAxisCoord > limitMax) {
+            mainAxisCoord = limitMax;
+          }
+        }
+        if (checkCrossAxis) {
+          var _middlewareData$offse, _middlewareData$offse2;
+          const len = mainAxis === "y" ? "width" : "height";
+          const isOriginSide = originSides.has(getSide(placement));
+          const limitMin = rects.reference[crossAxis] - rects.floating[len] + (isOriginSide ? ((_middlewareData$offse = middlewareData.offset) == null ? void 0 : _middlewareData$offse[crossAxis]) || 0 : 0) + (isOriginSide ? 0 : computedOffset.crossAxis);
+          const limitMax = rects.reference[crossAxis] + rects.reference[len] + (isOriginSide ? 0 : ((_middlewareData$offse2 = middlewareData.offset) == null ? void 0 : _middlewareData$offse2[crossAxis]) || 0) - (isOriginSide ? computedOffset.crossAxis : 0);
+          if (crossAxisCoord < limitMin) {
+            crossAxisCoord = limitMin;
+          } else if (crossAxisCoord > limitMax) {
+            crossAxisCoord = limitMax;
+          }
+        }
+        return {
+          [mainAxis]: mainAxisCoord,
+          [crossAxis]: crossAxisCoord
+        };
+      }
+    };
+  };
+  var size = function(options) {
+    if (options === void 0) {
+      options = {};
+    }
+    return {
+      name: "size",
+      options,
+      async fn(state) {
+        const {
+          placement,
+          rects,
+          platform: platform3,
+          elements
+        } = state;
+        const {
+          apply = () => {
+          },
+          ...detectOverflowOptions
+        } = evaluate(options, state);
+        const overflow = await platform3.detectOverflow(state, detectOverflowOptions);
+        const side = getSide(placement);
+        const alignment = getAlignment(placement);
+        const isYAxis = getSideAxis(placement) === "y";
+        const {
+          width,
+          height
+        } = rects.floating;
+        let heightSide;
+        let widthSide;
+        if (side === "top" || side === "bottom") {
+          heightSide = side;
+          widthSide = alignment === (await (platform3.isRTL == null ? void 0 : platform3.isRTL(elements.floating)) ? "start" : "end") ? "left" : "right";
+        } else {
+          widthSide = side;
+          heightSide = alignment === "end" ? "top" : "bottom";
+        }
+        const maximumClippingHeight = height - overflow.top - overflow.bottom;
+        const maximumClippingWidth = width - overflow.left - overflow.right;
+        const overflowAvailableHeight = min(height - overflow[heightSide], maximumClippingHeight);
+        const overflowAvailableWidth = min(width - overflow[widthSide], maximumClippingWidth);
+        const shiftData = state.middlewareData.shift;
+        const noShift = !shiftData;
+        let availableHeight2 = overflowAvailableHeight;
+        let availableWidth2 = overflowAvailableWidth;
+        if (shiftData != null && shiftData.enabled.x) {
+          availableWidth2 = maximumClippingWidth;
+        }
+        if (shiftData != null && shiftData.enabled.y) {
+          availableHeight2 = maximumClippingHeight;
+        }
+        if (noShift && !alignment) {
+          if (isYAxis) {
+            availableWidth2 = width - 2 * max(overflow.left, overflow.right);
+          } else {
+            availableHeight2 = height - 2 * max(overflow.top, overflow.bottom);
+          }
+        }
+        await apply({
+          ...state,
+          availableWidth: availableWidth2,
+          availableHeight: availableHeight2
+        });
+        const nextDimensions = await platform3.getDimensions(elements.floating);
+        if (width !== nextDimensions.width || height !== nextDimensions.height) {
+          return {
+            reset: {
+              rects: true
+            }
+          };
+        }
+        return {};
+      }
+    };
+  };
+
+  // node_modules/.store/@floating-ui/dom@1.8.0-vHXcr4FgWneV0cgwFw-d7A/node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs
+  function getCssDimensions(element) {
+    const css = getComputedStyle2(element);
+    let width = parseFloat(css.width) || 0;
+    let height = parseFloat(css.height) || 0;
+    const hasOffset = isHTMLElement(element);
+    const offsetWidth = hasOffset ? element.offsetWidth : width;
+    const offsetHeight = hasOffset ? element.offsetHeight : height;
+    const shouldFallback = round(width) !== offsetWidth || round(height) !== offsetHeight;
+    if (shouldFallback) {
+      width = offsetWidth;
+      height = offsetHeight;
+    }
+    return {
+      width,
+      height,
+      $: shouldFallback
+    };
+  }
+  function unwrapElement(element) {
+    return !isElement(element) ? element.contextElement : element;
+  }
+  function getScale(element) {
+    const domElement = unwrapElement(element);
+    if (!isHTMLElement(domElement)) {
+      return createCoords(1);
+    }
+    const rect = domElement.getBoundingClientRect();
+    const {
+      width,
+      height,
+      $
+    } = getCssDimensions(domElement);
+    let x = ($ ? round(rect.width) : rect.width) / width;
+    let y = ($ ? round(rect.height) : rect.height) / height;
+    if (!x || !Number.isFinite(x)) {
+      x = 1;
+    }
+    if (!y || !Number.isFinite(y)) {
+      y = 1;
+    }
+    return {
+      x,
+      y
+    };
+  }
+  var noOffsets = /* @__PURE__ */ createCoords(0);
+  function getVisualOffsets(element) {
+    const win = getWindow(element);
+    if (!isWebKit() || !win.visualViewport) {
+      return noOffsets;
+    }
+    return {
+      x: win.visualViewport.offsetLeft,
+      y: win.visualViewport.offsetTop
+    };
+  }
+  function shouldAddVisualOffsets(element, isFixed, floatingOffsetParent) {
+    if (isFixed === void 0) {
+      isFixed = false;
+    }
+    return !!floatingOffsetParent && isFixed && floatingOffsetParent === getWindow(element);
+  }
+  function getBoundingClientRect(element, includeScale, isFixedStrategy, offsetParent) {
+    if (includeScale === void 0) {
+      includeScale = false;
+    }
+    if (isFixedStrategy === void 0) {
+      isFixedStrategy = false;
+    }
+    const clientRect = element.getBoundingClientRect();
+    const domElement = unwrapElement(element);
+    let scale = createCoords(1);
+    if (includeScale) {
+      if (offsetParent) {
+        if (isElement(offsetParent)) {
+          scale = getScale(offsetParent);
+        }
+      } else {
+        scale = getScale(element);
+      }
+    }
+    const visualOffsets = shouldAddVisualOffsets(domElement, isFixedStrategy, offsetParent) ? getVisualOffsets(domElement) : createCoords(0);
+    let x = (clientRect.left + visualOffsets.x) / scale.x;
+    let y = (clientRect.top + visualOffsets.y) / scale.y;
+    let width = clientRect.width / scale.x;
+    let height = clientRect.height / scale.y;
+    if (domElement && offsetParent) {
+      const win = getWindow(domElement);
+      const offsetWin = isElement(offsetParent) ? getWindow(offsetParent) : offsetParent;
+      let currentWin = win;
+      let currentIFrame = getFrameElement(currentWin);
+      while (currentIFrame && offsetWin !== currentWin) {
+        const iframeScale = getScale(currentIFrame);
+        const iframeRect = currentIFrame.getBoundingClientRect();
+        const css = getComputedStyle2(currentIFrame);
+        const left = iframeRect.left + (currentIFrame.clientLeft + parseFloat(css.paddingLeft)) * iframeScale.x;
+        const top = iframeRect.top + (currentIFrame.clientTop + parseFloat(css.paddingTop)) * iframeScale.y;
+        x *= iframeScale.x;
+        y *= iframeScale.y;
+        width *= iframeScale.x;
+        height *= iframeScale.y;
+        x += left;
+        y += top;
+        currentWin = getWindow(currentIFrame);
+        currentIFrame = getFrameElement(currentWin);
+      }
+    }
+    return rectToClientRect({
+      width,
+      height,
+      x,
+      y
+    });
+  }
+  function getWindowScrollBarX(element, rect) {
+    const leftScroll = getNodeScroll(element).scrollLeft;
+    if (!rect) {
+      return getBoundingClientRect(getDocumentElement(element)).left + leftScroll;
+    }
+    return rect.left + leftScroll;
+  }
+  function getHTMLOffset(documentElement, scroll) {
+    const htmlRect = documentElement.getBoundingClientRect();
+    const x = htmlRect.left + scroll.scrollLeft - getWindowScrollBarX(documentElement, htmlRect);
+    const y = htmlRect.top + scroll.scrollTop;
+    return {
+      x,
+      y
+    };
+  }
+  function convertOffsetParentRelativeRectToViewportRelativeRect(_ref) {
+    let {
+      elements,
+      rect,
+      offsetParent,
+      strategy
+    } = _ref;
+    const isFixed = strategy === "fixed";
+    const documentElement = getDocumentElement(offsetParent);
+    const topLayer = elements ? isTopLayer(elements.floating) : false;
+    if (offsetParent === documentElement || topLayer && isFixed) {
+      return rect;
+    }
+    let scroll = {
+      scrollLeft: 0,
+      scrollTop: 0
+    };
+    let scale = createCoords(1);
+    const offsets = createCoords(0);
+    const isOffsetParentAnElement = isHTMLElement(offsetParent);
+    if (isOffsetParentAnElement || !isFixed) {
+      if (getNodeName(offsetParent) !== "body" || isOverflowElement(documentElement)) {
+        scroll = getNodeScroll(offsetParent);
+      }
+      if (isOffsetParentAnElement) {
+        const offsetRect = getBoundingClientRect(offsetParent);
+        scale = getScale(offsetParent);
+        offsets.x = offsetRect.x + offsetParent.clientLeft;
+        offsets.y = offsetRect.y + offsetParent.clientTop;
+      }
+    }
+    const htmlOffset = documentElement && !isOffsetParentAnElement && !isFixed ? getHTMLOffset(documentElement, scroll) : createCoords(0);
+    return {
+      width: rect.width * scale.x,
+      height: rect.height * scale.y,
+      x: rect.x * scale.x - scroll.scrollLeft * scale.x + offsets.x + htmlOffset.x,
+      y: rect.y * scale.y - scroll.scrollTop * scale.y + offsets.y + htmlOffset.y
+    };
+  }
+  function getClientRects(element) {
+    return element.getClientRects ? Array.from(element.getClientRects()) : [];
+  }
+  function getDocumentRect(html) {
+    const scroll = getNodeScroll(html);
+    const body = html.ownerDocument.body;
+    const width = max(html.scrollWidth, html.clientWidth, body.scrollWidth, body.clientWidth);
+    const height = max(html.scrollHeight, html.clientHeight, body.scrollHeight, body.clientHeight);
+    let x = -scroll.scrollLeft + getWindowScrollBarX(html);
+    const y = -scroll.scrollTop;
+    if (getComputedStyle2(body).direction === "rtl") {
+      x += max(html.clientWidth, body.clientWidth) - width;
+    }
+    return {
+      width,
+      height,
+      x,
+      y
+    };
+  }
+  var SCROLLBAR_MAX = 25;
+  function getViewportRect(element, strategy, rootBoundary) {
+    if (rootBoundary === void 0) {
+      rootBoundary = "viewport";
+    }
+    const isLayoutViewport = rootBoundary === "layoutViewport";
+    const win = getWindow(element);
+    const html = getDocumentElement(element);
+    const visualViewport = win.visualViewport;
+    let width = html.clientWidth;
+    let height = html.clientHeight;
+    let x = 0;
+    let y = 0;
+    if (visualViewport) {
+      const layoutRelativeClientCoords = !isWebKit() || strategy === "fixed";
+      if (isLayoutViewport) {
+        if (!layoutRelativeClientCoords) {
+          x = -visualViewport.offsetLeft;
+          y = -visualViewport.offsetTop;
+        }
+      } else {
+        width = visualViewport.width;
+        height = visualViewport.height;
+        if (layoutRelativeClientCoords) {
+          x = visualViewport.offsetLeft;
+          y = visualViewport.offsetTop;
+        }
+      }
+    }
+    const windowScrollbarX = getWindowScrollBarX(html);
+    if (windowScrollbarX <= 0) {
+      const doc = html.ownerDocument;
+      const body = doc.body;
+      const bodyStyles = getComputedStyle(body);
+      const bodyMarginInline = doc.compatMode === "CSS1Compat" ? parseFloat(bodyStyles.marginLeft) + parseFloat(bodyStyles.marginRight) || 0 : 0;
+      const reservedWidth = Math.abs(html.clientWidth - body.clientWidth - bodyMarginInline);
+      const gutter = getComputedStyle(html).scrollbarGutter === "stable both-edges" ? reservedWidth / 2 : reservedWidth;
+      if (gutter <= SCROLLBAR_MAX) {
+        width -= gutter;
+      }
+    }
+    return {
+      width,
+      height,
+      x,
+      y
+    };
+  }
+  function getInnerBoundingClientRect(element, strategy) {
+    const clientRect = getBoundingClientRect(element, true, strategy === "fixed");
+    const top = clientRect.top + element.clientTop;
+    const left = clientRect.left + element.clientLeft;
+    const scale = getScale(element);
+    const width = element.clientWidth * scale.x;
+    const height = element.clientHeight * scale.y;
+    const x = left * scale.x;
+    const y = top * scale.y;
+    return {
+      width,
+      height,
+      x,
+      y
+    };
+  }
+  function getClientRectFromClippingAncestor(element, clippingAncestor, strategy) {
+    let rect;
+    if (clippingAncestor === "viewport" || clippingAncestor === "layoutViewport") {
+      rect = getViewportRect(element, strategy, clippingAncestor);
+    } else if (clippingAncestor === "document") {
+      rect = getDocumentRect(getDocumentElement(element));
+    } else if (isElement(clippingAncestor)) {
+      rect = getInnerBoundingClientRect(clippingAncestor, strategy);
+    } else {
+      const visualOffsets = getVisualOffsets(element);
+      rect = {
+        x: clippingAncestor.x - visualOffsets.x,
+        y: clippingAncestor.y - visualOffsets.y,
+        width: clippingAncestor.width,
+        height: clippingAncestor.height
+      };
+    }
+    return rectToClientRect(rect);
+  }
+  function getClippingElementAncestors(element, cache) {
+    const cachedResult = cache.get(element);
+    if (cachedResult) {
+      return cachedResult;
+    }
+    let result = getOverflowAncestors(element, [], false).filter((el) => isElement(el) && getNodeName(el) !== "body");
+    let lastKeptComputedStyle = null;
+    const elementIsFixed = getComputedStyle2(element).position === "fixed";
+    let currentNode = elementIsFixed ? getParentNode(element) : element;
+    while (isElement(currentNode) && !isLastTraversableNode(currentNode)) {
+      const computedStyle = getComputedStyle2(currentNode);
+      const currentNodeIsContaining = isContainingBlock(currentNode);
+      const lastPosition = lastKeptComputedStyle ? lastKeptComputedStyle.position : elementIsFixed ? "fixed" : "";
+      const shouldDropCurrentNode = !currentNodeIsContaining && (lastPosition === "fixed" || lastPosition === "absolute" && computedStyle.position === "static");
+      if (shouldDropCurrentNode) {
+        result = result.filter((ancestor) => ancestor !== currentNode);
+      } else {
+        lastKeptComputedStyle = computedStyle;
+      }
+      currentNode = getParentNode(currentNode);
+    }
+    cache.set(element, result);
+    return result;
+  }
+  function getClippingRect(_ref) {
+    let {
+      element,
+      boundary,
+      rootBoundary,
+      strategy
+    } = _ref;
+    const elementClippingAncestors = boundary === "clippingAncestors" ? isTopLayer(element) ? [] : getClippingElementAncestors(element, this._c) : [].concat(boundary);
+    const clippingAncestors = [...elementClippingAncestors, rootBoundary];
+    const firstRect = getClientRectFromClippingAncestor(element, clippingAncestors[0], strategy);
+    let top = firstRect.top;
+    let right = firstRect.right;
+    let bottom = firstRect.bottom;
+    let left = firstRect.left;
+    for (let i = 1; i < clippingAncestors.length; i++) {
+      const rect = getClientRectFromClippingAncestor(element, clippingAncestors[i], strategy);
+      top = max(rect.top, top);
+      right = min(rect.right, right);
+      bottom = min(rect.bottom, bottom);
+      left = max(rect.left, left);
+    }
+    return {
+      width: right - left,
+      height: bottom - top,
+      x: left,
+      y: top
+    };
+  }
+  function getDimensions(element) {
+    const {
+      width,
+      height
+    } = getCssDimensions(element);
+    return {
+      width,
+      height
+    };
+  }
+  function getRectRelativeToOffsetParent(element, offsetParent, strategy) {
+    const isOffsetParentAnElement = isHTMLElement(offsetParent);
+    const documentElement = getDocumentElement(offsetParent);
+    const isFixed = strategy === "fixed";
+    const rect = getBoundingClientRect(element, true, isFixed, offsetParent);
+    let scroll = {
+      scrollLeft: 0,
+      scrollTop: 0
+    };
+    const offsets = createCoords(0);
+    if (isOffsetParentAnElement || !isFixed) {
+      if (getNodeName(offsetParent) !== "body" || isOverflowElement(documentElement)) {
+        scroll = getNodeScroll(offsetParent);
+      }
+      if (isOffsetParentAnElement) {
+        const offsetRect = getBoundingClientRect(offsetParent, true, isFixed, offsetParent);
+        offsets.x = offsetRect.x + offsetParent.clientLeft;
+        offsets.y = offsetRect.y + offsetParent.clientTop;
+      }
+    }
+    if (!isOffsetParentAnElement && documentElement) {
+      offsets.x = getWindowScrollBarX(documentElement);
+    }
+    const htmlOffset = documentElement && !isOffsetParentAnElement && !isFixed ? getHTMLOffset(documentElement, scroll) : createCoords(0);
+    const x = rect.left + scroll.scrollLeft - offsets.x - htmlOffset.x;
+    const y = rect.top + scroll.scrollTop - offsets.y - htmlOffset.y;
+    return {
+      x,
+      y,
+      width: rect.width,
+      height: rect.height
+    };
+  }
+  function isStaticPositioned(element) {
+    return getComputedStyle2(element).position === "static";
+  }
+  function getTrueOffsetParent(element, polyfill) {
+    if (!isHTMLElement(element) || getComputedStyle2(element).position === "fixed") {
+      return null;
+    }
+    if (polyfill) {
+      return polyfill(element);
+    }
+    let rawOffsetParent = element.offsetParent;
+    if (getDocumentElement(element) === rawOffsetParent) {
+      rawOffsetParent = rawOffsetParent.ownerDocument.body;
+    }
+    return rawOffsetParent;
+  }
+  function getOffsetParent(element, polyfill) {
+    const win = getWindow(element);
+    if (isTopLayer(element)) {
+      return win;
+    }
+    if (!isHTMLElement(element)) {
+      let svgOffsetParent = getParentNode(element);
+      while (svgOffsetParent && !isLastTraversableNode(svgOffsetParent)) {
+        if (isElement(svgOffsetParent) && !isStaticPositioned(svgOffsetParent)) {
+          return svgOffsetParent;
+        }
+        svgOffsetParent = getParentNode(svgOffsetParent);
+      }
+      return win;
+    }
+    let offsetParent = getTrueOffsetParent(element, polyfill);
+    while (offsetParent && isTableElement(offsetParent) && isStaticPositioned(offsetParent)) {
+      offsetParent = getTrueOffsetParent(offsetParent, polyfill);
+    }
+    if (offsetParent && isLastTraversableNode(offsetParent) && isStaticPositioned(offsetParent) && !isContainingBlock(offsetParent)) {
+      return win;
+    }
+    return offsetParent || getContainingBlock(element) || win;
+  }
+  var getElementRects = async function(data) {
+    const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
+    const getDimensionsFn = this.getDimensions;
+    const floatingDimensions = await getDimensionsFn(data.floating);
+    return {
+      reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
+      floating: {
+        x: 0,
+        y: 0,
+        width: floatingDimensions.width,
+        height: floatingDimensions.height
+      }
+    };
+  };
+  function isRTL(element) {
+    return getComputedStyle2(element).direction === "rtl";
+  }
+  var platform2 = {
+    convertOffsetParentRelativeRectToViewportRelativeRect,
+    getDocumentElement,
+    getClippingRect,
+    getOffsetParent,
+    getElementRects,
+    getClientRects,
+    getDimensions,
+    getScale,
+    isElement,
+    isRTL
+  };
+  function rectsAreEqual(a, b) {
+    return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
+  }
+  function observeMove(element, onMove, ancestorResize) {
+    let io = null;
+    let timeoutId;
+    const root = getDocumentElement(element);
+    function cleanup() {
+      var _io;
+      clearTimeout(timeoutId);
+      (_io = io) == null || _io.disconnect();
+      io = null;
+    }
+    function refresh(skip, threshold) {
+      if (skip === void 0) {
+        skip = false;
+      }
+      if (threshold === void 0) {
+        threshold = 1;
+      }
+      cleanup();
+      const elementRectForRootMargin = element.getBoundingClientRect();
+      const {
+        left,
+        top,
+        width,
+        height
+      } = elementRectForRootMargin;
+      if (!skip) {
+        onMove();
+      }
+      if (!width || !height) {
+        return;
+      }
+      const insetTop = floor(top);
+      const insetRight = floor(root.clientWidth - (left + width));
+      const insetBottom = floor(root.clientHeight - (top + height));
+      const insetLeft = floor(left);
+      const rootMargin = -insetTop + "px " + -insetRight + "px " + -insetBottom + "px " + -insetLeft + "px";
+      const options = {
+        rootMargin,
+        threshold: max(0, min(1, threshold)) || 1
+      };
+      let isFirstUpdate = true;
+      function handleObserve(entries) {
+        const ratio = entries[0].intersectionRatio;
+        if (!rectsAreEqual(elementRectForRootMargin, element.getBoundingClientRect())) {
+          return refresh();
+        }
+        if (ratio !== threshold) {
+          if (!isFirstUpdate) {
+            return refresh();
+          }
+          if (!ratio) {
+            timeoutId = setTimeout(() => {
+              refresh(false, 1e-7);
+            }, 1e3);
+          } else {
+            refresh(false, ratio);
+          }
+        }
+        isFirstUpdate = false;
+      }
+      try {
+        io = new IntersectionObserver(handleObserve, {
+          ...options,
+          // Handle <iframe>s
+          root: root.ownerDocument
+        });
+      } catch (_e) {
+        io = new IntersectionObserver(handleObserve, options);
+      }
+      io.observe(element);
+    }
+    const win = getWindow(element);
+    const handleResize = () => refresh(ancestorResize);
+    win.addEventListener("resize", handleResize);
+    refresh(true);
+    return () => {
+      win.removeEventListener("resize", handleResize);
+      cleanup();
+    };
+  }
+  function autoUpdate(reference, floating, update2, options) {
+    if (options === void 0) {
+      options = {};
+    }
+    const {
+      ancestorScroll = true,
+      ancestorResize = true,
+      elementResize = typeof ResizeObserver === "function",
+      layoutShift = typeof IntersectionObserver === "function",
+      animationFrame = false
+    } = options;
+    const referenceEl = unwrapElement(reference);
+    const ancestors = ancestorScroll || ancestorResize ? [...referenceEl ? getOverflowAncestors(referenceEl) : [], ...floating ? getOverflowAncestors(floating) : []] : [];
+    ancestors.forEach((ancestor) => {
+      ancestorScroll && ancestor.addEventListener("scroll", update2);
+      ancestorResize && ancestor.addEventListener("resize", update2);
+    });
+    const cleanupIo = referenceEl && layoutShift ? observeMove(referenceEl, update2, ancestorResize) : null;
+    let reobserveFrame = -1;
+    let resizeObserver = null;
+    if (elementResize) {
+      resizeObserver = new ResizeObserver((_ref) => {
+        let [firstEntry] = _ref;
+        if (firstEntry && firstEntry.target === referenceEl && resizeObserver && floating) {
+          resizeObserver.unobserve(floating);
+          cancelAnimationFrame(reobserveFrame);
+          reobserveFrame = requestAnimationFrame(() => {
+            var _resizeObserver;
+            (_resizeObserver = resizeObserver) == null || _resizeObserver.observe(floating);
+          });
+        }
+        update2();
+      });
+      if (referenceEl && !animationFrame) {
+        resizeObserver.observe(referenceEl);
+      }
+      if (floating) {
+        resizeObserver.observe(floating);
+      }
+    }
+    let frameId;
+    let prevRefRect = animationFrame ? getBoundingClientRect(reference) : null;
+    if (animationFrame) {
+      frameLoop();
+    }
+    function frameLoop() {
+      const nextRefRect = getBoundingClientRect(reference);
+      if (prevRefRect && !rectsAreEqual(prevRefRect, nextRefRect)) {
+        update2();
+      }
+      prevRefRect = nextRefRect;
+      frameId = requestAnimationFrame(frameLoop);
+    }
+    update2();
+    return () => {
+      var _resizeObserver2;
+      ancestors.forEach((ancestor) => {
+        ancestorScroll && ancestor.removeEventListener("scroll", update2);
+        ancestorResize && ancestor.removeEventListener("resize", update2);
+      });
+      cleanupIo == null || cleanupIo();
+      (_resizeObserver2 = resizeObserver) == null || _resizeObserver2.disconnect();
+      resizeObserver = null;
+      if (animationFrame) {
+        cancelAnimationFrame(frameId);
+      }
+    };
+  }
+  var offset2 = offset;
+  var shift2 = shift;
+  var flip2 = flip;
+  var size2 = size;
+  var limitShift2 = limitShift;
+  var computePosition2 = (reference, floating, options) => {
+    const cache = /* @__PURE__ */ new Map();
+    const mergedOptions = options != null ? options : {};
+    const platformWithCache = {
+      ...platform2,
+      ...mergedOptions.platform,
+      _c: cache
+    };
+    return computePosition(reference, floating, {
+      ...mergedOptions,
+      platform: platformWithCache
+    });
+  };
+
+  // node_modules/.store/@floating-ui/react-dom@2.1.9-AxWcAwqlMfOrAFOinFKSVg/node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs
+  var React27 = __toESM(require_react(), 1);
+  var import_react2 = __toESM(require_react(), 1);
+  var ReactDOM5 = __toESM(require_react_dom(), 1);
+  var isClient = typeof document !== "undefined";
+  var noop2 = function noop3() {
+  };
+  var index = isClient ? import_react2.useLayoutEffect : noop2;
+  function deepEqual(a, b) {
+    if (a === b) {
+      return true;
+    }
+    if (typeof a !== typeof b) {
+      return false;
+    }
+    if (typeof a === "function" && a.toString() === b.toString()) {
+      return true;
+    }
+    let length;
+    let i;
+    let keys;
+    if (a && b && typeof a === "object") {
+      if (Array.isArray(a)) {
+        length = a.length;
+        if (length !== b.length) return false;
+        for (i = length; i-- !== 0; ) {
+          if (!deepEqual(a[i], b[i])) {
+            return false;
+          }
+        }
+        return true;
+      }
+      keys = Object.keys(a);
+      length = keys.length;
+      if (length !== Object.keys(b).length) {
+        return false;
+      }
+      for (i = length; i-- !== 0; ) {
+        if (!{}.hasOwnProperty.call(b, keys[i])) {
+          return false;
+        }
+      }
+      for (i = length; i-- !== 0; ) {
+        const key = keys[i];
+        if (key === "_owner" && a.$$typeof) {
+          continue;
+        }
+        if (!deepEqual(a[key], b[key])) {
+          return false;
+        }
+      }
+      return true;
+    }
+    return a !== a && b !== b;
+  }
+  function getDPR(element) {
+    if (typeof window === "undefined") {
+      return 1;
+    }
+    const win = element.ownerDocument.defaultView || window;
+    return win.devicePixelRatio || 1;
+  }
+  function roundByDPR(element, value) {
+    const dpr = getDPR(element);
+    return Math.round(value * dpr) / dpr;
+  }
+  function useLatestRef(value) {
+    const ref = React27.useRef(value);
+    index(() => {
+      ref.current = value;
+    });
+    return ref;
+  }
+  function useFloating(options) {
+    if (options === void 0) {
+      options = {};
+    }
+    const {
+      placement = "bottom",
+      strategy = "absolute",
+      middleware = [],
+      platform: platform3,
+      elements: {
+        reference: externalReference,
+        floating: externalFloating
+      } = {},
+      transform = true,
+      whileElementsMounted,
+      open: open2
+    } = options;
+    const [data, setData] = React27.useState({
+      x: 0,
+      y: 0,
+      strategy,
+      placement,
+      middlewareData: {},
+      isPositioned: false
+    });
+    const [latestMiddleware, setLatestMiddleware] = React27.useState(middleware);
+    if (!deepEqual(latestMiddleware, middleware)) {
+      setLatestMiddleware(middleware);
+    }
+    const [_reference, _setReference] = React27.useState(null);
+    const [_floating, _setFloating] = React27.useState(null);
+    const setReference = React27.useCallback((node) => {
+      if (node !== referenceRef.current) {
+        referenceRef.current = node;
+        _setReference(node);
+      }
+    }, []);
+    const setFloating = React27.useCallback((node) => {
+      if (node !== floatingRef.current) {
+        floatingRef.current = node;
+        _setFloating(node);
+      }
+    }, []);
+    const referenceEl = externalReference || _reference;
+    const floatingEl = externalFloating || _floating;
+    const referenceRef = React27.useRef(null);
+    const floatingRef = React27.useRef(null);
+    const dataRef = React27.useRef(data);
+    const hasWhileElementsMounted = whileElementsMounted != null;
+    const whileElementsMountedRef = useLatestRef(whileElementsMounted);
+    const platformRef = useLatestRef(platform3);
+    const openRef = useLatestRef(open2);
+    const update2 = React27.useCallback(() => {
+      if (!referenceRef.current || !floatingRef.current) {
+        return;
+      }
+      const config = {
+        placement,
+        strategy,
+        middleware: latestMiddleware
+      };
+      if (platformRef.current) {
+        config.platform = platformRef.current;
+      }
+      computePosition2(referenceRef.current, floatingRef.current, config).then((data2) => {
+        const fullData = {
+          ...data2,
+          // The floating element's position may be recomputed while it's closed
+          // but still mounted (such as when transitioning out). To ensure
+          // `isPositioned` will be `false` initially on the next open, avoid
+          // setting it to `true` when `open === false` (must be specified).
+          isPositioned: openRef.current !== false
+        };
+        if (isMountedRef.current && !deepEqual(dataRef.current, fullData)) {
+          dataRef.current = fullData;
+          ReactDOM5.flushSync(() => {
+            setData(fullData);
+          });
+        }
+      });
+    }, [latestMiddleware, placement, strategy, platformRef, openRef]);
+    index(() => {
+      if (open2 === false && dataRef.current.isPositioned) {
+        dataRef.current.isPositioned = false;
+        setData((data2) => ({
+          ...data2,
+          isPositioned: false
+        }));
+      }
+    }, [open2]);
+    const isMountedRef = React27.useRef(false);
+    index(() => {
+      isMountedRef.current = true;
+      return () => {
+        isMountedRef.current = false;
+      };
+    }, []);
+    index(() => {
+      if (referenceEl) referenceRef.current = referenceEl;
+      if (floatingEl) floatingRef.current = floatingEl;
+      if (referenceEl && floatingEl) {
+        if (whileElementsMountedRef.current) {
+          return whileElementsMountedRef.current(referenceEl, floatingEl, update2);
+        }
+        update2();
+      }
+    }, [referenceEl, floatingEl, update2, whileElementsMountedRef, hasWhileElementsMounted]);
+    const refs = React27.useMemo(() => ({
+      reference: referenceRef,
+      floating: floatingRef,
+      setReference,
+      setFloating
+    }), [setReference, setFloating]);
+    const elements = React27.useMemo(() => ({
+      reference: referenceEl,
+      floating: floatingEl
+    }), [referenceEl, floatingEl]);
+    const floatingStyles = React27.useMemo(() => {
+      const initialStyles = {
+        position: strategy,
+        left: 0,
+        top: 0
+      };
+      if (!elements.floating) {
+        return initialStyles;
+      }
+      const x = roundByDPR(elements.floating, data.x);
+      const y = roundByDPR(elements.floating, data.y);
+      if (transform) {
+        return {
+          ...initialStyles,
+          transform: "translate(" + x + "px, " + y + "px)",
+          ...getDPR(elements.floating) >= 1.5 && {
+            willChange: "transform"
+          }
+        };
+      }
+      return {
+        position: strategy,
+        left: x,
+        top: y
+      };
+    }, [strategy, transform, elements.floating, data.x, data.y]);
+    return React27.useMemo(() => ({
+      ...data,
+      update: update2,
+      refs,
+      elements,
+      floatingStyles
+    }), [data, update2, refs, elements, floatingStyles]);
+  }
+  var offset3 = (options, deps) => {
+    const result = offset2(options);
+    return {
+      name: result.name,
+      fn: result.fn,
+      options: [options, deps]
+    };
+  };
+  var shift3 = (options, deps) => {
+    const result = shift2(options);
+    return {
+      name: result.name,
+      fn: result.fn,
+      options: [options, deps]
+    };
+  };
+  var limitShift3 = (options, deps) => {
+    const result = limitShift2(options);
+    return {
+      fn: result.fn,
+      options: [options, deps]
+    };
+  };
+  var flip3 = (options, deps) => {
+    const result = flip2(options);
+    return {
+      name: result.name,
+      fn: result.fn,
+      options: [options, deps]
+    };
+  };
+  var size3 = (options, deps) => {
+    const result = size2(options);
+    return {
+      name: result.name,
+      fn: result.fn,
+      options: [options, deps]
+    };
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/NullStore.mjs
+  var NullStore = class extends ReactStore {
+    // `update`/`set`/`notifyAll` funnel through `setState` in the base `Store`, so overriding
+    // `setState` alone would neutralize them today. They are overridden explicitly so the store stays
+    // inert even if a future base-class change stops routing a mutator through `setState`.
+    setState(_newState) {
+    }
+    update(_changes) {
+    }
+    set(_key, _value) {
+    }
+    notifyAll() {
+    }
+  };
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/inertValue.mjs
+  function inertValue(value) {
+    if (isReactVersionAtLeast(19)) {
+      return value;
+    }
+    return value ? "true" : void 0;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs
+  var React28 = __toESM(require_react(), 1);
+  var DirectionContext = /* @__PURE__ */ React28.createContext(void 0);
+  if (true) DirectionContext.displayName = "DirectionContext";
+  function useDirection() {
+    const context = React28.useContext(DirectionContext);
+    return context?.direction ?? "ltr";
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/useAnchorPositioning.mjs
+  var React30 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/hooks/useFloating.mjs
+  var React29 = __toESM(require_react(), 1);
+  function useBaseUIFloating(options) {
+    const {
+      nodeId,
+      externalTree,
+      rootContext: store2
+    } = options;
+    const referenceElement = store2.useState("referenceElement");
+    const floatingElement = store2.useState("floatingElement");
+    const domReferenceElement = store2.useState("domReferenceElement");
+    const open2 = store2.useState("open");
+    const floatingId = store2.useState("floatingId");
+    const [positionReference, setPositionReferenceRaw] = React29.useState(null);
+    const domReferenceRef = React29.useRef(null);
+    const tree = useFloatingTree(externalTree);
+    const storeElements = React29.useMemo(() => ({
+      reference: referenceElement,
+      floating: floatingElement,
+      domReference: domReferenceElement
+    }), [referenceElement, floatingElement, domReferenceElement]);
+    const position = useFloating({
+      ...options,
+      elements: {
+        ...storeElements,
+        ...positionReference && {
+          reference: positionReference
+        }
+      }
+    });
+    const setPositionReference = React29.useCallback((node) => {
+      const computedPositionReference = isElement(node) ? {
+        getBoundingClientRect: () => node.getBoundingClientRect(),
+        getClientRects: () => node.getClientRects(),
+        contextElement: node
+      } : node;
+      setPositionReferenceRaw(computedPositionReference);
+      position.refs.setReference(computedPositionReference);
+    }, [position.refs]);
+    const refs = React29.useMemo(() => ({
+      ...position.refs,
+      setPositionReference,
+      domReference: domReferenceRef
+    }), [position.refs, setPositionReference]);
+    const elements = React29.useMemo(() => ({
+      ...position.elements,
+      domReference: domReferenceElement
+    }), [position.elements, domReferenceElement]);
+    const context = React29.useMemo(() => ({
+      ...position,
+      dataRef: store2.context.dataRef,
+      open: open2,
+      onOpenChange: store2.setOpen,
+      events: store2.context.events,
+      floatingId,
+      refs,
+      elements,
+      nodeId,
+      rootStore: store2
+    }), [position, refs, elements, nodeId, store2, open2, floatingId]);
+    useIsoLayoutEffect(() => {
+      if (domReferenceElement) {
+        domReferenceRef.current = domReferenceElement;
+      }
+    }, [domReferenceElement]);
+    useIsoLayoutEffect(() => {
+      store2.context.dataRef.current.floatingContext = context;
+      const node = tree?.nodesRef.current.find((n) => n.id === nodeId);
+      if (node) {
+        node.context = context;
+      }
+    });
+    return React29.useMemo(() => ({
+      ...position,
+      context,
+      refs,
+      elements,
+      rootStore: store2
+    }), [position, refs, elements, context, store2]);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/middleware/arrow.mjs
+  var baseArrow = (options) => ({
+    name: "arrow",
+    options,
+    async fn(state) {
+      const {
+        x,
+        y,
+        placement,
+        rects,
+        platform: platform3,
+        elements,
+        middlewareData
+      } = state;
+      const {
+        element,
+        padding = 0
+      } = evaluate(options, state) || {};
+      if (element == null) {
+        return {};
+      }
+      const paddingObject = getPaddingObject(padding);
+      const coords = {
+        x,
+        y
+      };
+      const axis = getAlignmentAxis(placement);
+      const length = getAxisLength(axis);
+      const arrowDimensions = await platform3.getDimensions(element);
+      const isYAxis = axis === "y";
+      const minProp = isYAxis ? "top" : "left";
+      const maxProp = isYAxis ? "bottom" : "right";
+      const clientProp = isYAxis ? "clientHeight" : "clientWidth";
+      const endDiff = rects.reference[length] + rects.reference[axis] - coords[axis] - rects.floating[length];
+      const startDiff = coords[axis] - rects.reference[axis];
+      const clientSize = elements.floating[clientProp] || rects.floating[length];
+      const centerToReference = endDiff / 2 - startDiff / 2;
+      const largestPossiblePadding = clientSize / 2 - arrowDimensions[length] / 2 - 1;
+      const minPadding = Math.min(paddingObject[minProp], largestPossiblePadding);
+      const maxPadding = Math.min(paddingObject[maxProp], largestPossiblePadding);
+      const min2 = minPadding;
+      const max2 = clientSize - arrowDimensions[length] - maxPadding;
+      const center = clientSize / 2 - arrowDimensions[length] / 2 + centerToReference;
+      const offset4 = clamp(min2, center, max2);
+      const shouldAddOffset = !middlewareData.arrow && getAlignment(placement) != null && center !== offset4 && rects.reference[length] / 2 - (center < min2 ? minPadding : maxPadding) - arrowDimensions[length] / 2 < 0;
+      const alignmentOffset = shouldAddOffset ? center < min2 ? center - min2 : center - max2 : 0;
+      return {
+        [axis]: coords[axis] + alignmentOffset,
+        data: {
+          [axis]: offset4,
+          centerOffset: center - offset4 - alignmentOffset,
+          ...shouldAddOffset && {
+            alignmentOffset
+          }
+        },
+        reset: shouldAddOffset
+      };
+    }
+  });
+  var arrow4 = (options, deps) => {
+    const {
+      name,
+      fn
+    } = baseArrow(options);
+    return {
+      name,
+      fn,
+      options: [options, deps]
+    };
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/hideMiddleware.mjs
+  var hide4 = {
+    name: "hide",
+    async fn(state) {
+      const {
+        width,
+        height,
+        x,
+        y
+      } = state.rects.reference;
+      const anchorHidden2 = width === 0 && height === 0 && x === 0 && y === 0;
+      const overflow = await state.platform.detectOverflow(state, {
+        elementContext: "reference"
+      });
+      const referenceHidden = overflow.top - height >= 0 || overflow.right - width >= 0 || overflow.bottom - height >= 0 || overflow.left - width >= 0;
+      return {
+        data: {
+          referenceHidden: referenceHidden || anchorHidden2
+        }
+      };
+    }
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/adaptiveOriginConstants.mjs
+  var DEFAULT_SIDES = {
+    sideX: "left",
+    sideY: "top"
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/CommonPositionerCssVars.mjs
+  var availableWidth = "--available-width";
+  var availableHeight = "--available-height";
+  var anchorWidth = "--anchor-width";
+  var anchorHeight = "--anchor-height";
+  var transformOrigin = "--transform-origin";
+  var positionerWidth = "--positioner-width";
+  var positionerHeight = "--positioner-height";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/useAnchorPositioning.mjs
+  var AVAILABLE_WIDTH_VAR = availableWidth;
+  var AVAILABLE_HEIGHT_VAR = availableHeight;
+  function getLogicalSide(sideParam, renderedSide, isRtl) {
+    const isLogicalSideParam = sideParam === "inline-start" || sideParam === "inline-end";
+    const logicalRight = isRtl ? "inline-start" : "inline-end";
+    const logicalLeft = isRtl ? "inline-end" : "inline-start";
+    return {
+      top: "top",
+      right: isLogicalSideParam ? logicalRight : "right",
+      bottom: "bottom",
+      left: isLogicalSideParam ? logicalLeft : "left"
+    }[renderedSide];
+  }
+  function getOffsetData(state, sideParam, isRtl) {
+    const {
+      rects,
+      placement
+    } = state;
+    const data = {
+      side: getLogicalSide(sideParam, getSide(placement), isRtl),
+      align: getAlignment(placement) || "center",
+      anchor: {
+        width: rects.reference.width,
+        height: rects.reference.height
+      },
+      positioner: {
+        width: rects.floating.width,
+        height: rects.floating.height
+      }
+    };
+    return data;
+  }
+  function useAnchorPositioning(params) {
+    return useAnchorPositioningWithHook(params, useBaseUIFloating);
+  }
+  function useAnchorPositioningWithHook(params, useFloatingHook) {
+    const {
+      // Public parameters
+      anchor,
+      positionMethod = "absolute",
+      side: sideParam = "bottom",
+      sideOffset = 0,
+      align = "center",
+      alignOffset = 0,
+      collisionBoundary,
+      collisionPadding: collisionPaddingParam = 5,
+      sticky = false,
+      arrowPadding = 5,
+      disableAnchorTracking = false,
+      inline: inlineMiddleware,
+      // Private parameters
+      keepMounted = false,
+      floatingRootContext,
+      mounted,
+      collisionAvoidance,
+      shift: shift4,
+      nodeId,
+      adaptiveOrigin: adaptiveOrigin2,
+      lazyFlip = false,
+      externalTree
+    } = params;
+    const collisionAvoidanceSide = collisionAvoidance.side || "flip";
+    const collisionAvoidanceAlign = collisionAvoidance.align || "flip";
+    const collisionAvoidanceFallbackAxisSide = collisionAvoidance.fallbackAxisSide || "end";
+    const shiftCrossAxis = shift4?.crossAxis ?? false;
+    const shiftRootBoundary = shift4?.rootBoundary;
+    const anchorFn = typeof anchor === "function" ? anchor : void 0;
+    const anchorFnCallback = useStableCallback(anchorFn);
+    const anchorDep = anchorFn ? anchorFnCallback : anchor;
+    const anchorValueRef = useValueAsRef(anchor);
+    const mountedRef = useValueAsRef(mounted);
+    const direction = useDirection();
+    const isRtl = direction === "rtl";
+    const [mountPlacement, setMountPlacement] = React30.useState(null);
+    if (!mounted && mountPlacement !== null) {
+      setMountPlacement(null);
+    }
+    const lockAlign = lazyFlip === "placement";
+    const mountSide = mountPlacement ? getSide(mountPlacement) : null;
+    const mountAlign = mountPlacement && lockAlign ? getAlignment(mountPlacement) || "center" : null;
+    const side = mountSide || {
+      top: "top",
+      right: "right",
+      bottom: "bottom",
+      left: "left",
+      "inline-end": isRtl ? "left" : "right",
+      "inline-start": isRtl ? "right" : "left"
+    }[sideParam];
+    const placementAlign = mountAlign || align;
+    const placement = placementAlign === "center" ? side : `${side}-${placementAlign}`;
+    let collisionPadding = collisionPaddingParam;
+    if (typeof collisionPadding === "number") {
+      collisionPadding = {
+        top: collisionPadding,
+        right: collisionPadding,
+        bottom: collisionPadding,
+        left: collisionPadding
+      };
+    } else if (collisionPadding) {
+      collisionPadding = {
+        top: collisionPadding.top || 0,
+        right: collisionPadding.right || 0,
+        bottom: collisionPadding.bottom || 0,
+        left: collisionPadding.left || 0
+      };
+    }
+    const bias = 1;
+    const biasTop = sideParam === "bottom" ? bias : 0;
+    const biasBottom = sideParam === "top" ? bias : 0;
+    const biasLeft = sideParam === "right" ? bias : 0;
+    const biasRight = sideParam === "left" ? bias : 0;
+    const commonCollisionProps = {
+      boundary: collisionBoundary === "clipping-ancestors" ? "clippingAncestors" : collisionBoundary,
+      padding: collisionPadding
+    };
+    const arrowRef = React30.useRef(null);
+    const sideOffsetRef = useValueAsRef(sideOffset);
+    const alignOffsetRef = useValueAsRef(alignOffset);
+    const sideOffsetDep = typeof sideOffset !== "function" ? sideOffset : 0;
+    const alignOffsetDep = typeof alignOffset !== "function" ? alignOffset : 0;
+    const middleware = [];
+    if (inlineMiddleware) {
+      middleware.push(inlineMiddleware);
+    }
+    middleware.push(offset3((state) => {
+      const data = getOffsetData(state, sideParam, isRtl);
+      const sideAxis = typeof sideOffsetRef.current === "function" ? sideOffsetRef.current(data) : sideOffsetRef.current;
+      const alignAxis = typeof alignOffsetRef.current === "function" ? alignOffsetRef.current(data) : alignOffsetRef.current;
+      return {
+        mainAxis: sideAxis,
+        crossAxis: alignAxis,
+        alignmentAxis: alignAxis
+      };
+    }, [sideOffsetDep, alignOffsetDep, isRtl, sideParam]));
+    const shiftDisabled = collisionAvoidanceAlign === "none" && collisionAvoidanceSide !== "shift";
+    const crossAxisShiftEnabled = !shiftDisabled && (sticky || shiftCrossAxis || collisionAvoidanceSide === "shift");
+    const flipMiddleware = collisionAvoidanceSide === "none" ? null : flip3({
+      ...commonCollisionProps,
+      // Ensure the popup flips if it's been limited by its --available-height and it resizes.
+      // Since the size() padding is smaller than the flip() padding, flip() will take precedence.
+      padding: {
+        top: collisionPadding.top + bias + biasTop,
+        right: collisionPadding.right + bias + biasRight,
+        bottom: collisionPadding.bottom + bias + biasBottom,
+        left: collisionPadding.left + bias + biasLeft
+      },
+      mainAxis: !shiftCrossAxis && collisionAvoidanceSide === "flip",
+      crossAxis: collisionAvoidanceAlign === "flip" ? "alignment" : false,
+      fallbackAxisSideDirection: collisionAvoidanceFallbackAxisSide
+    });
+    const shiftMiddleware = shiftDisabled ? null : shift3({
+      ...commonCollisionProps,
+      // Use the Layout Viewport to avoid shifting around when pinch-zooming.
+      rootBoundary: shiftRootBoundary,
+      mainAxis: collisionAvoidanceAlign !== "none",
+      crossAxis: crossAxisShiftEnabled,
+      limiter: sticky || shiftCrossAxis ? void 0 : limitShift3((limitData) => {
+        if (!arrowRef.current) {
+          return {};
+        }
+        const {
+          width,
+          height
+        } = arrowRef.current.getBoundingClientRect();
+        const sideAxis = getSideAxis(getSide(limitData.placement));
+        const arrowSize = sideAxis === "y" ? width : height;
+        const offsetAmount = sideAxis === "y" ? collisionPadding.left + collisionPadding.right : collisionPadding.top + collisionPadding.bottom;
+        return {
+          offset: arrowSize / 2 + offsetAmount / 2
+        };
+      })
+    }, [commonCollisionProps, sticky, shiftCrossAxis, shiftRootBoundary, collisionPadding, collisionAvoidanceAlign]);
+    if (collisionAvoidanceSide === "shift" || collisionAvoidanceAlign === "shift" || placementAlign === "center") {
+      middleware.push(shiftMiddleware, flipMiddleware);
+    } else {
+      middleware.push(flipMiddleware, shiftMiddleware);
+    }
+    middleware.push(size3({
+      ...commonCollisionProps,
+      apply({
+        elements: {
+          floating
+        },
+        availableWidth: availableWidth2,
+        availableHeight: availableHeight2,
+        rects
+      }) {
+        if (!mountedRef.current) {
+          return;
+        }
+        const floatingStyle = floating.style;
+        floatingStyle.setProperty(AVAILABLE_WIDTH_VAR, `${availableWidth2}px`);
+        floatingStyle.setProperty(AVAILABLE_HEIGHT_VAR, `${availableHeight2}px`);
+        const dpr = getWindow(floating).devicePixelRatio || 1;
+        const {
+          x: x2,
+          y: y2,
+          width,
+          height
+        } = rects.reference;
+        const anchorWidth2 = (Math.round((x2 + width) * dpr) - Math.round(x2 * dpr)) / dpr;
+        const anchorHeight2 = (Math.round((y2 + height) * dpr) - Math.round(y2 * dpr)) / dpr;
+        floatingStyle.setProperty(anchorWidth, `${anchorWidth2}px`);
+        floatingStyle.setProperty(anchorHeight, `${anchorHeight2}px`);
+      }
+    }), arrow4((state) => ({
+      // `transform-origin` calculations rely on an element existing. If the arrow hasn't been set,
+      // we'll create a fake element.
+      element: arrowRef.current || ownerDocument(state.elements.floating).createElement("div"),
+      // No padding for the fake arrow: it would displace aligned popups on narrow anchors.
+      padding: arrowRef.current ? arrowPadding : 0
+    }), [arrowPadding]), {
+      name: "transformOrigin",
+      fn(state) {
+        const {
+          elements: {
+            floating
+          },
+          middlewareData: middlewareData2,
+          placement: renderedPlacement2,
+          platform: platform3,
+          rects,
+          y: y2
+        } = state;
+        const renderedSide2 = getSide(renderedPlacement2);
+        const renderedAlign2 = getAlignment(renderedPlacement2);
+        const isVertical = getSideAxis(renderedSide2) === "y";
+        const arrowEl = arrowRef.current;
+        const sideOffsetValue = typeof sideOffset === "function" ? sideOffset(getOffsetData(state, sideParam, isRtl)) : sideOffset;
+        let crossOrigin;
+        if (!arrowEl && renderedAlign2 && Math.abs(isVertical ? middlewareData2.shift?.x || 0 : middlewareData2.shift?.y || 0) <= 1) {
+          crossOrigin = renderedAlign2 === "start" === (isVertical && platform3.isRTL?.(floating) === true) ? "100%" : "0%";
+        } else {
+          const arrowOffset = isVertical ? middlewareData2.arrow?.x || 0 : middlewareData2.arrow?.y || 0;
+          const arrowSize = isVertical ? arrowEl?.clientWidth || 0 : arrowEl?.clientHeight || 0;
+          crossOrigin = `${arrowOffset + arrowSize / 2}px`;
+        }
+        let sideOrigin = renderedSide2 === "top" || renderedSide2 === "left" ? `calc(100% + ${sideOffsetValue}px)` : `${-sideOffsetValue}px`;
+        if (crossAxisShiftEnabled && isVertical && Math.abs(middlewareData2.shift?.y || 0) > sideOffsetValue) {
+          sideOrigin = `${rects.reference.y + rects.reference.height / 2 - y2}px`;
+        }
+        floating.style.setProperty(transformOrigin, isVertical ? `${crossOrigin} ${sideOrigin}` : `${sideOrigin} ${crossOrigin}`);
+        return {};
+      }
+    }, hide4, adaptiveOrigin2);
+    useIsoLayoutEffect(() => {
+      if (!mounted && floatingRootContext) {
+        floatingRootContext.update({
+          referenceElement: null,
+          floatingElement: null,
+          domReferenceElement: null,
+          positionReference: null
+        });
+      }
+    }, [mounted, floatingRootContext]);
+    const autoUpdateOptions = React30.useMemo(() => ({
+      ancestorScroll: !disableAnchorTracking,
+      elementResize: !disableAnchorTracking && typeof ResizeObserver !== "undefined",
+      layoutShift: !disableAnchorTracking && typeof IntersectionObserver !== "undefined"
+    }), [disableAnchorTracking]);
+    const {
+      refs,
+      elements,
+      x,
+      y,
+      middlewareData,
+      update: update2,
+      placement: renderedPlacement,
+      context,
+      isPositioned,
+      floatingStyles: originalFloatingStyles
+    } = useFloatingHook({
+      rootContext: floatingRootContext,
+      open: keepMounted ? mounted : void 0,
+      placement,
+      middleware,
+      strategy: positionMethod,
+      whileElementsMounted: keepMounted ? void 0 : (...args) => autoUpdate(...args, autoUpdateOptions),
+      nodeId,
+      externalTree
+    });
+    const {
+      sideX,
+      sideY
+    } = middlewareData.adaptiveOrigin || DEFAULT_SIDES;
+    const resolvedPosition = isPositioned ? positionMethod : "fixed";
+    const floatingStyles = React30.useMemo(() => {
+      let base;
+      if (!isPositioned) {
+        base = {
+          position: resolvedPosition,
+          top: 0,
+          left: 0
+        };
+      } else if (adaptiveOrigin2) {
+        base = {
+          position: resolvedPosition,
+          [sideX]: x,
+          [sideY]: y
+        };
+      } else {
+        base = {
+          ...originalFloatingStyles,
+          position: resolvedPosition
+        };
+      }
+      base[AVAILABLE_WIDTH_VAR] = "100vw";
+      base[AVAILABLE_HEIGHT_VAR] = "100vh";
+      if (!isPositioned) {
+        base.opacity = 0;
+      }
+      return base;
+    }, [adaptiveOrigin2, resolvedPosition, sideX, x, sideY, y, originalFloatingStyles, isPositioned]);
+    const registeredPositionReferenceRef = React30.useRef(null);
+    useIsoLayoutEffect(() => {
+      if (!mounted) {
+        return;
+      }
+      const anchorValue = anchorValueRef.current;
+      const resolvedAnchor = typeof anchorValue === "function" ? anchorValue() : anchorValue;
+      const unwrappedElement = (isRef(resolvedAnchor) ? resolvedAnchor.current : resolvedAnchor) || null;
+      const finalAnchor = unwrappedElement || null;
+      if (finalAnchor !== registeredPositionReferenceRef.current) {
+        refs.setPositionReference(finalAnchor);
+        registeredPositionReferenceRef.current = finalAnchor;
+      }
+    }, [mounted, refs, anchorDep, anchorValueRef]);
+    React30.useEffect(() => {
+      if (!mounted) {
+        return;
+      }
+      const anchorValue = anchorValueRef.current;
+      if (typeof anchorValue === "function") {
+        return;
+      }
+      if (isRef(anchorValue) && anchorValue.current !== registeredPositionReferenceRef.current) {
+        refs.setPositionReference(anchorValue.current);
+        registeredPositionReferenceRef.current = anchorValue.current;
+      }
+    }, [mounted, refs, anchorDep, anchorValueRef]);
+    React30.useEffect(() => {
+      if (keepMounted && mounted && elements.reference && elements.floating) {
+        return autoUpdate(elements.reference, elements.floating, update2, autoUpdateOptions);
+      }
+      return void 0;
+    }, [keepMounted, mounted, elements, update2, autoUpdateOptions]);
+    const renderedSide = getSide(renderedPlacement);
+    const logicalRenderedSide = getLogicalSide(sideParam, renderedSide, isRtl);
+    const renderedAlign = getAlignment(renderedPlacement) || "center";
+    const anchorHidden2 = Boolean(middlewareData.hide?.referenceHidden);
+    useIsoLayoutEffect(() => {
+      if (lazyFlip && mounted && isPositioned && (renderedSide !== side || lockAlign && renderedAlign !== placementAlign)) {
+        setMountPlacement(renderedPlacement);
+      }
+    }, [lazyFlip, lockAlign, mounted, isPositioned, renderedPlacement, renderedSide, renderedAlign, side, placementAlign]);
+    const arrowStyles = React30.useMemo(() => ({
+      position: "absolute",
+      top: middlewareData.arrow?.y,
+      left: middlewareData.arrow?.x
+    }), [middlewareData.arrow]);
+    const arrowUncentered = middlewareData.arrow?.centerOffset !== 0;
+    return React30.useMemo(() => ({
+      positionerStyles: floatingStyles,
+      arrowStyles,
+      arrowRef,
+      arrowUncentered,
+      side: logicalRenderedSide,
+      align: renderedAlign,
+      physicalSide: renderedSide,
+      anchorHidden: anchorHidden2,
+      refs,
+      context,
+      isPositioned,
+      update: update2
+    }), [floatingStyles, arrowStyles, arrowRef, arrowUncentered, logicalRenderedSide, renderedAlign, renderedSide, anchorHidden2, refs, context, isPositioned, update2]);
+  }
+  function isRef(param) {
+    return param != null && "current" in param;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/getDisabledMountTransitionStyles.mjs
+  function getDisabledMountTransitionStyles(transitionStatus) {
+    return transitionStatus === "starting" ? DISABLED_TRANSITIONS_STYLE : EMPTY_OBJECT;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/usePositioner.mjs
+  function usePositioner(componentProps, state, {
+    styles,
+    transitionStatus,
+    props,
+    refs,
+    hidden,
+    inert = false
+  }) {
+    const style = {
+      ...styles
+    };
+    if (inert) {
+      style.pointerEvents = "none";
+    }
+    return useRenderElement("div", componentProps, {
+      state,
+      ref: refs,
+      props: [{
+        role: "presentation",
+        hidden,
+        style
+      }, getDisabledMountTransitionStyles(transitionStatus), props],
+      stateAttributesMapping: popupStateMapping
+    });
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/usePopupViewport.mjs
+  var React34 = __toESM(require_react(), 1);
+  var ReactDOM6 = __toESM(require_react_dom(), 1);
+
+  // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/usePreviousValue.mjs
+  var React31 = __toESM(require_react(), 1);
+  function usePreviousValue(value) {
+    const [state, setState] = React31.useState({
+      current: value,
+      previous: null
+    });
+    if (!Object.is(value, state.current)) {
+      setState({
+        current: value,
+        previous: state.current
+      });
+    }
+    return state.previous;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/usePopupAutoResize.mjs
+  var React32 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/getCssDimensions.mjs
+  function getCssDimensions2(element) {
+    const css = getComputedStyle2(element);
+    let width = parseFloat(css.width) || 0;
+    let height = parseFloat(css.height) || 0;
+    const hasOffset = isHTMLElement(element);
+    const offsetWidth = hasOffset ? element.offsetWidth : width;
+    const offsetHeight = hasOffset ? element.offsetHeight : height;
+    const shouldFallback = round(width) !== offsetWidth || round(height) !== offsetHeight;
+    if (shouldFallback) {
+      width = offsetWidth;
+      height = offsetHeight;
+    }
+    return {
+      width,
+      height
+    };
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/CommonPopupCssVars.mjs
+  var popupWidth = "--popup-width";
+  var popupHeight = "--popup-height";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/usePopupAutoResize.mjs
+  function usePopupAutoResize(parameters) {
+    const {
+      popupElement,
+      positionerElement,
+      content,
+      mounted,
+      onMeasureLayout: onMeasureLayoutParam,
+      onMeasureLayoutComplete: onMeasureLayoutCompleteParam,
+      side,
+      direction
+    } = parameters;
+    const runOnceAnimationsFinish = useAnimationsFinished(popupElement, true);
+    const animationFrame = useAnimationFrame();
+    const committedDimensionsRef = React32.useRef(null);
+    const onMeasureLayout = useStableCallback(onMeasureLayoutParam);
+    const onMeasureLayoutComplete = useStableCallback(onMeasureLayoutCompleteParam);
+    const anchoringStyles = React32.useMemo(() => getPopupAnchoringStyles(side, direction), [side, direction]);
+    useIsoLayoutEffect(() => {
+      if (!mounted) {
+        committedDimensionsRef.current = null;
+        return void 0;
+      }
+      if (!popupElement || !positionerElement) {
+        return void 0;
+      }
+      const restoreAnchoringStyles = applyElementStyles(popupElement, anchoringStyles);
+      setPopupCssSize(popupElement, "auto");
+      const restorePopupPosition = overrideElementStyle(popupElement, "position", "static");
+      const restorePopupTransform = overrideElementStyle(popupElement, "transform", "none");
+      const restorePopupScale = overrideElementStyle(popupElement, "scale", "1");
+      const restorePositionerAvailableSize = applyElementStyles(positionerElement, {
+        [availableWidth]: "max-content",
+        [availableHeight]: "max-content"
+      });
+      function restoreMeasurementOverrides() {
+        restorePopupPosition();
+        restorePopupTransform();
+        restorePositionerAvailableSize();
+        restorePopupScale();
+      }
+      onMeasureLayout?.();
+      if (committedDimensionsRef.current === null) {
+        setPositionerCssSize(positionerElement, "max-content");
+        const dimensions = getCssDimensions2(popupElement);
+        committedDimensionsRef.current = dimensions;
+        setPositionerCssSize(positionerElement, dimensions);
+        restoreMeasurementOverrides();
+        onMeasureLayoutComplete?.(null, dimensions);
+        return restoreAnchoringStyles;
+      }
+      setPositionerCssSize(positionerElement, "max-content");
+      const previousDimensions = committedDimensionsRef.current;
+      const newDimensions = getCssDimensions2(popupElement);
+      committedDimensionsRef.current = newDimensions;
+      setPopupCssSize(popupElement, previousDimensions);
+      restoreMeasurementOverrides();
+      onMeasureLayoutComplete?.(previousDimensions, newDimensions);
+      setPositionerCssSize(positionerElement, newDimensions);
+      const abortController = new AbortController();
+      animationFrame.request(() => {
+        setPopupCssSize(popupElement, newDimensions);
+        runOnceAnimationsFinish(() => {
+          popupElement.style.setProperty(popupWidth, "auto");
+          popupElement.style.setProperty(popupHeight, "auto");
+        }, abortController.signal);
+      });
+      return () => {
+        abortController.abort();
+        animationFrame.cancel();
+        restoreAnchoringStyles();
+      };
+    }, [content, popupElement, positionerElement, runOnceAnimationsFinish, animationFrame, mounted, onMeasureLayout, onMeasureLayoutComplete, anchoringStyles]);
+  }
+  function getPopupAnchoringStyles(side, direction) {
+    const isPhysicalTop = side === "top";
+    const isPhysicalLeft = side === "left" || side === (direction === "rtl" ? "inline-end" : "inline-start");
+    if (!isPhysicalTop && !isPhysicalLeft) {
+      return EMPTY_OBJECT;
+    }
+    return {
+      position: "absolute",
+      [isPhysicalTop ? "bottom" : "top"]: "0",
+      [isPhysicalLeft ? "right" : "left"]: "0"
+    };
+  }
+  function overrideElementStyle(element, property, value) {
+    const originalValue = element.style.getPropertyValue(property);
+    element.style.setProperty(property, value);
+    return () => {
+      element.style.setProperty(property, originalValue);
+    };
+  }
+  function applyElementStyles(element, styles) {
+    const restorers = [];
+    for (const [key, value] of Object.entries(styles)) {
+      restorers.push(overrideElementStyle(element, key, value));
+    }
+    return restorers.length ? () => {
+      restorers.forEach((restore) => restore());
+    } : NOOP;
+  }
+  function setPopupCssSize(popupElement, size4) {
+    const width = size4 === "auto" ? "auto" : `${size4.width}px`;
+    const height = size4 === "auto" ? "auto" : `${size4.height}px`;
+    popupElement.style.setProperty(popupWidth, width);
+    popupElement.style.setProperty(popupHeight, height);
+  }
+  function setPositionerCssSize(positionerElement, size4) {
+    const width = size4 === "max-content" ? "max-content" : `${size4.width}px`;
+    const height = size4 === "max-content" ? "max-content" : `${size4.height}px`;
+    positionerElement.style.setProperty(positionerWidth, width);
+    positionerElement.style.setProperty(positionerHeight, height);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/direction-provider/DirectionProvider.mjs
+  var React33 = __toESM(require_react(), 1);
+  var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
+  var DirectionProvider = function DirectionProvider2(props) {
+    const {
+      direction = "ltr"
+    } = props;
+    const contextValue = React33.useMemo(() => ({
+      direction
+    }), [direction]);
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(DirectionContext.Provider, {
+      value: contextValue,
+      children: props.children
+    });
+  };
+  if (true) DirectionProvider.displayName = "DirectionProvider";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/adaptiveOriginMiddleware.mjs
+  var adaptiveOrigin = {
+    name: "adaptiveOrigin",
+    async fn(state) {
+      const {
+        x: rawX,
+        y: rawY,
+        rects: {
+          floating: floatRect
+        },
+        elements: {
+          floating
+        },
+        platform: platform3,
+        strategy,
+        placement
+      } = state;
+      const win = getWindow(floating);
+      const styles = win.getComputedStyle(floating);
+      const hasTransition = styles.transitionDuration !== "0s" && styles.transitionDuration !== "";
+      if (!hasTransition) {
+        return {
+          x: rawX,
+          y: rawY,
+          data: DEFAULT_SIDES
+        };
+      }
+      const offsetParent = await platform3.getOffsetParent?.(floating);
+      let offsetDimensions = {
+        width: 0,
+        height: 0
+      };
+      if (strategy === "fixed" && win?.visualViewport) {
+        offsetDimensions = {
+          width: win.visualViewport.width,
+          height: win.visualViewport.height
+        };
+      } else if (offsetParent === win) {
+        const doc = ownerDocument(floating);
+        offsetDimensions = {
+          width: doc.documentElement.clientWidth,
+          height: doc.documentElement.clientHeight
+        };
+      } else if (await platform3.isElement?.(offsetParent)) {
+        offsetDimensions = await platform3.getDimensions(offsetParent);
+      }
+      const currentSide = getSide(placement);
+      let x = rawX;
+      let y = rawY;
+      if (currentSide === "left") {
+        x = offsetDimensions.width - (rawX + floatRect.width);
+      }
+      if (currentSide === "top") {
+        y = offsetDimensions.height - (rawY + floatRect.height);
+      }
+      const sideX = currentSide === "left" ? "right" : DEFAULT_SIDES.sideX;
+      const sideY = currentSide === "top" ? "bottom" : DEFAULT_SIDES.sideY;
+      return {
+        x,
+        y,
+        data: {
+          sideX,
+          sideY
+        }
+      };
+    }
+  };
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/CommonViewportDataAttributes.mjs
+  var activationDirection = "data-activation-direction";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/usePopupViewport.mjs
+  var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
+  var popupViewportStateMapping = {
+    activationDirection: (value) => value ? {
+      [activationDirection]: value
+    } : null
+  };
+  function usePopupViewport(parameters) {
+    const {
+      store: store2,
+      side,
+      children
+    } = parameters;
+    const direction = useDirection();
+    const activeTrigger = store2.useState("activeTriggerElement");
+    const activeTriggerId = store2.useState("activeTriggerId");
+    const open2 = store2.useState("open");
+    const payload = store2.useState("payload");
+    const mounted = store2.useState("mounted");
+    const popupElement = store2.useState("popupElement");
+    const positionerElement = store2.useState("positionerElement");
+    const previousActiveTrigger = usePreviousValue(open2 ? activeTrigger : null);
+    const currentContentKey = usePopupContentKey(activeTriggerId, payload);
+    const capturedNodeRef = React34.useRef(null);
+    const [previousContentNode, setPreviousContentNode] = React34.useState(null);
+    const [newTriggerOffset, setNewTriggerOffset] = React34.useState(null);
+    const currentContainerRef = React34.useRef(null);
+    const previousContainerRef = React34.useRef(null);
+    const onAnimationsFinished = useAnimationsFinished(currentContainerRef, true);
+    const cleanupFrame = useAnimationFrame();
+    const cleanupControllerRef = React34.useRef(null);
+    const [previousContentDimensions, setPreviousContentDimensions] = React34.useState(null);
+    const [showStartingStyleAttribute, setShowStartingStyleAttribute] = React34.useState(false);
+    useIsoLayoutEffect(() => {
+      store2.set("adaptiveOrigin", adaptiveOrigin);
+      return () => {
+        store2.set("adaptiveOrigin", void 0);
+      };
+    }, [store2]);
+    const handleMeasureLayout = useStableCallback(() => {
+      currentContainerRef.current?.style.setProperty("animation", "none");
+      currentContainerRef.current?.style.setProperty("transition", "none");
+      previousContainerRef.current?.style.setProperty("display", "none");
+    });
+    const handleMeasureLayoutComplete = useStableCallback((previousDimensions) => {
+      currentContainerRef.current?.style.removeProperty("animation");
+      currentContainerRef.current?.style.removeProperty("transition");
+      previousContainerRef.current?.style.removeProperty("display");
+      if (previousDimensions) {
+        setPreviousContentDimensions(previousDimensions);
+      }
+    });
+    const armViewportCleanup = useStableCallback(() => {
+      cleanupControllerRef.current?.abort();
+      const controller = new AbortController();
+      cleanupControllerRef.current = controller;
+      onAnimationsFinished(() => {
+        setPreviousContentNode(null);
+        setPreviousContentDimensions(null);
+        capturedNodeRef.current = null;
+      }, controller.signal);
+    });
+    const lastHandledTriggerRef = React34.useRef(null);
+    useIsoLayoutEffect(() => {
+      if (!open2 || !mounted) {
+        lastHandledTriggerRef.current = null;
+      }
+    }, [open2, mounted]);
+    useIsoLayoutEffect(() => {
+      if (open2 && activeTrigger && previousActiveTrigger && activeTrigger !== previousActiveTrigger && lastHandledTriggerRef.current !== activeTrigger && capturedNodeRef.current) {
+        setPreviousContentNode(capturedNodeRef.current);
+        setShowStartingStyleAttribute(true);
+        const offset4 = calculateRelativePosition(previousActiveTrigger, activeTrigger);
+        setNewTriggerOffset(offset4);
+        lastHandledTriggerRef.current = activeTrigger;
+      }
+    }, [open2, activeTrigger, previousActiveTrigger]);
+    useIsoLayoutEffect(() => {
+      if (previousContentNode == null) {
+        return;
+      }
+      cleanupControllerRef.current?.abort();
+      setShowStartingStyleAttribute(true);
+      cleanupFrame.request(() => {
+        ReactDOM6.flushSync(() => {
+          setShowStartingStyleAttribute(false);
+        });
+        armViewportCleanup();
+      });
+    }, [currentContentKey, previousContentNode, armViewportCleanup, cleanupFrame]);
+    useIsoLayoutEffect(() => {
+      const source = currentContainerRef.current;
+      if (!source) {
+        return;
+      }
+      const wrapper = ownerDocument(source).createElement("div");
+      for (const child of Array.from(source.childNodes)) {
+        wrapper.appendChild(child.cloneNode(true));
+      }
+      capturedNodeRef.current = wrapper;
+    });
+    const isTransitioning = previousContentNode != null;
+    let childrenToRender;
+    if (!isTransitioning) {
+      childrenToRender = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", {
+        "data-current": true,
+        ref: currentContainerRef,
+        children
+      }, currentContentKey);
+    } else {
+      childrenToRender = /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(React34.Fragment, {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", {
+          "data-previous": true,
+          inert: inertValue(true),
+          ref: previousContainerRef,
+          style: {
+            ...previousContentDimensions ? {
+              [popupWidth]: `${previousContentDimensions.width}px`,
+              [popupHeight]: `${previousContentDimensions.height}px`
+            } : null,
+            position: "absolute"
+          },
+          "data-ending-style": showStartingStyleAttribute ? void 0 : ""
+        }, "previous"), /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", {
+          "data-current": true,
+          ref: currentContainerRef,
+          "data-starting-style": showStartingStyleAttribute ? "" : void 0,
+          children
+        }, currentContentKey)]
+      });
+    }
+    useIsoLayoutEffect(() => {
+      const container = previousContainerRef.current;
+      if (!container || !previousContentNode) {
+        return;
+      }
+      container.replaceChildren(...Array.from(previousContentNode.childNodes));
+    }, [previousContentNode]);
+    usePopupAutoResize({
+      popupElement,
+      positionerElement,
+      mounted,
+      content: payload,
+      onMeasureLayout: handleMeasureLayout,
+      onMeasureLayoutComplete: handleMeasureLayoutComplete,
+      side,
+      direction
+    });
+    const state = {
+      activationDirection: getActivationDirection(newTriggerOffset),
+      transitioning: isTransitioning
+    };
+    return {
+      children: childrenToRender,
+      state
+    };
+  }
+  function getActivationDirection(offset4) {
+    if (!offset4) {
+      return void 0;
+    }
+    return `${getValueWithTolerance(offset4.horizontal, 5, "right", "left")} ${getValueWithTolerance(offset4.vertical, 5, "down", "up")}`;
+  }
+  function getValueWithTolerance(value, tolerance, positiveLabel, negativeLabel) {
+    if (value > tolerance) {
+      return positiveLabel;
+    }
+    if (value < -tolerance) {
+      return negativeLabel;
+    }
+    return "";
+  }
+  function calculateRelativePosition(from, to) {
+    const fromRect = from.getBoundingClientRect();
+    const toRect = to.getBoundingClientRect();
+    const fromCenter = {
+      x: fromRect.left + fromRect.width / 2,
+      y: fromRect.top + fromRect.height / 2
+    };
+    const toCenter = {
+      x: toRect.left + toRect.width / 2,
+      y: toRect.top + toRect.height / 2
+    };
+    return {
+      horizontal: toCenter.x - fromCenter.x,
+      vertical: toCenter.y - fromCenter.y
+    };
+  }
+  function usePopupContentKey(activeTriggerId, payload) {
+    const [contentKey, setContentKey] = React34.useState(0);
+    const previousActiveTriggerIdRef = React34.useRef(activeTriggerId);
+    const previousPayloadRef = React34.useRef(payload);
+    const pendingPayloadUpdateRef = React34.useRef(false);
+    useIsoLayoutEffect(() => {
+      const previousActiveTriggerId = previousActiveTriggerIdRef.current;
+      const previousPayload = previousPayloadRef.current;
+      const triggerIdChanged = activeTriggerId !== previousActiveTriggerId;
+      const payloadChanged = payload !== previousPayload;
+      if (triggerIdChanged) {
+        setContentKey((value) => value + 1);
+        pendingPayloadUpdateRef.current = !payloadChanged;
+      } else if (pendingPayloadUpdateRef.current && payloadChanged) {
+        setContentKey((value) => value + 1);
+        pendingPayloadUpdateRef.current = false;
+      }
+      previousActiveTriggerIdRef.current = activeTriggerId;
+      previousPayloadRef.current = payload;
+    }, [activeTriggerId, payload]);
+    return `${activeTriggerId ?? "current"}-${contentKey}`;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/utils/FloatingPortalLite.mjs
+  var React35 = __toESM(require_react(), 1);
+  var ReactDOM7 = __toESM(require_react_dom(), 1);
+  var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+  var FloatingPortalLite = /* @__PURE__ */ React35.forwardRef(function FloatingPortalLite2(componentProps, forwardedRef) {
+    const {
+      children,
+      container,
+      className,
+      render,
+      style,
+      ...elementProps
+    } = componentProps;
+    const {
+      node: portalNode,
+      subtree: portalSubtree
+    } = useFloatingPortalNode({
+      container,
+      ref: forwardedRef,
+      componentProps,
+      elementProps
+    });
+    if (!portalSubtree && !portalNode) {
+      return null;
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(React35.Fragment, {
+      children: [portalSubtree, portalNode && /* @__PURE__ */ ReactDOM7.createPortal(children, portalNode)]
+    });
+  });
+  if (true) FloatingPortalLite.displayName = "FloatingPortalLite";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/index.parts.mjs
+  var index_parts_exports = {};
+  __export(index_parts_exports, {
+    Arrow: () => TooltipArrow,
+    Handle: () => TooltipHandle,
+    Popup: () => TooltipPopup,
+    Portal: () => TooltipPortal,
+    Positioner: () => TooltipPositioner,
+    Provider: () => TooltipProvider,
+    Root: () => TooltipRoot,
+    Trigger: () => TooltipTrigger,
+    Viewport: () => TooltipViewport,
+    createHandle: () => createTooltipHandle
+  });
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/root/TooltipRoot.mjs
+  var React38 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/root/TooltipRootContext.mjs
+  var React36 = __toESM(require_react(), 1);
+  var TooltipRootContext = /* @__PURE__ */ React36.createContext(void 0);
+  if (true) TooltipRootContext.displayName = "TooltipRootContext";
+  function useTooltipRootContext(optional) {
+    const context = React36.useContext(TooltipRootContext);
+    if (context === void 0 && !optional) {
+      throw new Error(true ? "Base UI: TooltipRootContext is missing. Tooltip parts must be placed within <Tooltip.Root>." : formatErrorMessage_default(72));
+    }
+    return context;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/store/TooltipStore.mjs
+  var React37 = __toESM(require_react(), 1);
+  var selectors2 = {
+    ...popupStoreSelectors,
+    disabled: (state) => state.disabled,
+    instantType: (state) => state.instantType,
+    isInstantPhase: (state) => state.isInstantPhase,
+    trackCursorAxis: (state) => state.trackCursorAxis,
+    disableHoverablePopup: (state) => state.disableHoverablePopup,
+    lastOpenChangeReason: (state) => state.openChangeReason,
+    closeOnClick: (state) => state.closeOnClick,
+    // Active and inactive trigger props are the same object, so a constant for triggers that discard
+    // them keeps those triggers from re-rendering when the props change.
+    appliedTriggerProps: (state, apply) => apply ? state.activeTriggerProps : void 0,
+    closeDelay: (state) => state.closeDelay,
+    adaptiveOrigin: (state) => state.adaptiveOrigin
+  };
+  var TooltipStore = class extends ReactStore {
+    constructor(initialState, floatingId, nested) {
+      const triggerElements = new PopupTriggerMap();
+      super(createInitialState(initialState, triggerElements, floatingId, nested), createInitialContext(triggerElements), selectors2);
+    }
+    setOpen = (nextOpen, eventDetails) => {
+      applyPopupOpenChange(this, nextOpen, eventDetails, {
+        extraState: {
+          openChangeReason: eventDetails.reason
+        }
+      });
+    };
+    // Used by trigger clicks to clear a delayed hover open without reporting a public open-state change.
+    cancelPendingOpen(event) {
+      this.state.floatingRootContext.dispatchOpenChange(false, createChangeEventDetails(reason_parts_exports.triggerPress, event));
+    }
+  };
+  function createNullTooltipStore() {
+    const triggerElements = new PopupTriggerMap();
+    const store2 = new NullStore(Object.freeze(createInitialState(void 0, triggerElements)), Object.freeze(createInitialContext(triggerElements)), selectors2);
+    return Object.assign(store2, {
+      setOpen: NOOP,
+      cancelPendingOpen: NOOP
+    });
+  }
+  function createInitialState(initialState, triggerElements, floatingId, nested = false) {
+    const state = {
+      ...createInitialPopupStoreState(triggerElements, floatingId, nested),
+      disabled: false,
+      instantType: void 0,
+      isInstantPhase: false,
+      trackCursorAxis: "none",
+      disableHoverablePopup: false,
+      openChangeReason: null,
+      closeOnClick: true,
+      closeDelay: 0,
+      adaptiveOrigin: void 0,
+      ...initialState
+    };
+    return state;
+  }
+  function createInitialContext(triggerElements) {
+    return {
+      popupRef: /* @__PURE__ */ React37.createRef(),
+      onOpenChange: void 0,
+      onOpenChangeComplete: void 0,
+      triggerElements
+    };
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/root/TooltipRoot.mjs
+  var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
+  var TooltipRoot = fastComponent(function TooltipRoot2(props) {
+    const {
+      disabled: disabled2 = false,
+      defaultOpen = false,
+      open: openProp,
+      disableHoverablePopup = false,
+      trackCursorAxis = "none",
+      actionsRef,
+      onOpenChange,
+      onOpenChangeComplete,
+      handle,
+      triggerId: triggerIdProp,
+      defaultTriggerId: defaultTriggerIdProp = null,
+      children
+    } = props;
+    const store2 = usePopupRootStore((floatingId, nested) => new TooltipStore({
+      open: defaultOpen,
+      openProp,
+      activeTriggerId: defaultTriggerIdProp,
+      triggerIdProp
+    }, floatingId, nested));
+    store2.useControlledProp("openProp", openProp);
+    store2.useControlledProp("triggerIdProp", triggerIdProp);
+    store2.useContextCallback("onOpenChange", onOpenChange);
+    store2.useContextCallback("onOpenChangeComplete", onOpenChangeComplete);
+    const openState = store2.useState("open");
+    const open2 = !disabled2 && openState;
+    const activeTriggerId = store2.useState("activeTriggerId");
+    const mounted = store2.useState("mounted");
+    const payload = store2.useState("payload");
+    store2.useSyncedValues({
+      trackCursorAxis,
+      disableHoverablePopup,
+      disabled: disabled2
+    });
+    useImplicitActiveTrigger(store2, {
+      closeOnActiveTriggerUnmount: true
+    });
+    const {
+      forceUnmount,
+      transitionStatus
+    } = useOpenStateTransitions(open2, store2);
+    const isInstantPhase = store2.useState("isInstantPhase");
+    const instantType = store2.useState("instantType");
+    const lastOpenChangeReason = store2.useState("lastOpenChangeReason");
+    const previousInstantTypeRef = React38.useRef(null);
+    useIsoLayoutEffect(() => {
+      if (openState && disabled2) {
+        store2.setOpen(false, createChangeEventDetails(reason_parts_exports.disabled));
+      }
+    }, [openState, disabled2, store2]);
+    useIsoLayoutEffect(() => {
+      if (transitionStatus === "ending" && lastOpenChangeReason === reason_parts_exports.none || transitionStatus !== "ending" && isInstantPhase) {
+        if (instantType !== "delay") {
+          previousInstantTypeRef.current = instantType;
+        }
+        store2.set("instantType", "delay");
+      } else if (previousInstantTypeRef.current !== null) {
+        store2.set("instantType", previousInstantTypeRef.current);
+        previousInstantTypeRef.current = null;
+      }
+    }, [transitionStatus, isInstantPhase, lastOpenChangeReason, instantType, store2]);
+    useIsoLayoutEffect(() => {
+      if (open2) {
+        if (activeTriggerId == null) {
+          store2.set("payload", void 0);
+        }
+      }
+    }, [store2, activeTriggerId, open2]);
+    React38.useImperativeHandle(actionsRef, () => ({
+      unmount: forceUnmount,
+      close: () => store2.setOpen(false, createChangeEventDetails(reason_parts_exports.imperativeAction))
+    }), [forceUnmount, store2]);
+    const shouldRenderInteractions = open2 || mounted || !disabled2 && trackCursorAxis !== "none";
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(TooltipRootContext.Provider, {
+      value: store2,
+      children: [handle && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(PopupHandleAttachment, {
+        handle,
+        store: store2
+      }), shouldRenderInteractions && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(TooltipInteractions, {
+        store: store2,
+        disabled: disabled2,
+        trackCursorAxis
+      }), typeof children === "function" ? children({
+        payload
+      }) : children]
+    });
+  });
+  if (true) TooltipRoot.displayName = "TooltipRoot";
+  function TooltipInteractions({
+    store: store2,
+    disabled: disabled2,
+    trackCursorAxis
+  }) {
+    const floatingRootContext = store2.useState("floatingRootContext");
+    const dismiss = useDismiss(floatingRootContext, {
+      enabled: !disabled2,
+      referencePress: () => store2.select("closeOnClick")
+    });
+    const clientPoint = useClientPoint(floatingRootContext, {
+      enabled: !disabled2 && trackCursorAxis !== "none",
+      axis: trackCursorAxis === "none" ? void 0 : trackCursorAxis
+    });
+    const triggerProps = React38.useMemo(() => mergeProps(clientPoint.reference, dismiss.reference), [clientPoint.reference, dismiss.reference]);
+    usePopupInteractionProps(store2, {
+      activeTriggerProps: triggerProps,
+      inactiveTriggerProps: triggerProps,
+      popupProps: dismiss.floating ?? EMPTY_OBJECT
+    });
+    return null;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/trigger/TooltipTrigger.mjs
+  var React40 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/provider/TooltipProviderContext.mjs
+  var React39 = __toESM(require_react(), 1);
+  var TooltipProviderContext = /* @__PURE__ */ React39.createContext(void 0);
+  if (true) TooltipProviderContext.displayName = "TooltipProviderContext";
+  function useTooltipProviderContext() {
+    return React39.useContext(TooltipProviderContext);
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/utils/constants.mjs
+  var OPEN_DELAY = 600;
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/trigger/TooltipTrigger.mjs
+  var TOOLTIP_TRIGGER_IDENTIFIER = "data-base-ui-tooltip-trigger";
+  function getTargetElement(event) {
+    const target = getTarget(event);
+    return isElement(target) ? target : null;
+  }
+  var TooltipTrigger = fastComponentRef(function TooltipTrigger2(componentProps, forwardedRef) {
+    const {
+      render,
+      className,
+      style,
+      handle,
+      payload,
+      disabled: disabledProp,
+      delay,
+      closeOnClick = true,
+      closeDelay,
+      id: idProp,
+      ...elementProps
+    } = componentProps;
+    const rootContext = useTooltipRootContext(true);
+    const handleStore = usePopupHandleStore(handle);
+    const store2 = handleStore ?? rootContext;
+    if (!store2) {
+      throw new Error(true ? "Base UI: <Tooltip.Trigger> must be either used within a <Tooltip.Root> component or provided with a handle." : formatErrorMessage_default(82));
+    }
+    const thisTriggerId = useBaseUiId(idProp);
+    const isTriggerActive = store2.useState("isTriggerActive", thisTriggerId);
+    const isOpenedByThisTrigger = store2.useState("isOpenedByTrigger", thisTriggerId);
+    const floatingRootContext = store2.useState("floatingRootContext");
+    const triggerElementRef = React40.useRef(null);
+    const closeDelayWithDefault = closeDelay ?? 0;
+    const {
+      registerTrigger,
+      isMountedByThisTrigger
+    } = useTriggerDataForwarding(thisTriggerId, triggerElementRef, store2, {
+      payload,
+      closeOnClick,
+      closeDelay: closeDelayWithDefault
+    });
+    const providerDelay = useTooltipProviderContext();
+    const {
+      activeIdRef,
+      delayRef,
+      isInstantPhase,
+      hasProvider
+    } = useDelayGroup(floatingRootContext, {
+      open: isOpenedByThisTrigger
+    });
+    const hoverInteraction = useHoverInteractionSharedState(floatingRootContext);
+    store2.useSyncedValue("isInstantPhase", isInstantPhase);
+    const rootDisabled = store2.useState("disabled");
+    const disabled2 = disabledProp ?? rootDisabled;
+    const disabledRef = useValueAsRef(disabled2);
+    const trackCursorAxis = store2.useState("trackCursorAxis");
+    const disableHoverablePopup = store2.useState("disableHoverablePopup");
+    const isNestedTriggerHoveredRef = React40.useRef(false);
+    const nestedTriggerOpenTimeout = useTimeout();
+    const pointerTypeRef = React40.useRef(void 0);
+    function getOpenDelay() {
+      if (hasProvider && activeIdRef.current != null) {
+        return 0;
+      }
+      return delay ?? providerDelay ?? OPEN_DELAY;
+    }
+    function isEnabledNestedTriggerTarget(target) {
+      const triggerEl = triggerElementRef.current;
+      if (!triggerEl || !target) {
+        return false;
+      }
+      const nearestTrigger = closest(target, `[${TOOLTIP_TRIGGER_IDENTIFIER}]`);
+      return nearestTrigger !== null && nearestTrigger !== triggerEl && contains(triggerEl, nearestTrigger);
+    }
+    function detectNestedTriggerHover(target) {
+      const nestedTriggerHovered = isEnabledNestedTriggerTarget(target);
+      isNestedTriggerHoveredRef.current = nestedTriggerHovered;
+      if (nestedTriggerHovered) {
+        hoverInteraction.openChangeTimeout.clear();
+        hoverInteraction.restTimeout.clear();
+        hoverInteraction.restTimeoutPending = false;
+        nestedTriggerOpenTimeout.clear();
+      }
+      return nestedTriggerHovered;
+    }
+    const hoverProps = useHoverReferenceInteraction(floatingRootContext, {
+      enabled: !disabled2,
+      mouseOnly: true,
+      move: false,
+      handleClose: !disableHoverablePopup && trackCursorAxis !== "both" ? safePolygon() : null,
+      restMs: getOpenDelay,
+      delay() {
+        if (closeDelay == null && hasProvider) {
+          return {
+            close: getDelay(delayRef.current, "close")
+          };
+        }
+        return {
+          close: closeDelayWithDefault
+        };
+      },
+      triggerElementRef,
+      isActiveTrigger: isTriggerActive,
+      isClosing: () => store2.select("transitionStatus") === "ending",
+      shouldOpen() {
+        return !isNestedTriggerHoveredRef.current;
+      }
+    });
+    const focusProps = useFocus(floatingRootContext, {
+      enabled: !disabled2
+    }).reference;
+    const handleNestedTriggerHover = (event) => {
+      const wasNestedTriggerHovered = isNestedTriggerHoveredRef.current;
+      const target = getTargetElement(event);
+      const nestedTriggerHovered = detectNestedTriggerHover(target);
+      const triggerEl = triggerElementRef.current;
+      const targetInsideTrigger = triggerEl && target && contains(triggerEl, target);
+      if (nestedTriggerHovered && store2.select("open") && store2.select("lastOpenChangeReason") === reason_parts_exports.triggerHover) {
+        store2.setOpen(false, createChangeEventDetails(reason_parts_exports.triggerHover, event));
+        return;
+      }
+      if (wasNestedTriggerHovered && !nestedTriggerHovered && targetInsideTrigger && !disabledRef.current && !store2.select("open") && triggerEl && // Match the hover hook's non-strict mouse fallback for mouse-only event sequences.
+      isMouseLikePointerType(pointerTypeRef.current)) {
+        const open2 = () => {
+          if (!isNestedTriggerHoveredRef.current && !disabledRef.current && !store2.select("open")) {
+            store2.setOpen(true, createChangeEventDetails(reason_parts_exports.triggerHover, event, triggerEl));
+          }
+        };
+        const openDelay = getOpenDelay();
+        if (openDelay === 0) {
+          nestedTriggerOpenTimeout.clear();
+          open2();
+        } else {
+          nestedTriggerOpenTimeout.start(openDelay, open2);
+        }
+      }
+    };
+    const rootTriggerProps = store2.useState("appliedTriggerProps", isMountedByThisTrigger || trackCursorAxis !== "none");
+    const state = {
+      open: isOpenedByThisTrigger
+    };
+    const element = useRenderElement("button", componentProps, {
+      state,
+      ref: [forwardedRef, registerTrigger, triggerElementRef],
+      props: [hoverProps, focusProps, rootTriggerProps, {
+        onMouseOver(event) {
+          handleNestedTriggerHover(event.nativeEvent);
+        },
+        onFocus(event) {
+          if (isEnabledNestedTriggerTarget(getTargetElement(event.nativeEvent))) {
+            event.preventBaseUIHandler();
+          }
+        },
+        onMouseLeave() {
+          isNestedTriggerHoveredRef.current = false;
+          nestedTriggerOpenTimeout.clear();
+          pointerTypeRef.current = void 0;
+        },
+        onPointerEnter(event) {
+          pointerTypeRef.current = event.pointerType;
+        },
+        onPointerDown(event) {
+          pointerTypeRef.current = event.pointerType;
+          store2.set("closeOnClick", closeOnClick);
+          if (closeOnClick && !store2.select("open")) {
+            store2.cancelPendingOpen(event.nativeEvent);
+          }
+        },
+        onClick(event) {
+          if (closeOnClick && !store2.select("open")) {
+            store2.cancelPendingOpen(event.nativeEvent);
+          }
+        },
+        id: thisTriggerId,
+        [triggerDisabled]: disabled2 ? "" : void 0,
+        [TOOLTIP_TRIGGER_IDENTIFIER]: disabled2 ? void 0 : ""
+      }, elementProps],
+      stateAttributesMapping: triggerOpenStateMapping
+    });
+    return element;
+  });
+  if (true) TooltipTrigger.displayName = "TooltipTrigger";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/portal/TooltipPortal.mjs
+  var React42 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/portal/TooltipPortalContext.mjs
+  var React41 = __toESM(require_react(), 1);
+  var TooltipPortalContext = /* @__PURE__ */ React41.createContext(void 0);
+  if (true) TooltipPortalContext.displayName = "TooltipPortalContext";
+  function useTooltipPortalContext() {
+    const value = React41.useContext(TooltipPortalContext);
+    if (value === void 0) {
+      throw new Error(true ? "Base UI: <Tooltip.Portal> is missing." : formatErrorMessage_default(70));
+    }
+    return value;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/portal/TooltipPortal.mjs
+  var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
+  var TooltipPortal = /* @__PURE__ */ React42.forwardRef(function TooltipPortal2(props, forwardedRef) {
+    const {
+      keepMounted = false,
+      ...portalProps
+    } = props;
+    const store2 = useTooltipRootContext();
+    const mounted = store2.useState("mounted");
+    const shouldRender = mounted || keepMounted;
+    if (!shouldRender) {
+      return null;
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(TooltipPortalContext.Provider, {
+      value: keepMounted,
+      children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(FloatingPortalLite, {
+        ref: forwardedRef,
+        ...portalProps
+      })
+    });
+  });
+  if (true) TooltipPortal.displayName = "TooltipPortal";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/positioner/TooltipPositioner.mjs
+  var React44 = __toESM(require_react(), 1);
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/positioner/TooltipPositionerContext.mjs
+  var React43 = __toESM(require_react(), 1);
+  var TooltipPositionerContext = /* @__PURE__ */ React43.createContext(void 0);
+  if (true) TooltipPositionerContext.displayName = "TooltipPositionerContext";
+  function useTooltipPositionerContext() {
+    const context = React43.useContext(TooltipPositionerContext);
+    if (context === void 0) {
+      throw new Error(true ? "Base UI: TooltipPositionerContext is missing. TooltipPositioner parts must be placed within <Tooltip.Positioner>." : formatErrorMessage_default(71));
+    }
+    return context;
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/positioner/TooltipPositioner.mjs
+  var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
+  var TooltipPositioner = /* @__PURE__ */ React44.forwardRef(function TooltipPositioner2(componentProps, forwardedRef) {
+    const {
+      render,
+      className,
+      anchor,
+      positionMethod = "absolute",
+      side = "top",
+      align = "center",
+      sideOffset = 0,
+      alignOffset = 0,
+      collisionBoundary = "clipping-ancestors",
+      collisionPadding = 5,
+      arrowPadding = 5,
+      sticky = false,
+      disableAnchorTracking = false,
+      collisionAvoidance = POPUP_COLLISION_AVOIDANCE,
+      style,
+      ...elementProps
+    } = componentProps;
+    const store2 = useTooltipRootContext();
+    const keepMounted = useTooltipPortalContext();
+    const open2 = store2.useState("open");
+    const mounted = store2.useState("mounted");
+    const trackCursorAxis = store2.useState("trackCursorAxis");
+    const disableHoverablePopup = store2.useState("disableHoverablePopup");
+    const floatingRootContext = store2.useState("floatingRootContext");
+    const instantType = store2.useState("instantType");
+    const transitionStatus = store2.useState("transitionStatus");
+    const adaptiveOrigin2 = store2.useState("adaptiveOrigin");
+    const positioning = useAnchorPositioning({
+      anchor,
+      positionMethod,
+      floatingRootContext,
+      mounted,
+      side,
+      sideOffset,
+      align,
+      alignOffset,
+      collisionBoundary,
+      collisionPadding,
+      sticky,
+      arrowPadding,
+      disableAnchorTracking,
+      keepMounted,
+      collisionAvoidance,
+      adaptiveOrigin: adaptiveOrigin2
+    });
+    const state = React44.useMemo(() => ({
+      open: open2,
+      side: positioning.side,
+      align: positioning.align,
+      anchorHidden: positioning.anchorHidden,
+      instant: trackCursorAxis !== "none" ? "tracking-cursor" : instantType
+    }), [open2, positioning.side, positioning.align, positioning.anchorHidden, trackCursorAxis, instantType]);
+    const element = usePositioner(componentProps, state, {
+      styles: positioning.positionerStyles,
+      transitionStatus,
+      props: elementProps,
+      refs: [forwardedRef, store2.useStateSetter("positionerElement")],
+      hidden: !mounted,
+      inert: !open2 || trackCursorAxis === "both" || disableHoverablePopup
+    });
+    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(TooltipPositionerContext.Provider, {
+      value: positioning,
+      children: element
+    });
+  });
+  if (true) TooltipPositioner.displayName = "TooltipPositioner";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/popup/TooltipPopup.mjs
+  var React45 = __toESM(require_react(), 1);
+  var TooltipPopup = /* @__PURE__ */ React45.forwardRef(function TooltipPopup2(componentProps, forwardedRef) {
+    const {
+      render,
+      className,
+      style,
+      ...elementProps
+    } = componentProps;
+    const store2 = useTooltipRootContext();
+    const {
+      side,
+      align
+    } = useTooltipPositionerContext();
+    const open2 = store2.useState("open");
+    const instantType = store2.useState("instantType");
+    const transitionStatus = store2.useState("transitionStatus");
+    const popupProps = store2.useState("popupProps");
+    const floatingContext = store2.useState("floatingRootContext");
+    const disabled2 = store2.useState("disabled");
+    const closeDelay = store2.useState("closeDelay");
+    useOpenChangeComplete({
+      open: open2,
+      ref: store2.context.popupRef,
+      onComplete() {
+        if (open2) {
+          store2.context.onOpenChangeComplete?.(true);
+        }
+      }
+    });
+    useHoverFloatingInteraction(floatingContext, {
+      enabled: !disabled2,
+      closeDelay
+    });
+    const setPopupElement = store2.useStateSetter("popupElement");
+    const state = {
+      open: open2,
+      side,
+      align,
+      instant: instantType,
+      transitionStatus
+    };
+    const element = useRenderElement("div", componentProps, {
+      state,
+      ref: [forwardedRef, store2.context.popupRef, setPopupElement],
+      props: [FOCUSABLE_POPUP_PROPS, popupProps, getDisabledMountTransitionStyles(transitionStatus), elementProps],
+      stateAttributesMapping: popupTransitionStateMapping
+    });
+    return element;
+  });
+  if (true) TooltipPopup.displayName = "TooltipPopup";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/arrow/TooltipArrow.mjs
+  var React46 = __toESM(require_react(), 1);
+  var TooltipArrow = /* @__PURE__ */ React46.forwardRef(function TooltipArrow2(componentProps, forwardedRef) {
+    const {
+      render,
+      className,
+      style,
+      ...elementProps
+    } = componentProps;
+    const store2 = useTooltipRootContext();
+    const {
+      arrowRef,
+      side,
+      align,
+      arrowUncentered,
+      arrowStyles
+    } = useTooltipPositionerContext();
+    const open2 = store2.useState("open");
+    const instantType = store2.useState("instantType");
+    const state = {
+      open: open2,
+      side,
+      align,
+      uncentered: arrowUncentered,
+      instant: instantType
+    };
+    const element = useRenderElement("div", componentProps, {
+      state,
+      ref: [forwardedRef, arrowRef],
+      props: [{
+        style: arrowStyles,
+        "aria-hidden": true
+      }, elementProps],
+      stateAttributesMapping: popupStateMapping
+    });
+    return element;
+  });
+  if (true) TooltipArrow.displayName = "TooltipArrow";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/provider/TooltipProvider.mjs
+  var React47 = __toESM(require_react(), 1);
+  var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
+  var TooltipProvider = function TooltipProvider2(props) {
+    const {
+      delay,
+      closeDelay,
+      timeout = 400
+    } = props;
+    const delayValue = React47.useMemo(() => ({
+      open: delay,
+      close: closeDelay
+    }), [delay, closeDelay]);
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(TooltipProviderContext.Provider, {
+      value: delay,
+      children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(FloatingDelayGroup, {
+        delay: delayValue,
+        timeoutMs: timeout,
+        children: props.children
+      })
+    });
+  };
+  if (true) TooltipProvider.displayName = "TooltipProvider";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/viewport/TooltipViewport.mjs
+  var React48 = __toESM(require_react(), 1);
+  var TooltipViewport = /* @__PURE__ */ React48.forwardRef(function TooltipViewport2(componentProps, forwardedRef) {
+    const {
+      render,
+      className,
+      style,
+      children,
+      ...elementProps
+    } = componentProps;
+    const store2 = useTooltipRootContext();
+    const positioner = useTooltipPositionerContext();
+    const instantType = store2.useState("instantType");
+    const {
+      children: childrenToRender,
+      state: viewportState
+    } = usePopupViewport({
+      store: store2,
+      side: positioner.side,
+      children
+    });
+    const state = {
+      activationDirection: viewportState.activationDirection,
+      transitioning: viewportState.transitioning,
+      instant: instantType
+    };
+    return useRenderElement("div", componentProps, {
+      state,
+      ref: forwardedRef,
+      props: [elementProps, {
+        children: childrenToRender
+      }],
+      stateAttributesMapping: popupViewportStateMapping
+    });
+  });
+  if (true) TooltipViewport.displayName = "TooltipViewport";
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/tooltip/store/TooltipHandle.mjs
+  var TooltipHandle = class extends BasePopupHandle {
+    constructor() {
+      super(createNullTooltipStore(), "Tooltip");
+    }
+    /**
+     * Opens the tooltip and associates it with the trigger with the given id.
+     *
+     * This method should only be called in an event handler or an effect (not during rendering).
+     *
+     * @param triggerId ID of the trigger to associate with the tooltip. The trigger must be a matching
+     * `Tooltip.Trigger` with this handle passed as a prop.
+     */
+    open(triggerId) {
+      this.openByTrigger(triggerId);
+    }
+    /**
+     * Closes the tooltip.
+     *
+     * This method should only be called in an event handler or an effect (not during rendering).
+     */
+    close() {
+      this.closePopup();
+    }
+    /**
+     * Whether the tooltip is currently open. Returns `false` while no root is attached to the handle.
+     */
+    get isOpen() {
+      return this.attachedStore?.select("open") ?? false;
+    }
+  };
+  function createTooltipHandle() {
+    return new TooltipHandle();
+  }
+
+  // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/use-render/useRender.mjs
+  function useRender(params) {
+    return useRenderElement(params.defaultTagName ?? "div", params, params);
+  }
+
+  // packages/icons/build-module/library/chevron-down.mjs
+  var import_primitives = __toESM(require_primitives(), 1);
+  var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
+  var chevron_down_default = /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_primitives.SVG, { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", style: { fill: "none" }, stroke: "currentColor", strokeWidth: "1.5", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_primitives.Path, { d: "M7 11L12 15L17 11" }) });
+
+  // packages/icons/build-module/library/chevron-left.mjs
+  var import_primitives2 = __toESM(require_primitives(), 1);
+  var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
+  var chevron_left_default = /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_primitives2.SVG, { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", style: { fill: "none" }, stroke: "currentColor", strokeWidth: "1.5", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_primitives2.Path, { d: "M14 6.5L9 12L14 17.5" }) });
+
+  // packages/icons/build-module/library/chevron-right.mjs
+  var import_primitives3 = __toESM(require_primitives(), 1);
+  var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
+  var chevron_right_default = /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_primitives3.SVG, { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", style: { fill: "none" }, stroke: "currentColor", strokeWidth: "1.5", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_primitives3.Path, { d: "M10 6.5L15 12L10 17.5" }) });
+
+  // packages/icons/build-module/library/chevron-up.mjs
+  var import_primitives4 = __toESM(require_primitives(), 1);
+  var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
+  var chevron_up_default = /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_primitives4.SVG, { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", style: { fill: "none" }, stroke: "currentColor", strokeWidth: "1.5", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_primitives4.Path, { d: "M7 13L12 9L17 13" }) });
+
+  // packages/icons/build-module/library/fullscreen.mjs
+  var import_primitives5 = __toESM(require_primitives(), 1);
+  var import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
+  var fullscreen_default = /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_primitives5.SVG, { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", style: { fill: "none" }, stroke: "currentColor", strokeWidth: "1.5", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_primitives5.Path, { d: "M4.75 10V4.75H10M4.75 4.75L10 10M14 19.25H19.25V14M19.25 19.25L14 14" }) });
+
+  // packages/ui/build-module/visually-hidden/visually-hidden.mjs
+  var import_element10 = __toESM(require_element(), 1);
+  var STYLE_HASH_ATTRIBUTE = "data-wp-hash";
+  function getRuntime() {
+    const globalScope = globalThis;
+    if (globalScope.__wpStyleRuntime) {
+      return globalScope.__wpStyleRuntime;
+    }
+    globalScope.__wpStyleRuntime = {
+      documents: /* @__PURE__ */ new Map(),
+      styles: /* @__PURE__ */ new Map(),
+      injectedStyles: /* @__PURE__ */ new WeakMap()
+    };
+    if (typeof document !== "undefined") {
+      registerDocument(document);
+    }
+    return globalScope.__wpStyleRuntime;
+  }
+  function documentContainsStyleHash(targetDocument, hash) {
+    if (!targetDocument.head) {
+      return false;
+    }
+    for (const style of targetDocument.head.querySelectorAll(
+      `style[${STYLE_HASH_ATTRIBUTE}]`
+    )) {
+      if (style.getAttribute(STYLE_HASH_ATTRIBUTE) === hash) {
+        return true;
+      }
+    }
+    return false;
+  }
+  function injectStyle(targetDocument, hash, css) {
+    if (!targetDocument.head) {
+      return;
+    }
+    const runtime = getRuntime();
+    let injectedStyles = runtime.injectedStyles.get(targetDocument);
+    if (!injectedStyles) {
+      injectedStyles = /* @__PURE__ */ new Set();
+      runtime.injectedStyles.set(targetDocument, injectedStyles);
+    }
+    if (injectedStyles.has(hash)) {
+      return;
+    }
+    if (documentContainsStyleHash(targetDocument, hash)) {
+      injectedStyles.add(hash);
+      return;
+    }
+    const style = targetDocument.createElement("style");
+    style.setAttribute(STYLE_HASH_ATTRIBUTE, hash);
+    style.appendChild(targetDocument.createTextNode(css));
+    targetDocument.head.appendChild(style);
+    injectedStyles.add(hash);
+  }
+  function registerDocument(targetDocument) {
+    const runtime = getRuntime();
+    runtime.documents.set(
+      targetDocument,
+      (runtime.documents.get(targetDocument) ?? 0) + 1
+    );
+    for (const [hash, css] of runtime.styles) {
+      injectStyle(targetDocument, hash, css);
+    }
+    return () => {
+      const count = runtime.documents.get(targetDocument);
+      if (count === void 0) {
+        return;
+      }
+      if (count <= 1) {
+        runtime.documents.delete(targetDocument);
+        return;
+      }
+      runtime.documents.set(targetDocument, count - 1);
+    };
+  }
+  function registerStyle(hash, css) {
+    const runtime = getRuntime();
+    runtime.styles.set(hash, css);
+    for (const targetDocument of runtime.documents.keys()) {
+      injectStyle(targetDocument, hash, css);
+    }
+  }
+  if (typeof process === "undefined" || true) {
+    registerStyle("7caae29f9e", ".e2c3cbe6ada7d785__visually-hidden{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal;padding:0;position:absolute;width:1px;word-break:normal}");
+  }
+  var style_default = { "visually-hidden": "e2c3cbe6ada7d785__visually-hidden" };
+  var VisuallyHidden = (0, import_element10.forwardRef)(
+    function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
+      const element = useRender({
+        render,
+        ref,
+        props: mergeProps(
+          { className: style_default["visually-hidden"] },
+          restProps,
+          {
+            // @ts-expect-error Arbitrary data-* attributes aren't indexable on the typed div props. Kept hardcoded so consumers can't change or remove it.
+            "data-visually-hidden": ""
+          }
+        )
+      });
+      return element;
+    }
+  );
+
+  // packages/ui/build-module/utils/render-slot-with-children.mjs
+  var import_element11 = __toESM(require_element(), 1);
+  function renderSlotWithChildren(slot, defaultSlot, children) {
+    return (0, import_element11.cloneElement)(
+      slot ?? defaultSlot,
+      { children }
+    );
+  }
+
+  // packages/ui/build-module/utils/wp-compat-overlay-slot.mjs
+  var STYLE_HASH_ATTRIBUTE2 = "data-wp-hash";
+  function getRuntime2() {
+    const globalScope = globalThis;
+    if (globalScope.__wpStyleRuntime) {
+      return globalScope.__wpStyleRuntime;
+    }
+    globalScope.__wpStyleRuntime = {
+      documents: /* @__PURE__ */ new Map(),
+      styles: /* @__PURE__ */ new Map(),
+      injectedStyles: /* @__PURE__ */ new WeakMap()
+    };
+    if (typeof document !== "undefined") {
+      registerDocument2(document);
+    }
+    return globalScope.__wpStyleRuntime;
+  }
+  function documentContainsStyleHash2(targetDocument, hash) {
+    if (!targetDocument.head) {
+      return false;
+    }
+    for (const style of targetDocument.head.querySelectorAll(
+      `style[${STYLE_HASH_ATTRIBUTE2}]`
+    )) {
+      if (style.getAttribute(STYLE_HASH_ATTRIBUTE2) === hash) {
+        return true;
+      }
+    }
+    return false;
+  }
+  function injectStyle2(targetDocument, hash, css) {
+    if (!targetDocument.head) {
+      return;
+    }
+    const runtime = getRuntime2();
+    let injectedStyles = runtime.injectedStyles.get(targetDocument);
+    if (!injectedStyles) {
+      injectedStyles = /* @__PURE__ */ new Set();
+      runtime.injectedStyles.set(targetDocument, injectedStyles);
+    }
+    if (injectedStyles.has(hash)) {
+      return;
+    }
+    if (documentContainsStyleHash2(targetDocument, hash)) {
+      injectedStyles.add(hash);
+      return;
+    }
+    const style = targetDocument.createElement("style");
+    style.setAttribute(STYLE_HASH_ATTRIBUTE2, hash);
+    style.appendChild(targetDocument.createTextNode(css));
+    targetDocument.head.appendChild(style);
+    injectedStyles.add(hash);
+  }
+  function registerDocument2(targetDocument) {
+    const runtime = getRuntime2();
+    runtime.documents.set(
+      targetDocument,
+      (runtime.documents.get(targetDocument) ?? 0) + 1
+    );
+    for (const [hash, css] of runtime.styles) {
+      injectStyle2(targetDocument, hash, css);
+    }
+    return () => {
+      const count = runtime.documents.get(targetDocument);
+      if (count === void 0) {
+        return;
+      }
+      if (count <= 1) {
+        runtime.documents.delete(targetDocument);
+        return;
+      }
+      runtime.documents.set(targetDocument, count - 1);
+    };
+  }
+  function registerStyle2(hash, css) {
+    const runtime = getRuntime2();
+    runtime.styles.set(hash, css);
+    for (const targetDocument of runtime.documents.keys()) {
+      injectStyle2(targetDocument, hash, css);
+    }
+  }
+  if (typeof process === "undefined" || true) {
+    registerStyle2("40df669685", "._9e7887c25dedb459__slot{inset:0;isolation:isolate;pointer-events:none;position:fixed;z-index:1000000003}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._9e7887c25dedb459__slot>*{pointer-events:auto}}}");
+  }
+  var wp_compat_overlay_slot_default = { "slot": "_9e7887c25dedb459__slot" };
+  var WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE = "data-wp-compat-overlay-slot";
+  function resolveOwnerDocument() {
+    return typeof document === "undefined" ? null : document;
+  }
+  function isInWordPressEnvironment() {
+    let topWp;
+    try {
+      topWp = window.top?.wp;
+    } catch {
+    }
+    const wp = topWp ?? window.wp;
+    return typeof wp?.components === "object" && wp.components !== null;
+  }
+  var cachedSlot = null;
+  function ensureSlotIsAccessible(element) {
+    element.setAttribute("aria-hidden", "false");
+    return element;
+  }
+  function createSlot(ownerDocument2) {
+    const element = ownerDocument2.createElement("div");
+    element.setAttribute(WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE, "");
+    if (wp_compat_overlay_slot_default.slot) {
+      element.classList.add(wp_compat_overlay_slot_default.slot);
+    }
+    ownerDocument2.body.appendChild(element);
+    return element;
+  }
+  function getWpCompatOverlaySlot() {
+    if (typeof window === "undefined") {
+      return void 0;
+    }
+    if (!isInWordPressEnvironment() && window.__wpUiCompatOverlaySlotEnabled !== true) {
+      return void 0;
+    }
+    const ownerDocument2 = resolveOwnerDocument();
+    if (!ownerDocument2 || !ownerDocument2.body) {
+      return void 0;
+    }
+    if (cachedSlot && cachedSlot.ownerDocument === ownerDocument2 && cachedSlot.isConnected) {
+      return ensureSlotIsAccessible(cachedSlot);
+    }
+    const existing = ownerDocument2.querySelector(
+      `[${WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE}]`
+    );
+    if (existing instanceof HTMLDivElement) {
+      cachedSlot = ensureSlotIsAccessible(existing);
+      return cachedSlot;
+    }
+    if (cachedSlot?.isConnected) {
+      cachedSlot.remove();
+    }
+    cachedSlot = ensureSlotIsAccessible(createSlot(ownerDocument2));
+    return cachedSlot;
+  }
+
+  // packages/ui/build-module/utils/direction-provider.mjs
+  var import_i18n = __toESM(require_i18n(), 1);
+  var import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
+  function DirectionProvider3({ children }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(DirectionProvider, { direction: (0, import_i18n.isRTL)() ? "rtl" : "ltr", children });
+  }
+
+  // packages/ui/build-module/tooltip/index.mjs
+  var tooltip_exports = {};
+  __export(tooltip_exports, {
+    Popup: () => Popup,
+    Portal: () => Portal,
+    Positioner: () => Positioner,
+    Provider: () => Provider,
+    Root: () => Root,
+    Trigger: () => Trigger
+  });
+
+  // packages/ui/build-module/tooltip/popup.mjs
+  var import_element14 = __toESM(require_element(), 1);
+
+  // packages/ui/build-module/tooltip/portal.mjs
+  var import_element12 = __toESM(require_element(), 1);
+  var import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1);
+  var Portal = (0, import_element12.forwardRef)(
+    function TooltipPortal3({ container, ...restProps }, ref) {
+      return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+        index_parts_exports.Portal,
+        {
+          container: container === void 0 ? getWpCompatOverlaySlot() : container,
+          ...restProps,
+          ref
+        }
+      );
+    }
+  );
+
+  // packages/ui/build-module/tooltip/positioner.mjs
+  var import_element13 = __toESM(require_element(), 1);
+  var import_jsx_runtime19 = __toESM(require_jsx_runtime(), 1);
+  var STYLE_HASH_ATTRIBUTE3 = "data-wp-hash";
+  function getRuntime3() {
+    const globalScope = globalThis;
+    if (globalScope.__wpStyleRuntime) {
+      return globalScope.__wpStyleRuntime;
+    }
+    globalScope.__wpStyleRuntime = {
+      documents: /* @__PURE__ */ new Map(),
+      styles: /* @__PURE__ */ new Map(),
+      injectedStyles: /* @__PURE__ */ new WeakMap()
+    };
+    if (typeof document !== "undefined") {
+      registerDocument3(document);
+    }
+    return globalScope.__wpStyleRuntime;
+  }
+  function documentContainsStyleHash3(targetDocument, hash) {
+    if (!targetDocument.head) {
+      return false;
+    }
+    for (const style of targetDocument.head.querySelectorAll(
+      `style[${STYLE_HASH_ATTRIBUTE3}]`
+    )) {
+      if (style.getAttribute(STYLE_HASH_ATTRIBUTE3) === hash) {
+        return true;
+      }
+    }
+    return false;
+  }
+  function injectStyle3(targetDocument, hash, css) {
+    if (!targetDocument.head) {
+      return;
+    }
+    const runtime = getRuntime3();
+    let injectedStyles = runtime.injectedStyles.get(targetDocument);
+    if (!injectedStyles) {
+      injectedStyles = /* @__PURE__ */ new Set();
+      runtime.injectedStyles.set(targetDocument, injectedStyles);
+    }
+    if (injectedStyles.has(hash)) {
+      return;
+    }
+    if (documentContainsStyleHash3(targetDocument, hash)) {
+      injectedStyles.add(hash);
+      return;
+    }
+    const style = targetDocument.createElement("style");
+    style.setAttribute(STYLE_HASH_ATTRIBUTE3, hash);
+    style.appendChild(targetDocument.createTextNode(css));
+    targetDocument.head.appendChild(style);
+    injectedStyles.add(hash);
+  }
+  function registerDocument3(targetDocument) {
+    const runtime = getRuntime3();
+    runtime.documents.set(
+      targetDocument,
+      (runtime.documents.get(targetDocument) ?? 0) + 1
+    );
+    for (const [hash, css] of runtime.styles) {
+      injectStyle3(targetDocument, hash, css);
+    }
+    return () => {
+      const count = runtime.documents.get(targetDocument);
+      if (count === void 0) {
+        return;
+      }
+      if (count <= 1) {
+        runtime.documents.delete(targetDocument);
+        return;
+      }
+      runtime.documents.set(targetDocument, count - 1);
+    };
+  }
+  function registerStyle3(hash, css) {
+    const runtime = getRuntime3();
+    runtime.styles.set(hash, css);
+    for (const targetDocument of runtime.documents.keys()) {
+      injectStyle3(targetDocument, hash, css);
+    }
+  }
+  if (typeof process === "undefined" || true) {
+    registerStyle3("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
+  }
+  var resets_default = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
+  if (typeof process === "undefined" || true) {
+    registerStyle3("aaf79ac691", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.b9266862d9435660__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}._7bb3fd8a0810be6d__popup{--_wp-ui-elevation-sm:0 1px 2px rgba(0,0,0,.05),0 2px 3px rgba(0,0,0,.04),0 6px 6px rgba(0,0,0,.03),0 8px 8px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-sm);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px);@media (forced-colors:active){border-bottom-color:CanvasText;border-bottom-style:solid;border-bottom-width:1px;border-left-color:CanvasText;border-left-style:solid;border-left-width:1px;border-right-color:CanvasText;border-right-style:solid;border-right-width:1px;border-top-color:CanvasText;border-top-style:solid;border-top-width:1px}}}}');
+  }
+  var style_default2 = { "positioner": "b9266862d9435660__positioner", "popup": "_7bb3fd8a0810be6d__popup" };
+  var Positioner = (0, import_element13.forwardRef)(
+    function TooltipPositioner3({ align = "center", className, side = "top", sideOffset = 4, ...props }, ref) {
+      return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
+        index_parts_exports.Positioner,
+        {
+          ref,
+          align,
+          side,
+          sideOffset,
+          ...props,
+          className: clsx_default(
+            resets_default["box-sizing"],
+            style_default2.positioner,
+            className
+          )
+        }
+      );
+    }
+  );
+
+  // packages/ui/build-module/utils/theme-provider.mjs
+  var theme = __toESM(require_theme(), 1);
+
+  // packages/ui/build-module/lock-unlock.mjs
+  var import_private_apis = __toESM(require_private_apis(), 1);
+  var { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)(
+    "I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.",
+    "@wordpress/ui"
+  );
+
+  // packages/ui/build-module/utils/theme-provider.mjs
+  function getThemeProvider() {
+    const themePackage = theme;
+    if (themePackage.ThemeProvider) {
+      return themePackage.ThemeProvider;
+    }
+    if (!themePackage.privateApis) {
+      throw new Error(
+        "@wordpress/ui: @wordpress/theme must expose `ThemeProvider` or `privateApis.ThemeProvider`."
+      );
+    }
+    return unlock(
+      themePackage.privateApis
+    ).ThemeProvider;
+  }
+  var ThemeProvider = getThemeProvider();
+
+  // packages/ui/build-module/tooltip/popup.mjs
+  var import_jsx_runtime20 = __toESM(require_jsx_runtime(), 1);
+  var STYLE_HASH_ATTRIBUTE4 = "data-wp-hash";
+  function getRuntime4() {
+    const globalScope = globalThis;
+    if (globalScope.__wpStyleRuntime) {
+      return globalScope.__wpStyleRuntime;
+    }
+    globalScope.__wpStyleRuntime = {
+      documents: /* @__PURE__ */ new Map(),
+      styles: /* @__PURE__ */ new Map(),
+      injectedStyles: /* @__PURE__ */ new WeakMap()
+    };
+    if (typeof document !== "undefined") {
+      registerDocument4(document);
+    }
+    return globalScope.__wpStyleRuntime;
+  }
+  function documentContainsStyleHash4(targetDocument, hash) {
+    if (!targetDocument.head) {
+      return false;
+    }
+    for (const style of targetDocument.head.querySelectorAll(
+      `style[${STYLE_HASH_ATTRIBUTE4}]`
+    )) {
+      if (style.getAttribute(STYLE_HASH_ATTRIBUTE4) === hash) {
+        return true;
+      }
+    }
+    return false;
+  }
+  function injectStyle4(targetDocument, hash, css) {
+    if (!targetDocument.head) {
+      return;
+    }
+    const runtime = getRuntime4();
+    let injectedStyles = runtime.injectedStyles.get(targetDocument);
+    if (!injectedStyles) {
+      injectedStyles = /* @__PURE__ */ new Set();
+      runtime.injectedStyles.set(targetDocument, injectedStyles);
+    }
+    if (injectedStyles.has(hash)) {
+      return;
+    }
+    if (documentContainsStyleHash4(targetDocument, hash)) {
+      injectedStyles.add(hash);
+      return;
+    }
+    const style = targetDocument.createElement("style");
+    style.setAttribute(STYLE_HASH_ATTRIBUTE4, hash);
+    style.appendChild(targetDocument.createTextNode(css));
+    targetDocument.head.appendChild(style);
+    injectedStyles.add(hash);
+  }
+  function registerDocument4(targetDocument) {
+    const runtime = getRuntime4();
+    runtime.documents.set(
+      targetDocument,
+      (runtime.documents.get(targetDocument) ?? 0) + 1
+    );
+    for (const [hash, css] of runtime.styles) {
+      injectStyle4(targetDocument, hash, css);
+    }
+    return () => {
+      const count = runtime.documents.get(targetDocument);
+      if (count === void 0) {
+        return;
+      }
+      if (count <= 1) {
+        runtime.documents.delete(targetDocument);
+        return;
+      }
+      runtime.documents.set(targetDocument, count - 1);
+    };
+  }
+  function registerStyle4(hash, css) {
+    const runtime = getRuntime4();
+    runtime.styles.set(hash, css);
+    for (const targetDocument of runtime.documents.keys()) {
+      injectStyle4(targetDocument, hash, css);
+    }
+  }
+  if (typeof process === "undefined" || true) {
+    registerStyle4("aaf79ac691", '@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.b9266862d9435660__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}._7bb3fd8a0810be6d__popup{--_wp-ui-elevation-sm:0 1px 2px rgba(0,0,0,.05),0 2px 3px rgba(0,0,0,.04),0 6px 6px rgba(0,0,0,.03),0 8px 8px rgba(0,0,0,.02);background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-elevation-sm);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,"Segoe UI","Roboto","Oxygen-Sans","Ubuntu","Cantarell","Helvetica Neue",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px);@media (forced-colors:active){border-bottom-color:CanvasText;border-bottom-style:solid;border-bottom-width:1px;border-left-color:CanvasText;border-left-style:solid;border-left-width:1px;border-right-color:CanvasText;border-right-style:solid;border-right-width:1px;border-top-color:CanvasText;border-top-style:solid;border-top-width:1px}}}}');
+  }
+  var style_default3 = { "positioner": "b9266862d9435660__positioner", "popup": "_7bb3fd8a0810be6d__popup" };
+  var POPUP_COLOR = { background: "#1e1e1e" };
+  var Popup = (0, import_element14.forwardRef)(function TooltipPopup3({ portal, positioner, children, className, ...props }, ref) {
+    const popupContent = /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ThemeProvider, { color: POPUP_COLOR, children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+      index_parts_exports.Popup,
+      {
+        ref,
+        className: clsx_default(style_default3.popup, className),
+        ...props,
+        children
+      }
+    ) });
+    const positionedPopup = renderSlotWithChildren(
+      positioner,
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Positioner, {}),
+      popupContent
+    );
+    return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Portal, {}), positionedPopup);
+  });
+
+  // packages/ui/build-module/tooltip/trigger.mjs
+  var import_element15 = __toESM(require_element(), 1);
+  var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
+  var Trigger = (0, import_element15.forwardRef)(
+    function TooltipTrigger3(props, ref) {
+      return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(index_parts_exports.Trigger, { ref, ...props });
+    }
+  );
+
+  // packages/ui/build-module/tooltip/root.mjs
+  var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
+  function Root(props) {
+    return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(DirectionProvider3, { children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(index_parts_exports.Root, { ...props }) });
+  }
+
+  // packages/ui/build-module/tooltip/provider.mjs
+  var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
+  function Provider({ ...props }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(index_parts_exports.Provider, { ...props });
+  }
+
+  // packages/ui/build-module/stack/stack.mjs
+  var import_element16 = __toESM(require_element(), 1);
+  var STYLE_HASH_ATTRIBUTE5 = "data-wp-hash";
+  function getRuntime5() {
+    const globalScope = globalThis;
+    if (globalScope.__wpStyleRuntime) {
+      return globalScope.__wpStyleRuntime;
+    }
+    globalScope.__wpStyleRuntime = {
+      documents: /* @__PURE__ */ new Map(),
+      styles: /* @__PURE__ */ new Map(),
+      injectedStyles: /* @__PURE__ */ new WeakMap()
+    };
+    if (typeof document !== "undefined") {
+      registerDocument5(document);
+    }
+    return globalScope.__wpStyleRuntime;
+  }
+  function documentContainsStyleHash5(targetDocument, hash) {
+    if (!targetDocument.head) {
+      return false;
+    }
+    for (const style of targetDocument.head.querySelectorAll(
+      `style[${STYLE_HASH_ATTRIBUTE5}]`
+    )) {
+      if (style.getAttribute(STYLE_HASH_ATTRIBUTE5) === hash) {
+        return true;
+      }
+    }
+    return false;
+  }
+  function injectStyle5(targetDocument, hash, css) {
+    if (!targetDocument.head) {
+      return;
+    }
+    const runtime = getRuntime5();
+    let injectedStyles = runtime.injectedStyles.get(targetDocument);
+    if (!injectedStyles) {
+      injectedStyles = /* @__PURE__ */ new Set();
+      runtime.injectedStyles.set(targetDocument, injectedStyles);
+    }
+    if (injectedStyles.has(hash)) {
+      return;
+    }
+    if (documentContainsStyleHash5(targetDocument, hash)) {
+      injectedStyles.add(hash);
+      return;
+    }
+    const style = targetDocument.createElement("style");
+    style.setAttribute(STYLE_HASH_ATTRIBUTE5, hash);
+    style.appendChild(targetDocument.createTextNode(css));
+    targetDocument.head.appendChild(style);
+    injectedStyles.add(hash);
+  }
+  function registerDocument5(targetDocument) {
+    const runtime = getRuntime5();
+    runtime.documents.set(
+      targetDocument,
+      (runtime.documents.get(targetDocument) ?? 0) + 1
+    );
+    for (const [hash, css] of runtime.styles) {
+      injectStyle5(targetDocument, hash, css);
+    }
+    return () => {
+      const count = runtime.documents.get(targetDocument);
+      if (count === void 0) {
+        return;
+      }
+      if (count <= 1) {
+        runtime.documents.delete(targetDocument);
+        return;
+      }
+      runtime.documents.set(targetDocument, count - 1);
+    };
+  }
+  function registerStyle5(hash, css) {
+    const runtime = getRuntime5();
+    runtime.styles.set(hash, css);
+    for (const targetDocument of runtime.documents.keys()) {
+      injectStyle5(targetDocument, hash, css);
+    }
+  }
+  if (typeof process === "undefined" || true) {
+    registerStyle5("67591fa198", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._8e8e79c1a2eec43b__stack{display:flex}}}");
+  }
+  var style_default4 = { "stack": "_8e8e79c1a2eec43b__stack" };
+  var gapTokens = {
+    xs: "var(--wpds-dimension-gap-xs, 4px)",
+    sm: "var(--wpds-dimension-gap-sm, 8px)",
+    md: "var(--wpds-dimension-gap-md, 12px)",
+    lg: "var(--wpds-dimension-gap-lg, 16px)",
+    xl: "var(--wpds-dimension-gap-xl, 24px)",
+    "2xl": "var(--wpds-dimension-gap-2xl, 32px)",
+    "3xl": "var(--wpds-dimension-gap-3xl, 40px)"
+  };
+  var Stack = (0, import_element16.forwardRef)(
+    function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
+      const style = {
+        gap: gap && gapTokens[gap],
+        alignItems: align,
+        justifyContent: justify,
+        flexDirection: direction,
+        flexWrap: wrap
+      };
+      const element = useRender({
+        render,
+        ref,
+        props: mergeProps(props, {
+          style,
+          className: style_default4.stack
+        })
+      });
+      return element;
+    }
+  );
+
+  // packages/admin-ui/build-module/navigable-region/index.mjs
+  var import_element17 = __toESM(require_element(), 1);
+  var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
+  var NavigableRegion = (0, import_element17.forwardRef)(
+    ({ children, className, ariaLabel, as: Tag = "div", ...props }, ref) => {
+      return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+        Tag,
+        {
+          ref,
+          className: clsx_default("admin-ui-navigable-region", className),
+          "aria-label": ariaLabel,
+          role: "region",
+          tabIndex: "-1",
+          ...props,
+          children
+        }
+      );
+    }
+  );
+  NavigableRegion.displayName = "NavigableRegion";
+  var navigable_region_default = NavigableRegion;
+
+  // packages/admin-ui/build-module/admin-theme-colors/index.mjs
+  var DEFAULT_THEME_COLORS = {
+    primary: "#3858e9",
+    background: "#222524"
+  };
+  var ADMIN_THEME_COLORS = /* @__PURE__ */ new Map([
+    ["modern", DEFAULT_THEME_COLORS],
+    ["fresh", { primary: "#007cba", background: "#25292b" }],
+    ["midnight", { primary: "#cf4339", background: "#3d4042" }],
+    ["coffee", { primary: "#916745", background: "#5b534d" }],
+    ["ocean", { primary: "#567958", background: "#5f787f" }],
+    ["blue", { primary: "#437aa8", background: "#3876a8" }],
+    ["ectoplasm", { primary: "#646c3e", background: "#4f386e" }],
+    ["sunrise", { primary: "#ad631e", background: "#cc4541" }],
+    ["light", { primary: "#007cba", background: "#eaeeed" }]
+  ]);
+  function getAdminThemeColors() {
+    const scheme = document.body.className.match(/admin-color-([\w-]+)/)?.[1] ?? "modern";
+    return ADMIN_THEME_COLORS.get(scheme) ?? DEFAULT_THEME_COLORS;
+  }
+
+  // packages/edit-post/build-module/components/layout/index.mjs
+  var import_editor19 = __toESM(require_editor(), 1);
+  var import_data26 = __toESM(require_data(), 1);
+  var import_block_editor2 = __toESM(require_block_editor(), 1);
+
+  // packages/global-styles-engine/build-module/utils/common.mjs
+  var import_style_engine = __toESM(require_style_engine(), 1);
+  var ROOT_BLOCK_SELECTOR = "body";
+  var ROOT_CSS_PROPERTIES_SELECTOR = ":root";
+
+  // packages/global-styles-engine/build-module/core/render.mjs
+  var import_blocks = __toESM(require_blocks(), 1);
+  var import_style_engine2 = __toESM(require_style_engine(), 1);
+  var import_data = __toESM(require_data(), 1);
+
+  // packages/global-styles-engine/build-module/utils/spacing.mjs
+  function getSpacingPresetCssVar(value) {
+    if (!value) {
+      return;
+    }
+    const slug = value.match(/var:preset\|spacing\|(.+)/);
+    if (!slug) {
+      return value;
+    }
+    return `var(--wp--preset--spacing--${slug[1]})`;
+  }
+
+  // packages/global-styles-engine/build-module/utils/gap.mjs
+  function getGapBoxControlValueFromStyle(blockGapValue) {
+    if (!blockGapValue) {
+      return null;
+    }
+    const isValueString = typeof blockGapValue === "string";
+    return {
+      top: isValueString ? blockGapValue : blockGapValue?.top,
+      left: isValueString ? blockGapValue : blockGapValue?.left
+    };
+  }
+  function getGapCSSValue(blockGapValue, defaultValue = "0") {
+    const blockGapBoxControlValue = getGapBoxControlValueFromStyle(blockGapValue);
+    if (!blockGapBoxControlValue) {
+      return null;
+    }
+    const row = getSpacingPresetCssVar(blockGapBoxControlValue?.top) || defaultValue;
+    const column = getSpacingPresetCssVar(blockGapBoxControlValue?.left) || defaultValue;
+    return row === column ? row : `${row} ${column}`;
+  }
+
+  // packages/global-styles-engine/build-module/utils/layout.mjs
+  var LAYOUT_DEFINITIONS = {
+    default: {
+      name: "default",
+      slug: "flow",
+      className: "is-layout-flow",
+      baseStyles: [
+        {
+          selector: " > .alignleft",
+          rules: {
+            float: "left",
+            "margin-left": "0",
+            "margin-right": "2em"
+          }
+        },
+        {
+          selector: " > .alignright",
+          rules: {
+            float: "right",
+            "margin-left": "2em",
+            "margin-right": "0"
+          }
+        },
+        {
+          selector: " > .aligncenter",
+          rules: {
+            "margin-left": "auto !important",
+            "margin-right": "auto !important"
+          }
+        }
+      ],
+      spacingStyles: [
+        {
+          selector: " > :first-child",
+          rules: {
+            "margin-block-start": "0"
+          }
+        },
+        {
+          selector: " > :last-child",
+          rules: {
+            "margin-block-end": "0"
+          }
+        },
+        {
+          selector: " > *",
+          rules: {
+            "margin-block-start": null,
+            "margin-block-end": "0"
+          }
+        }
+      ]
+    },
+    constrained: {
+      name: "constrained",
+      slug: "constrained",
+      className: "is-layout-constrained",
+      baseStyles: [
+        {
+          selector: " > .alignleft",
+          rules: {
+            float: "left",
+            "margin-left": "0",
+            "margin-right": "2em"
+          }
+        },
+        {
+          selector: " > .alignright",
+          rules: {
+            float: "right",
+            "margin-left": "2em",
+            "margin-right": "0"
+          }
+        },
+        {
+          selector: " > .aligncenter",
+          rules: {
+            "margin-left": "auto !important",
+            "margin-right": "auto !important"
+          }
+        },
+        {
+          selector: " > :where(:not(.alignleft):not(.alignright):not(.alignfull))",
+          rules: {
+            "max-width": "var(--wp--style--global--content-size)",
+            "margin-left": "auto !important",
+            "margin-right": "auto !important"
+          }
+        },
+        {
+          selector: " > .alignwide",
+          rules: {
+            "max-width": "var(--wp--style--global--wide-size)"
+          }
+        }
+      ],
+      spacingStyles: [
+        {
+          selector: " > :first-child",
+          rules: {
+            "margin-block-start": "0"
+          }
+        },
+        {
+          selector: " > :last-child",
+          rules: {
+            "margin-block-end": "0"
+          }
+        },
+        {
+          selector: " > *",
+          rules: {
+            "margin-block-start": null,
+            "margin-block-end": "0"
+          }
+        }
+      ]
+    },
+    flex: {
+      name: "flex",
+      slug: "flex",
+      className: "is-layout-flex",
+      displayMode: "flex",
+      baseStyles: [
+        {
+          selector: "",
+          rules: {
+            "flex-wrap": "wrap",
+            "align-items": "center"
+          }
+        },
+        {
+          selector: " > :is(*, div)",
+          // :is(*, div) instead of just * increases the specificity by 001.
+          rules: {
+            margin: "0"
+          }
+        }
+      ],
+      spacingStyles: [
+        {
+          selector: "",
+          rules: {
+            gap: null
+          }
+        }
+      ]
+    },
+    grid: {
+      name: "grid",
+      slug: "grid",
+      className: "is-layout-grid",
+      displayMode: "grid",
+      baseStyles: [
+        {
+          selector: " > :is(*, div)",
+          // :is(*, div) instead of just * increases the specificity by 001.
+          rules: {
+            margin: "0"
+          }
+        }
+      ],
+      spacingStyles: [
+        {
+          selector: "",
+          rules: {
+            gap: null
+          }
+        }
+      ]
+    }
+  };
+
+  // packages/global-styles-engine/build-module/core/render.mjs
+  function getLayoutStyles({
+    layoutDefinitions = LAYOUT_DEFINITIONS,
+    style,
+    selector,
+    hasBlockGapSupport,
+    hasFallbackGapSupport,
+    fallbackGapValue
+  }) {
+    let ruleset = "";
+    const blockGapValue = style?.spacing?.blockGap;
+    let gapValue = hasBlockGapSupport ? getGapCSSValue(blockGapValue) : "";
+    if (hasFallbackGapSupport) {
+      if (selector === ROOT_BLOCK_SELECTOR) {
+        gapValue = !gapValue ? "0.5em" : gapValue;
+      } else if (!hasBlockGapSupport && fallbackGapValue) {
+        gapValue = fallbackGapValue;
+      }
+    }
+    const rowGapValue = hasBlockGapSupport && blockGapValue && typeof blockGapValue !== "string" ? getGapCSSValue(blockGapValue.top) : gapValue;
+    if (gapValue && layoutDefinitions) {
+      Object.values(layoutDefinitions).forEach(
+        ({ className, name, spacingStyles }) => {
+          if (!hasBlockGapSupport && "flex" !== name && "grid" !== name) {
+            return;
+          }
+          const layoutGapValue = ["default", "constrained"].includes(
+            name
+          ) ? rowGapValue : gapValue;
+          if (spacingStyles?.length) {
+            spacingStyles.forEach((spacingStyle) => {
+              const declarations = [];
+              if (spacingStyle.rules) {
+                Object.entries(spacingStyle.rules).forEach(
+                  ([cssProperty, cssValue]) => {
+                    declarations.push(
+                      `${cssProperty}: ${cssValue ? cssValue : layoutGapValue}`
+                    );
+                  }
+                );
+              }
+              if (declarations.length) {
+                let combinedSelector = "";
+                if (!hasBlockGapSupport) {
+                  combinedSelector = selector === ROOT_BLOCK_SELECTOR ? `:where(.${className}${spacingStyle?.selector || ""})` : `:where(${selector}.${className}${spacingStyle?.selector || ""})`;
+                } else {
+                  combinedSelector = selector === ROOT_BLOCK_SELECTOR ? `:root :where(.${className})${spacingStyle?.selector || ""}` : `:root :where(${selector}-${className})${spacingStyle?.selector || ""}`;
+                }
+                ruleset += `${combinedSelector} { ${declarations.join(
+                  "; "
+                )}; }`;
+              }
+            });
+          }
+        }
+      );
+      if (selector === ROOT_BLOCK_SELECTOR && hasBlockGapSupport) {
+        ruleset += `${ROOT_CSS_PROPERTIES_SELECTOR} { --wp--style--block-gap: ${gapValue}; }`;
+      }
+    }
+    if (selector === ROOT_BLOCK_SELECTOR && layoutDefinitions) {
+      const validDisplayModes = ["block", "flex", "grid"];
+      Object.values(layoutDefinitions).forEach(
+        ({ className, displayMode, baseStyles }) => {
+          if (displayMode && validDisplayModes.includes(displayMode)) {
+            ruleset += `${selector} .${className} { display:${displayMode}; }`;
+          }
+          if (baseStyles?.length) {
+            baseStyles.forEach((baseStyle) => {
+              const declarations = [];
+              if (baseStyle.rules) {
+                Object.entries(baseStyle.rules).forEach(
+                  ([cssProperty, cssValue]) => {
+                    declarations.push(
+                      `${cssProperty}: ${cssValue}`
+                    );
+                  }
+                );
+              }
+              if (declarations.length) {
+                const combinedSelector = `.${className}${baseStyle?.selector || ""}`;
+                ruleset += `${combinedSelector} { ${declarations.join(
+                  "; "
+                )}; }`;
+              }
+            });
+          }
+        }
+      );
+    }
+    return ruleset;
+  }
+
+  // packages/edit-post/build-module/components/layout/index.mjs
+  var import_plugins = __toESM(require_plugins(), 1);
+  var import_i18n15 = __toESM(require_i18n(), 1);
+  var import_element29 = __toESM(require_element(), 1);
+  var import_notices3 = __toESM(require_notices(), 1);
+  var import_preferences10 = __toESM(require_preferences(), 1);
+  var import_commands2 = __toESM(require_commands(), 1);
+  var import_url6 = __toESM(require_url(), 1);
+  var import_html_entities = __toESM(require_html_entities(), 1);
+  var import_core_data9 = __toESM(require_core_data(), 1);
+  var import_components8 = __toESM(require_components(), 1);
+  var import_compose2 = __toESM(require_compose(), 1);
+  var import_theme = __toESM(require_theme(), 1);
+
+  // packages/edit-post/build-module/components/back-button/index.mjs
+  var import_editor2 = __toESM(require_editor(), 1);
+  var import_components2 = __toESM(require_components(), 1);
+  var import_preferences = __toESM(require_preferences(), 1);
+  var import_data3 = __toESM(require_data(), 1);
+
+  // packages/edit-post/build-module/components/back-button/fullscreen-mode-close.mjs
+  var import_data2 = __toESM(require_data(), 1);
+  var import_components = __toESM(require_components(), 1);
+  var import_i18n2 = __toESM(require_i18n(), 1);
+  var import_url = __toESM(require_url(), 1);
+  var import_editor = __toESM(require_editor(), 1);
+  var import_core_data = __toESM(require_core_data(), 1);
+  var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
+  function FullscreenModeClose({ showTooltip, icon, href, initialPost }) {
+    const postType = (0, import_data2.useSelect)(
+      (select3) => {
+        const { getCurrentPostType } = select3(import_editor.store);
+        const { getPostType } = select3(import_core_data.store);
+        return getPostType(initialPost?.type || getCurrentPostType());
+      },
+      [initialPost?.type]
+    );
+    if (!postType) {
+      return null;
+    }
+    const buttonHref = href ?? (0, import_url.addQueryArgs)("edit.php", {
+      post_type: postType.slug
+    });
+    const buttonLabel = postType?.labels?.view_items ?? (0, import_i18n2.__)("Back");
+    return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
+      import_components.Button,
+      {
+        size: "compact",
+        href: buttonHref,
+        label: buttonLabel,
+        showTooltip,
+        tooltipPosition: "bottom",
+        icon: icon ?? ((0, import_i18n2.isRTL)() ? chevron_right_default : chevron_left_default)
+      }
+    );
+  }
+  var fullscreen_mode_close_default = FullscreenModeClose;
+
+  // packages/edit-post/build-module/lock-unlock.mjs
+  var import_private_apis2 = __toESM(require_private_apis(), 1);
+  var { lock: lock2, unlock: unlock2 } = (0, import_private_apis2.__dangerousOptInToUnstableAPIsOnlyForCoreModules)(
+    "I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.",
+    "@wordpress/edit-post"
+  );
+
+  // packages/edit-post/build-module/components/back-button/index.mjs
+  var import_jsx_runtime26 = __toESM(require_jsx_runtime(), 1);
+  var { BackButton: BackButtonFill } = unlock2(import_editor2.privateApis);
+  var slideX = {
+    hidden: { x: "-100%" },
+    distractionFreeInactive: { x: 0 },
+    hover: { x: 0, transition: { type: "tween", delay: 0.2 } }
+  };
+  function BackButton({ initialPost }) {
+    const showIconLabels = (0, import_data3.useSelect)((select3) => {
+      return select3(import_preferences.store).get("core", "showIconLabels");
+    }, []);
+    return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(BackButtonFill, { children: ({ length }) => length <= 1 && /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+      import_components2.__unstableMotion.div,
+      {
+        variants: slideX,
+        transition: { type: "tween", delay: 0.8 },
+        children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+          fullscreen_mode_close_default,
+          {
+            showTooltip: !showIconLabels,
+            initialPost
+          }
+        )
+      }
+    ) });
+  }
+  var back_button_default = BackButton;
+
+  // packages/edit-post/build-module/components/editor-initialization/listener-hooks.mjs
+  var import_data4 = __toESM(require_data(), 1);
+  var import_element18 = __toESM(require_element(), 1);
+  var import_editor3 = __toESM(require_editor(), 1);
+  var import_core_data2 = __toESM(require_core_data(), 1);
+
+  // packages/edit-post/build-module/store/constants.mjs
+  var STORE_NAME = "core/edit-post";
+  var VIEW_AS_LINK_SELECTOR = "#wp-admin-bar-view a";
+  var VIEW_AS_PREVIEW_LINK_SELECTOR = "#wp-admin-bar-preview a";
+
+  // packages/edit-post/build-module/components/editor-initialization/listener-hooks.mjs
+  var useUpdatePostLinkListener = () => {
+    const { isViewable, newPermalink } = (0, import_data4.useSelect)((select3) => {
+      const { getPostType } = select3(import_core_data2.store);
+      const { getCurrentPost, getEditedPostAttribute } = select3(import_editor3.store);
+      const postType = getPostType(getEditedPostAttribute("type"));
+      return {
+        isViewable: postType?.viewable,
+        newPermalink: getCurrentPost().link
+      };
+    }, []);
+    const nodeToUpdateRef = (0, import_element18.useRef)();
+    (0, import_element18.useEffect)(() => {
+      nodeToUpdateRef.current = document.querySelector(VIEW_AS_PREVIEW_LINK_SELECTOR) || document.querySelector(VIEW_AS_LINK_SELECTOR);
+    }, []);
+    (0, import_element18.useEffect)(() => {
+      if (!newPermalink || !nodeToUpdateRef.current) {
+        return;
+      }
+      if (!isViewable) {
+        nodeToUpdateRef.current.style.display = "none";
+        return;
+      }
+      nodeToUpdateRef.current.style.display = "";
+      nodeToUpdateRef.current.setAttribute("href", newPermalink);
+    }, [newPermalink, isViewable]);
+  };
+
+  // packages/edit-post/build-module/components/editor-initialization/index.mjs
+  function EditorInitialization() {
+    useUpdatePostLinkListener();
+    return null;
+  }
+
+  // packages/edit-post/build-module/components/keyboard-shortcuts/index.mjs
+  var import_element19 = __toESM(require_element(), 1);
+  var import_data8 = __toESM(require_data(), 1);
+  var import_keyboard_shortcuts = __toESM(require_keyboard_shortcuts(), 1);
+  var import_i18n4 = __toESM(require_i18n(), 1);
+
+  // packages/edit-post/build-module/store/index.mjs
+  var import_data7 = __toESM(require_data(), 1);
+
+  // packages/edit-post/build-module/store/reducer.mjs
+  var import_data5 = __toESM(require_data(), 1);
+  function isSavingMetaBoxes(state = false, action) {
+    switch (action.type) {
+      case "REQUEST_META_BOX_UPDATES":
+        return true;
+      case "META_BOX_UPDATES_SUCCESS":
+      case "META_BOX_UPDATES_FAILURE":
+        return false;
+      default:
+        return state;
+    }
+  }
+  function mergeMetaboxes(metaboxes = [], newMetaboxes) {
+    const mergedMetaboxes = [...metaboxes];
+    for (const metabox of newMetaboxes) {
+      const existing = mergedMetaboxes.findIndex(
+        (box) => box.id === metabox.id
+      );
+      if (existing !== -1) {
+        mergedMetaboxes[existing] = {
+          ...mergedMetaboxes[existing],
+          ...metabox
+        };
+      } else {
+        mergedMetaboxes.push(metabox);
+      }
+    }
+    return mergedMetaboxes;
+  }
+  function metaBoxLocations(state = {}, action) {
+    switch (action.type) {
+      case "SET_META_BOXES_PER_LOCATIONS": {
+        const newState = { ...state };
+        for (const [location, metaboxes] of Object.entries(
+          action.metaBoxesPerLocation
+        )) {
+          newState[location] = mergeMetaboxes(
+            newState[location],
+            metaboxes
+          );
         }
         return newState;
       }
-  }
-  return state;
-}
-
-/**
- * Reducer tracking whether meta boxes are initialized.
- *
- * @param {boolean} state
- * @param {Object}  action
- *
- * @return {boolean} Updated state.
- */
-function metaBoxesInitialized(state = false, action) {
-  switch (action.type) {
-    case 'META_BOXES_INITIALIZED':
-      return true;
-  }
-  return state;
-}
-const metaBoxes = (0,external_wp_data_namespaceObject.combineReducers)({
-  isSaving: isSavingMetaBoxes,
-  locations: metaBoxLocations,
-  initialized: metaBoxesInitialized
-});
-/* harmony default export */ const store_reducer = ((0,external_wp_data_namespaceObject.combineReducers)({
-  metaBoxes,
-  publishSidebarActive
-}));
-
-;// CONCATENATED MODULE: external ["wp","apiFetch"]
-const external_wp_apiFetch_namespaceObject = window["wp"]["apiFetch"];
-var external_wp_apiFetch_default = /*#__PURE__*/__webpack_require__.n(external_wp_apiFetch_namespaceObject);
-;// CONCATENATED MODULE: external ["wp","a11y"]
-const external_wp_a11y_namespaceObject = window["wp"]["a11y"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/utils/meta-boxes.js
-/**
- * Function returning the current Meta Boxes DOM Node in the editor
- * whether the meta box area is opened or not.
- * If the MetaBox Area is visible returns it, and returns the original container instead.
- *
- * @param {string} location Meta Box location.
- *
- * @return {string} HTML content.
- */
-const getMetaBoxContainer = location => {
-  const area = document.querySelector(`.edit-post-meta-boxes-area.is-${location} .metabox-location-${location}`);
-  if (area) {
-    return area;
-  }
-  return document.querySelector('#metaboxes .metabox-location-' + location);
-};
-
-;// CONCATENATED MODULE: external ["wp","privateApis"]
-const external_wp_privateApis_namespaceObject = window["wp"]["privateApis"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/lock-unlock.js
-/**
- * WordPress dependencies
- */
-
-const {
-  lock,
-  unlock
-} = (0,external_wp_privateApis_namespaceObject.__dangerousOptInToUnstableAPIsOnlyForCoreModules)('I know using unstable features means my theme or plugin will inevitably break in the next version of WordPress.', '@wordpress/edit-post');
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/store/actions.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-/**
- * Returns an action object used in signalling that the user opened an editor sidebar.
- *
- * @param {?string} name Sidebar name to be opened.
- */
-const openGeneralSidebar = name => ({
-  dispatch,
-  registry
-}) => {
-  const isDistractionFree = registry.select(external_wp_preferences_namespaceObject.store).get('core', 'distractionFree');
-  if (isDistractionFree) {
-    dispatch.toggleDistractionFree();
-  }
-  registry.dispatch(store).enableComplementaryArea(store_store.name, name);
-};
-
-/**
- * Returns an action object signalling that the user closed the sidebar.
- */
-const closeGeneralSidebar = () => ({
-  registry
-}) => registry.dispatch(store).disableComplementaryArea(store_store.name);
-
-/**
- * Returns an action object used in signalling that the user opened a modal.
- *
- * @deprecated since WP 6.3 use `core/interface` store's action with the same name instead.
- *
- *
- * @param {string} name A string that uniquely identifies the modal.
- *
- * @return {Object} Action object.
- */
-const actions_openModal = name => ({
-  registry
-}) => {
-  external_wp_deprecated_default()("select( 'core/edit-post' ).openModal( name )", {
-    since: '6.3',
-    alternative: "select( 'core/interface').openModal( name )"
-  });
-  return registry.dispatch(store).openModal(name);
-};
-
-/**
- * Returns an action object signalling that the user closed a modal.
- *
- * @deprecated since WP 6.3 use `core/interface` store's action with the same name instead.
- *
- * @return {Object} Action object.
- */
-const actions_closeModal = () => ({
-  registry
-}) => {
-  external_wp_deprecated_default()("select( 'core/edit-post' ).closeModal()", {
-    since: '6.3',
-    alternative: "select( 'core/interface').closeModal()"
-  });
-  return registry.dispatch(store).closeModal();
-};
-
-/**
- * Returns an action object used in signalling that the user opened the publish
- * sidebar.
- *
- * @return {Object} Action object
- */
-function openPublishSidebar() {
-  return {
-    type: 'OPEN_PUBLISH_SIDEBAR'
-  };
-}
-
-/**
- * Returns an action object used in signalling that the user closed the
- * publish sidebar.
- *
- * @return {Object} Action object.
- */
-function closePublishSidebar() {
-  return {
-    type: 'CLOSE_PUBLISH_SIDEBAR'
-  };
-}
-
-/**
- * Returns an action object used in signalling that the user toggles the publish sidebar.
- *
- * @return {Object} Action object
- */
-function togglePublishSidebar() {
-  return {
-    type: 'TOGGLE_PUBLISH_SIDEBAR'
-  };
-}
-
-/**
- * Returns an action object used to enable or disable a panel in the editor.
- *
- * @deprecated
- *
- * @param {string} panelName A string that identifies the panel to enable or disable.
- *
- * @return {Object} Action object.
- */
-const toggleEditorPanelEnabled = panelName => ({
-  registry
-}) => {
-  external_wp_deprecated_default()("dispatch( 'core/edit-post' ).toggleEditorPanelEnabled", {
-    since: '6.5',
-    alternative: "dispatch( 'core/editor').toggleEditorPanelEnabled"
-  });
-  registry.dispatch(external_wp_editor_namespaceObject.store).toggleEditorPanelEnabled(panelName);
-};
-
-/**
- * Opens a closed panel and closes an open panel.
- *
- * @deprecated
- *
- * @param {string} panelName A string that identifies the panel to open or close.
- */
-const toggleEditorPanelOpened = panelName => ({
-  registry
-}) => {
-  external_wp_deprecated_default()("dispatch( 'core/edit-post' ).toggleEditorPanelOpened", {
-    since: '6.5',
-    alternative: "dispatch( 'core/editor').toggleEditorPanelOpened"
-  });
-  registry.dispatch(external_wp_editor_namespaceObject.store).toggleEditorPanelOpened(panelName);
-};
-
-/**
- * Returns an action object used to remove a panel from the editor.
- *
- * @deprecated
- *
- * @param {string} panelName A string that identifies the panel to remove.
- *
- * @return {Object} Action object.
- */
-const removeEditorPanel = panelName => ({
-  registry
-}) => {
-  external_wp_deprecated_default()("dispatch( 'core/edit-post' ).removeEditorPanel", {
-    since: '6.5',
-    alternative: "dispatch( 'core/editor').removeEditorPanel"
-  });
-  registry.dispatch(external_wp_editor_namespaceObject.store).removeEditorPanel(panelName);
-};
-
-/**
- * Triggers an action used to toggle a feature flag.
- *
- * @param {string} feature Feature name.
- */
-const actions_toggleFeature = feature => ({
-  registry
-}) => registry.dispatch(external_wp_preferences_namespaceObject.store).toggle('core/edit-post', feature);
-
-/**
- * Triggers an action used to switch editor mode.
- *
- * @param {string} mode The editor mode.
- */
-const switchEditorMode = mode => ({
-  dispatch,
-  registry
-}) => {
-  registry.dispatch(external_wp_preferences_namespaceObject.store).set('core', 'editorMode', mode);
-
-  // Unselect blocks when we switch to the code editor.
-  if (mode !== 'visual') {
-    registry.dispatch(external_wp_blockEditor_namespaceObject.store).clearSelectedBlock();
-  }
-  if (mode === 'text' && registry.select(external_wp_preferences_namespaceObject.store).get('core', 'distractionFree')) {
-    dispatch.toggleDistractionFree();
-  }
-  const message = mode === 'visual' ? (0,external_wp_i18n_namespaceObject.__)('Visual editor selected') : (0,external_wp_i18n_namespaceObject.__)('Code editor selected');
-  (0,external_wp_a11y_namespaceObject.speak)(message, 'assertive');
-};
-
-/**
- * Triggers an action object used to toggle a plugin name flag.
- *
- * @param {string} pluginName Plugin name.
- */
-const togglePinnedPluginItem = pluginName => ({
-  registry
-}) => {
-  const isPinned = registry.select(store).isItemPinned('core/edit-post', pluginName);
-  registry.dispatch(store)[isPinned ? 'unpinItem' : 'pinItem']('core/edit-post', pluginName);
-};
-
-/**
- * Returns an action object used in signaling that a style should be auto-applied when a block is created.
- *
- * @param {string}  blockName  Name of the block.
- * @param {?string} blockStyle Name of the style that should be auto applied. If undefined, the "auto apply" setting of the block is removed.
- */
-const updatePreferredStyleVariations = (blockName, blockStyle) => ({
-  registry
-}) => {
-  var _registry$select$get;
-  if (!blockName) {
-    return;
-  }
-  const existingVariations = (_registry$select$get = registry.select(external_wp_preferences_namespaceObject.store).get('core/edit-post', 'preferredStyleVariations')) !== null && _registry$select$get !== void 0 ? _registry$select$get : {};
-
-  // When the blockStyle is omitted, remove the block's preferred variation.
-  if (!blockStyle) {
-    const updatedVariations = {
-      ...existingVariations
-    };
-    delete updatedVariations[blockName];
-    registry.dispatch(external_wp_preferences_namespaceObject.store).set('core/edit-post', 'preferredStyleVariations', updatedVariations);
-  } else {
-    // Else add the variation.
-    registry.dispatch(external_wp_preferences_namespaceObject.store).set('core/edit-post', 'preferredStyleVariations', {
-      ...existingVariations,
-      [blockName]: blockStyle
-    });
-  }
-};
-
-/**
- * Update the provided block types to be visible.
- *
- * @param {string[]} blockNames Names of block types to show.
- */
-const showBlockTypes = blockNames => ({
-  registry
-}) => {
-  unlock(registry.dispatch(external_wp_editor_namespaceObject.store)).showBlockTypes(blockNames);
-};
-
-/**
- * Update the provided block types to be hidden.
- *
- * @param {string[]} blockNames Names of block types to hide.
- */
-const hideBlockTypes = blockNames => ({
-  registry
-}) => {
-  unlock(registry.dispatch(external_wp_editor_namespaceObject.store)).hideBlockTypes(blockNames);
-};
-
-/**
- * Stores info about which Meta boxes are available in which location.
- *
- * @param {Object} metaBoxesPerLocation Meta boxes per location.
- */
-function setAvailableMetaBoxesPerLocation(metaBoxesPerLocation) {
-  return {
-    type: 'SET_META_BOXES_PER_LOCATIONS',
-    metaBoxesPerLocation
-  };
-}
-
-/**
- * Update a metabox.
- */
-const requestMetaBoxUpdates = () => async ({
-  registry,
-  select,
-  dispatch
-}) => {
-  dispatch({
-    type: 'REQUEST_META_BOX_UPDATES'
-  });
-
-  // Saves the wp_editor fields.
-  if (window.tinyMCE) {
-    window.tinyMCE.triggerSave();
-  }
-
-  // Additional data needed for backward compatibility.
-  // If we do not provide this data, the post will be overridden with the default values.
-  const post = registry.select(external_wp_editor_namespaceObject.store).getCurrentPost();
-  const additionalData = [post.comment_status ? ['comment_status', post.comment_status] : false, post.ping_status ? ['ping_status', post.ping_status] : false, post.sticky ? ['sticky', post.sticky] : false, post.author ? ['post_author', post.author] : false].filter(Boolean);
-
-  // We gather all the metaboxes locations data and the base form data.
-  const baseFormData = new window.FormData(document.querySelector('.metabox-base-form'));
-  const activeMetaBoxLocations = select.getActiveMetaBoxLocations();
-  const formDataToMerge = [baseFormData, ...activeMetaBoxLocations.map(location => new window.FormData(getMetaBoxContainer(location)))];
-
-  // Merge all form data objects into a single one.
-  const formData = formDataToMerge.reduce((memo, currentFormData) => {
-    for (const [key, value] of currentFormData) {
-      memo.append(key, value);
     }
-    return memo;
-  }, new window.FormData());
-  additionalData.forEach(([key, value]) => formData.append(key, value));
-  try {
-    // Save the metaboxes.
-    await external_wp_apiFetch_default()({
-      url: window._wpMetaBoxUrl,
-      method: 'POST',
-      body: formData,
-      parse: false
-    });
-    dispatch.metaBoxUpdatesSuccess();
-  } catch {
-    dispatch.metaBoxUpdatesFailure();
+    return state;
   }
-};
-
-/**
- * Returns an action object used to signal a successful meta box update.
- *
- * @return {Object} Action object.
- */
-function metaBoxUpdatesSuccess() {
-  return {
-    type: 'META_BOX_UPDATES_SUCCESS'
-  };
-}
-
-/**
- * Returns an action object used to signal a failed meta box update.
- *
- * @return {Object} Action object.
- */
-function metaBoxUpdatesFailure() {
-  return {
-    type: 'META_BOX_UPDATES_FAILURE'
-  };
-}
-
-/**
- * Action that changes the width of the editing canvas.
- *
- * @deprecated
- *
- * @param {string} deviceType
- */
-const __experimentalSetPreviewDeviceType = deviceType => ({
-  registry
-}) => {
-  external_wp_deprecated_default()("dispatch( 'core/edit-post' ).__experimentalSetPreviewDeviceType", {
-    since: '6.5',
-    version: '6.7',
-    hint: 'registry.dispatch( editorStore ).setDeviceType'
-  });
-  registry.dispatch(external_wp_editor_namespaceObject.store).setDeviceType(deviceType);
-};
-
-/**
- * Returns an action object used to open/close the inserter.
- *
- * @deprecated
- *
- * @param {boolean|Object} value Whether the inserter should be opened (true) or closed (false).
- */
-const setIsInserterOpened = value => ({
-  registry
-}) => {
-  external_wp_deprecated_default()("dispatch( 'core/edit-post' ).setIsInserterOpened", {
-    since: '6.5',
-    alternative: "dispatch( 'core/editor').setIsInserterOpened"
-  });
-  registry.dispatch(external_wp_editor_namespaceObject.store).setIsInserterOpened(value);
-};
-
-/**
- * Returns an action object used to open/close the list view.
- *
- * @deprecated
- *
- * @param {boolean} isOpen A boolean representing whether the list view should be opened or closed.
- */
-const setIsListViewOpened = isOpen => ({
-  registry
-}) => {
-  external_wp_deprecated_default()("dispatch( 'core/edit-post' ).setIsListViewOpened", {
-    since: '6.5',
-    alternative: "dispatch( 'core/editor').setIsListViewOpened"
-  });
-  registry.dispatch(external_wp_editor_namespaceObject.store).setIsListViewOpened(isOpen);
-};
-
-/**
- * Returns an action object used to switch to template editing.
- *
- * @deprecated
- */
-function setIsEditingTemplate() {
-  external_wp_deprecated_default()("dispatch( 'core/edit-post' ).setIsEditingTemplate", {
-    since: '6.5',
-    alternative: "dispatch( 'core/editor').setRenderingMode"
-  });
-  return {
-    type: 'NOTHING'
-  };
-}
-
-/**
- * Create a block based template.
- *
- * @deprecated
- */
-function __unstableCreateTemplate() {
-  external_wp_deprecated_default()("dispatch( 'core/edit-post' ).__unstableCreateTemplate", {
-    since: '6.5'
-  });
-  return {
-    type: 'NOTHING'
-  };
-}
-let actions_metaBoxesInitialized = false;
-
-/**
- * Initializes WordPress `postboxes` script and the logic for saving meta boxes.
- */
-const initializeMetaBoxes = () => ({
-  registry,
-  select,
-  dispatch
-}) => {
-  const isEditorReady = registry.select(external_wp_editor_namespaceObject.store).__unstableIsEditorReady();
-  if (!isEditorReady) {
-    return;
-  }
-  // Only initialize once.
-  if (actions_metaBoxesInitialized) {
-    return;
-  }
-  const postType = registry.select(external_wp_editor_namespaceObject.store).getCurrentPostType();
-  if (window.postboxes.page !== postType) {
-    window.postboxes.add_postbox_toggles(postType);
-  }
-  actions_metaBoxesInitialized = true;
-
-  // Save metaboxes on save completion, except for autosaves.
-  (0,external_wp_hooks_namespaceObject.addFilter)('editor.__unstableSavePost', 'core/edit-post/save-metaboxes', (previous, options) => previous.then(() => {
-    if (options.isAutosave) {
-      return;
+  function metaBoxesInitialized(state = false, action) {
+    switch (action.type) {
+      case "META_BOXES_INITIALIZED":
+        return true;
     }
-    if (!select.hasMetaBoxes()) {
-      return;
-    }
-    return dispatch.requestMetaBoxUpdates();
-  }));
-  dispatch({
-    type: 'META_BOXES_INITIALIZED'
-  });
-};
-
-/**
- * Action that toggles Distraction free mode.
- * Distraction free mode expects there are no sidebars, as due to the
- * z-index values set, you can't close sidebars.
- */
-const toggleDistractionFree = () => ({
-  dispatch,
-  registry
-}) => {
-  const isDistractionFree = registry.select(external_wp_preferences_namespaceObject.store).get('core', 'distractionFree');
-  if (isDistractionFree) {
-    registry.dispatch(external_wp_preferences_namespaceObject.store).set('core', 'fixedToolbar', false);
+    return state;
   }
-  if (!isDistractionFree) {
-    registry.batch(() => {
-      registry.dispatch(external_wp_preferences_namespaceObject.store).set('core', 'fixedToolbar', true);
-      registry.dispatch(external_wp_editor_namespaceObject.store).setIsInserterOpened(false);
-      registry.dispatch(external_wp_editor_namespaceObject.store).setIsListViewOpened(false);
-      dispatch.closeGeneralSidebar();
-    });
-  }
-  registry.batch(() => {
-    registry.dispatch(external_wp_preferences_namespaceObject.store).set('core', 'distractionFree', !isDistractionFree);
-    registry.dispatch(external_wp_notices_namespaceObject.store).createInfoNotice(isDistractionFree ? (0,external_wp_i18n_namespaceObject.__)('Distraction free off.') : (0,external_wp_i18n_namespaceObject.__)('Distraction free on.'), {
-      id: 'core/edit-post/distraction-free-mode/notice',
-      type: 'snackbar',
-      actions: [{
-        label: (0,external_wp_i18n_namespaceObject.__)('Undo'),
-        onClick: () => {
-          registry.batch(() => {
-            registry.dispatch(external_wp_preferences_namespaceObject.store).set('core', 'fixedToolbar', isDistractionFree ? true : false);
-            registry.dispatch(external_wp_preferences_namespaceObject.store).toggle('core', 'distractionFree');
-          });
-        }
-      }]
-    });
+  var metaBoxes = (0, import_data5.combineReducers)({
+    isSaving: isSavingMetaBoxes,
+    locations: metaBoxLocations,
+    initialized: metaBoxesInitialized
   });
-};
+  var reducer_default = (0, import_data5.combineReducers)({
+    metaBoxes
+  });
 
-;// CONCATENATED MODULE: ./node_modules/rememo/rememo.js
+  // packages/edit-post/build-module/store/actions.mjs
+  var actions_exports = {};
+  __export(actions_exports, {
+    __experimentalSetPreviewDeviceType: () => __experimentalSetPreviewDeviceType,
+    __unstableCreateTemplate: () => __unstableCreateTemplate,
+    closeGeneralSidebar: () => closeGeneralSidebar,
+    closeModal: () => closeModal,
+    closePublishSidebar: () => closePublishSidebar,
+    hideBlockTypes: () => hideBlockTypes,
+    initializeMetaBoxes: () => initializeMetaBoxes,
+    metaBoxUpdatesFailure: () => metaBoxUpdatesFailure,
+    metaBoxUpdatesSuccess: () => metaBoxUpdatesSuccess,
+    openGeneralSidebar: () => openGeneralSidebar,
+    openModal: () => openModal,
+    openPublishSidebar: () => openPublishSidebar,
+    removeEditorPanel: () => removeEditorPanel,
+    requestMetaBoxUpdates: () => requestMetaBoxUpdates,
+    setAvailableMetaBoxesPerLocation: () => setAvailableMetaBoxesPerLocation,
+    setIsEditingTemplate: () => setIsEditingTemplate,
+    setIsInserterOpened: () => setIsInserterOpened,
+    setIsListViewOpened: () => setIsListViewOpened,
+    showBlockTypes: () => showBlockTypes,
+    switchEditorMode: () => switchEditorMode,
+    toggleDistractionFree: () => toggleDistractionFree,
+    toggleEditorPanelEnabled: () => toggleEditorPanelEnabled,
+    toggleEditorPanelOpened: () => toggleEditorPanelOpened,
+    toggleFeature: () => toggleFeature,
+    toggleFullscreenMode: () => toggleFullscreenMode,
+    togglePinnedPluginItem: () => togglePinnedPluginItem,
+    togglePublishSidebar: () => togglePublishSidebar,
+    updatePreferredStyleVariations: () => updatePreferredStyleVariations
+  });
+  var import_api_fetch = __toESM(require_api_fetch(), 1);
+  var import_preferences2 = __toESM(require_preferences(), 1);
+  var import_editor4 = __toESM(require_editor(), 1);
+  var import_deprecated = __toESM(require_deprecated(), 1);
+  var import_hooks = __toESM(require_hooks(), 1);
+  var import_core_data3 = __toESM(require_core_data(), 1);
+  var import_notices = __toESM(require_notices(), 1);
+  var import_i18n3 = __toESM(require_i18n(), 1);
 
-
-/** @typedef {(...args: any[]) => *[]} GetDependants */
-
-/** @typedef {() => void} Clear */
-
-/**
- * @typedef {{
- *   getDependants: GetDependants,
- *   clear: Clear
- * }} EnhancedSelector
- */
-
-/**
- * Internal cache entry.
- *
- * @typedef CacheNode
- *
- * @property {?CacheNode|undefined} [prev] Previous node.
- * @property {?CacheNode|undefined} [next] Next node.
- * @property {*[]} args Function arguments for cache entry.
- * @property {*} val Function result.
- */
-
-/**
- * @typedef Cache
- *
- * @property {Clear} clear Function to clear cache.
- * @property {boolean} [isUniqueByDependants] Whether dependants are valid in
- * considering cache uniqueness. A cache is unique if dependents are all arrays
- * or objects.
- * @property {CacheNode?} [head] Cache head.
- * @property {*[]} [lastDependants] Dependants from previous invocation.
- */
-
-/**
- * Arbitrary value used as key for referencing cache object in WeakMap tree.
- *
- * @type {{}}
- */
-var LEAF_KEY = {};
-
-/**
- * Returns the first argument as the sole entry in an array.
- *
- * @template T
- *
- * @param {T} value Value to return.
- *
- * @return {[T]} Value returned as entry in array.
- */
-function arrayOf(value) {
-	return [value];
-}
-
-/**
- * Returns true if the value passed is object-like, or false otherwise. A value
- * is object-like if it can support property assignment, e.g. object or array.
- *
- * @param {*} value Value to test.
- *
- * @return {boolean} Whether value is object-like.
- */
-function isObjectLike(value) {
-	return !!value && 'object' === typeof value;
-}
-
-/**
- * Creates and returns a new cache object.
- *
- * @return {Cache} Cache object.
- */
-function createCache() {
-	/** @type {Cache} */
-	var cache = {
-		clear: function () {
-			cache.head = null;
-		},
-	};
-
-	return cache;
-}
-
-/**
- * Returns true if entries within the two arrays are strictly equal by
- * reference from a starting index.
- *
- * @param {*[]} a First array.
- * @param {*[]} b Second array.
- * @param {number} fromIndex Index from which to start comparison.
- *
- * @return {boolean} Whether arrays are shallowly equal.
- */
-function isShallowEqual(a, b, fromIndex) {
-	var i;
-
-	if (a.length !== b.length) {
-		return false;
-	}
-
-	for (i = fromIndex; i < a.length; i++) {
-		if (a[i] !== b[i]) {
-			return false;
-		}
-	}
-
-	return true;
-}
-
-/**
- * Returns a memoized selector function. The getDependants function argument is
- * called before the memoized selector and is expected to return an immutable
- * reference or array of references on which the selector depends for computing
- * its own return value. The memoize cache is preserved only as long as those
- * dependant references remain the same. If getDependants returns a different
- * reference(s), the cache is cleared and the selector value regenerated.
- *
- * @template {(...args: *[]) => *} S
- *
- * @param {S} selector Selector function.
- * @param {GetDependants=} getDependants Dependant getter returning an array of
- * references used in cache bust consideration.
- */
-/* harmony default export */ function rememo(selector, getDependants) {
-	/** @type {WeakMap<*,*>} */
-	var rootCache;
-
-	/** @type {GetDependants} */
-	var normalizedGetDependants = getDependants ? getDependants : arrayOf;
-
-	/**
-	 * Returns the cache for a given dependants array. When possible, a WeakMap
-	 * will be used to create a unique cache for each set of dependants. This
-	 * is feasible due to the nature of WeakMap in allowing garbage collection
-	 * to occur on entries where the key object is no longer referenced. Since
-	 * WeakMap requires the key to be an object, this is only possible when the
-	 * dependant is object-like. The root cache is created as a hierarchy where
-	 * each top-level key is the first entry in a dependants set, the value a
-	 * WeakMap where each key is the next dependant, and so on. This continues
-	 * so long as the dependants are object-like. If no dependants are object-
-	 * like, then the cache is shared across all invocations.
-	 *
-	 * @see isObjectLike
-	 *
-	 * @param {*[]} dependants Selector dependants.
-	 *
-	 * @return {Cache} Cache object.
-	 */
-	function getCache(dependants) {
-		var caches = rootCache,
-			isUniqueByDependants = true,
-			i,
-			dependant,
-			map,
-			cache;
-
-		for (i = 0; i < dependants.length; i++) {
-			dependant = dependants[i];
-
-			// Can only compose WeakMap from object-like key.
-			if (!isObjectLike(dependant)) {
-				isUniqueByDependants = false;
-				break;
-			}
-
-			// Does current segment of cache already have a WeakMap?
-			if (caches.has(dependant)) {
-				// Traverse into nested WeakMap.
-				caches = caches.get(dependant);
-			} else {
-				// Create, set, and traverse into a new one.
-				map = new WeakMap();
-				caches.set(dependant, map);
-				caches = map;
-			}
-		}
-
-		// We use an arbitrary (but consistent) object as key for the last item
-		// in the WeakMap to serve as our running cache.
-		if (!caches.has(LEAF_KEY)) {
-			cache = createCache();
-			cache.isUniqueByDependants = isUniqueByDependants;
-			caches.set(LEAF_KEY, cache);
-		}
-
-		return caches.get(LEAF_KEY);
-	}
-
-	/**
-	 * Resets root memoization cache.
-	 */
-	function clear() {
-		rootCache = new WeakMap();
-	}
-
-	/* eslint-disable jsdoc/check-param-names */
-	/**
-	 * The augmented selector call, considering first whether dependants have
-	 * changed before passing it to underlying memoize function.
-	 *
-	 * @param {*}    source    Source object for derivation.
-	 * @param {...*} extraArgs Additional arguments to pass to selector.
-	 *
-	 * @return {*} Selector result.
-	 */
-	/* eslint-enable jsdoc/check-param-names */
-	function callSelector(/* source, ...extraArgs */) {
-		var len = arguments.length,
-			cache,
-			node,
-			i,
-			args,
-			dependants;
-
-		// Create copy of arguments (avoid leaking deoptimization).
-		args = new Array(len);
-		for (i = 0; i < len; i++) {
-			args[i] = arguments[i];
-		}
-
-		dependants = normalizedGetDependants.apply(null, args);
-		cache = getCache(dependants);
-
-		// If not guaranteed uniqueness by dependants (primitive type), shallow
-		// compare against last dependants and, if references have changed,
-		// destroy cache to recalculate result.
-		if (!cache.isUniqueByDependants) {
-			if (
-				cache.lastDependants &&
-				!isShallowEqual(dependants, cache.lastDependants, 0)
-			) {
-				cache.clear();
-			}
-
-			cache.lastDependants = dependants;
-		}
-
-		node = cache.head;
-		while (node) {
-			// Check whether node arguments match arguments
-			if (!isShallowEqual(node.args, args, 1)) {
-				node = node.next;
-				continue;
-			}
-
-			// At this point we can assume we've found a match
-
-			// Surface matched node to head if not already
-			if (node !== cache.head) {
-				// Adjust siblings to point to each other.
-				/** @type {CacheNode} */ (node.prev).next = node.next;
-				if (node.next) {
-					node.next.prev = node.prev;
-				}
-
-				node.next = cache.head;
-				node.prev = null;
-				/** @type {CacheNode} */ (cache.head).prev = node;
-				cache.head = node;
-			}
-
-			// Return immediately
-			return node.val;
-		}
-
-		// No cached value found. Continue to insertion phase:
-
-		node = /** @type {CacheNode} */ ({
-			// Generate the result from original function
-			val: selector.apply(null, args),
-		});
-
-		// Avoid including the source object in the cache.
-		args[0] = null;
-		node.args = args;
-
-		// Don't need to check whether node is already head, since it would
-		// have been returned above already if it was
-
-		// Shift existing head down list
-		if (cache.head) {
-			cache.head.prev = node;
-			node.next = cache.head;
-		}
-
-		cache.head = node;
-
-		return node.val;
-	}
-
-	callSelector.getDependants = normalizedGetDependants;
-	callSelector.clear = clear;
-	clear();
-
-	return /** @type {S & EnhancedSelector} */ (callSelector);
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/store/selectors.js
-/**
- * External dependencies
- */
-
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-const EMPTY_ARRAY = [];
-const EMPTY_OBJECT = {};
-
-/**
- * Returns the current editing mode.
- *
- * @param {Object} state Global application state.
- *
- * @return {string} Editing mode.
- */
-const getEditorMode = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => () => {
-  var _select$get;
-  return (_select$get = select(external_wp_preferences_namespaceObject.store).get('core', 'editorMode')) !== null && _select$get !== void 0 ? _select$get : 'visual';
-});
-
-/**
- * Returns true if the editor sidebar is opened.
- *
- * @param {Object} state Global application state
- *
- * @return {boolean} Whether the editor sidebar is opened.
- */
-const isEditorSidebarOpened = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => () => {
-  const activeGeneralSidebar = select(store).getActiveComplementaryArea('core/edit-post');
-  return ['edit-post/document', 'edit-post/block'].includes(activeGeneralSidebar);
-});
-
-/**
- * Returns true if the plugin sidebar is opened.
- *
- * @param {Object} state Global application state.
- *
- * @return {boolean} Whether the plugin sidebar is opened.
- */
-const isPluginSidebarOpened = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => () => {
-  const activeGeneralSidebar = select(store).getActiveComplementaryArea('core/edit-post');
-  return !!activeGeneralSidebar && !['edit-post/document', 'edit-post/block'].includes(activeGeneralSidebar);
-});
-
-/**
- * Returns the current active general sidebar name, or null if there is no
- * general sidebar active. The active general sidebar is a unique name to
- * identify either an editor or plugin sidebar.
- *
- * Examples:
- *
- *  - `edit-post/document`
- *  - `my-plugin/insert-image-sidebar`
- *
- * @param {Object} state Global application state.
- *
- * @return {?string} Active general sidebar name.
- */
-const getActiveGeneralSidebarName = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => () => {
-  return select(store).getActiveComplementaryArea('core/edit-post');
-});
-
-/**
- * Converts panels from the new preferences store format to the old format
- * that the post editor previously used.
- *
- * The resultant converted data should look like this:
- * {
- *     panelName: {
- *         enabled: false,
- *         opened: true,
- *     },
- *     anotherPanelName: {
- *         opened: true
- *     },
- * }
- *
- * @param {string[] | undefined} inactivePanels An array of inactive panel names.
- * @param {string[] | undefined} openPanels     An array of open panel names.
- *
- * @return {Object} The converted panel data.
- */
-function convertPanelsToOldFormat(inactivePanels, openPanels) {
-  var _ref;
-  // First reduce the inactive panels.
-  const panelsWithEnabledState = inactivePanels?.reduce((accumulatedPanels, panelName) => ({
-    ...accumulatedPanels,
-    [panelName]: {
-      enabled: false
+  // packages/edit-post/build-module/utils/meta-boxes.mjs
+  var getMetaBoxContainer = (location) => {
+    const area = document.querySelector(
+      `.edit-post-meta-boxes-area.is-${location} .metabox-location-${location}`
+    );
+    if (area) {
+      return area;
     }
-  }), {});
+    return document.querySelector("#metaboxes .metabox-location-" + location);
+  };
 
-  // Then reduce the open panels, passing in the result of the previous
-  // reduction as the initial value so that both open and inactive
-  // panel state is combined.
-  const panels = openPanels?.reduce((accumulatedPanels, panelName) => {
-    const currentPanelState = accumulatedPanels?.[panelName];
+  // packages/edit-post/build-module/store/actions.mjs
+  var { interfaceStore } = unlock2(import_editor4.privateApis);
+  var openGeneralSidebar = (name) => ({ registry }) => {
+    registry.dispatch(interfaceStore).enableComplementaryArea("core", name);
+  };
+  var closeGeneralSidebar = () => ({ registry }) => registry.dispatch(interfaceStore).disableComplementaryArea("core");
+  var openModal = (name) => ({ registry }) => {
+    (0, import_deprecated.default)("select( 'core/edit-post' ).openModal( name )", {
+      since: "6.3",
+      alternative: "select( 'core/interface').openModal( name )"
+    });
+    return registry.dispatch(interfaceStore).openModal(name);
+  };
+  var closeModal = () => ({ registry }) => {
+    (0, import_deprecated.default)("select( 'core/edit-post' ).closeModal()", {
+      since: "6.3",
+      alternative: "select( 'core/interface').closeModal()"
+    });
+    return registry.dispatch(interfaceStore).closeModal();
+  };
+  var openPublishSidebar = () => ({ registry }) => {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).openPublishSidebar", {
+      since: "6.6",
+      alternative: "dispatch( 'core/editor').openPublishSidebar"
+    });
+    registry.dispatch(import_editor4.store).openPublishSidebar();
+  };
+  var closePublishSidebar = () => ({ registry }) => {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).closePublishSidebar", {
+      since: "6.6",
+      alternative: "dispatch( 'core/editor').closePublishSidebar"
+    });
+    registry.dispatch(import_editor4.store).closePublishSidebar();
+  };
+  var togglePublishSidebar = () => ({ registry }) => {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).togglePublishSidebar", {
+      since: "6.6",
+      alternative: "dispatch( 'core/editor').togglePublishSidebar"
+    });
+    registry.dispatch(import_editor4.store).togglePublishSidebar();
+  };
+  var toggleEditorPanelEnabled = (panelName) => ({ registry }) => {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).toggleEditorPanelEnabled", {
+      since: "6.5",
+      alternative: "dispatch( 'core/editor').toggleEditorPanelEnabled"
+    });
+    registry.dispatch(import_editor4.store).toggleEditorPanelEnabled(panelName);
+  };
+  var toggleEditorPanelOpened = (panelName) => ({ registry }) => {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).toggleEditorPanelOpened", {
+      since: "6.5",
+      alternative: "dispatch( 'core/editor').toggleEditorPanelOpened"
+    });
+    registry.dispatch(import_editor4.store).toggleEditorPanelOpened(panelName);
+  };
+  var removeEditorPanel = (panelName) => ({ registry }) => {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).removeEditorPanel", {
+      since: "6.5",
+      alternative: "dispatch( 'core/editor').removeEditorPanel"
+    });
+    registry.dispatch(import_editor4.store).removeEditorPanel(panelName);
+  };
+  var toggleFeature = (feature) => ({ registry }) => registry.dispatch(import_preferences2.store).toggle("core/edit-post", feature);
+  var switchEditorMode = (mode) => ({ registry }) => {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).switchEditorMode", {
+      since: "6.6",
+      alternative: "dispatch( 'core/editor').switchEditorMode"
+    });
+    registry.dispatch(import_editor4.store).switchEditorMode(mode);
+  };
+  var togglePinnedPluginItem = (pluginName) => ({ registry }) => {
+    const isPinned = registry.select(interfaceStore).isItemPinned("core", pluginName);
+    registry.dispatch(interfaceStore)[isPinned ? "unpinItem" : "pinItem"]("core", pluginName);
+  };
+  function updatePreferredStyleVariations() {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).updatePreferredStyleVariations", {
+      since: "6.6",
+      hint: "Preferred Style Variations are not supported anymore."
+    });
+    return { type: "NOTHING" };
+  }
+  var showBlockTypes = (blockNames) => ({ registry }) => {
+    unlock2(registry.dispatch(import_editor4.store)).showBlockTypes(blockNames);
+  };
+  var hideBlockTypes = (blockNames) => ({ registry }) => {
+    unlock2(registry.dispatch(import_editor4.store)).hideBlockTypes(blockNames);
+  };
+  function setAvailableMetaBoxesPerLocation(metaBoxesPerLocation) {
     return {
-      ...accumulatedPanels,
-      [panelName]: {
-        ...currentPanelState,
-        opened: true
+      type: "SET_META_BOXES_PER_LOCATIONS",
+      metaBoxesPerLocation
+    };
+  }
+  var requestMetaBoxUpdates = () => async ({ registry, select: select3, dispatch: dispatch2 }) => {
+    dispatch2({
+      type: "REQUEST_META_BOX_UPDATES"
+    });
+    if (window.tinyMCE) {
+      window.tinyMCE.triggerSave();
+    }
+    const baseFormData = new window.FormData(
+      document.querySelector(".metabox-base-form")
+    );
+    const postId = baseFormData.get("post_ID");
+    const postType = baseFormData.get("post_type");
+    const post = registry.select(import_core_data3.store).getEditedEntityRecord("postType", postType, postId);
+    const additionalData = [
+      post.comment_status ? ["comment_status", post.comment_status] : false,
+      post.ping_status ? ["ping_status", post.ping_status] : false,
+      post.sticky ? ["sticky", post.sticky] : false,
+      post.author ? ["post_author", post.author] : false
+    ].filter(Boolean);
+    const activeMetaBoxLocations = select3.getActiveMetaBoxLocations();
+    const formDataToMerge = [
+      baseFormData,
+      ...activeMetaBoxLocations.map(
+        (location) => new window.FormData(getMetaBoxContainer(location))
+      )
+    ];
+    const formData = formDataToMerge.reduce((memo, currentFormData) => {
+      for (const [key, value] of currentFormData) {
+        memo.append(key, value);
       }
-    };
-  }, panelsWithEnabledState !== null && panelsWithEnabledState !== void 0 ? panelsWithEnabledState : {});
-
-  // The panels variable will only be set if openPanels wasn't `undefined`.
-  // If it isn't set just return `panelsWithEnabledState`, and if that isn't
-  // set return an empty object.
-  return (_ref = panels !== null && panels !== void 0 ? panels : panelsWithEnabledState) !== null && _ref !== void 0 ? _ref : EMPTY_OBJECT;
-}
-
-/**
- * Returns the preferences (these preferences are persisted locally).
- *
- * @param {Object} state Global application state.
- *
- * @return {Object} Preferences Object.
- */
-const getPreferences = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => () => {
-  external_wp_deprecated_default()(`select( 'core/edit-post' ).getPreferences`, {
-    since: '6.0',
-    alternative: `select( 'core/preferences' ).get`
-  });
-
-  // These preferences now exist in the preferences store.
-  // Fetch them so that they can be merged into the post
-  // editor preferences.
-  const preferences = ['preferredStyleVariations'].reduce((accumulatedPrefs, preferenceKey) => {
-    const value = select(external_wp_preferences_namespaceObject.store).get('core/edit-post', preferenceKey);
-    return {
-      ...accumulatedPrefs,
-      [preferenceKey]: value
-    };
-  }, {});
-  const corePreferences = ['editorMode', 'hiddenBlockTypes'].reduce((accumulatedPrefs, preferenceKey) => {
-    const value = select(external_wp_preferences_namespaceObject.store).get('core', preferenceKey);
-    return {
-      ...accumulatedPrefs,
-      [preferenceKey]: value
-    };
-  }, {});
-
-  // Panels were a preference, but the data structure changed when the state
-  // was migrated to the preferences store. They need to be converted from
-  // the new preferences store format to old format to ensure no breaking
-  // changes for plugins.
-  const inactivePanels = select(external_wp_preferences_namespaceObject.store).get('core', 'inactivePanels');
-  const openPanels = select(external_wp_preferences_namespaceObject.store).get('core', 'openPanels');
-  const panels = convertPanelsToOldFormat(inactivePanels, openPanels);
-  return {
-    ...preferences,
-    ...corePreferences,
-    panels
-  };
-});
-
-/**
- *
- * @param {Object} state         Global application state.
- * @param {string} preferenceKey Preference Key.
- * @param {*}      defaultValue  Default Value.
- *
- * @return {*} Preference Value.
- */
-function getPreference(state, preferenceKey, defaultValue) {
-  external_wp_deprecated_default()(`select( 'core/edit-post' ).getPreference`, {
-    since: '6.0',
-    alternative: `select( 'core/preferences' ).get`
-  });
-
-  // Avoid using the `getPreferences` registry selector where possible.
-  const preferences = getPreferences(state);
-  const value = preferences[preferenceKey];
-  return value === undefined ? defaultValue : value;
-}
-
-/**
- * Returns an array of blocks that are hidden.
- *
- * @return {Array} A list of the hidden block types
- */
-const getHiddenBlockTypes = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => () => {
-  var _select$get2;
-  return (_select$get2 = select(external_wp_preferences_namespaceObject.store).get('core', 'hiddenBlockTypes')) !== null && _select$get2 !== void 0 ? _select$get2 : EMPTY_ARRAY;
-});
-
-/**
- * Returns true if the publish sidebar is opened.
- *
- * @param {Object} state Global application state
- *
- * @return {boolean} Whether the publish sidebar is open.
- */
-function isPublishSidebarOpened(state) {
-  return state.publishSidebarActive;
-}
-
-/**
- * Returns true if the given panel was programmatically removed, or false otherwise.
- * All panels are not removed by default.
- *
- * @deprecated
- *
- * @param {Object} state     Global application state.
- * @param {string} panelName A string that identifies the panel.
- *
- * @return {boolean} Whether or not the panel is removed.
- */
-const isEditorPanelRemoved = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => (state, panelName) => {
-  external_wp_deprecated_default()(`select( 'core/edit-post' ).isEditorPanelRemoved`, {
-    since: '6.5',
-    alternative: `select( 'core/editor' ).isEditorPanelRemoved`
-  });
-  return select(external_wp_editor_namespaceObject.store).isEditorPanelRemoved(panelName);
-});
-
-/**
- * Returns true if the given panel is enabled, or false otherwise. Panels are
- * enabled by default.
- *
- * @deprecated
- *
- * @param {Object} state     Global application state.
- * @param {string} panelName A string that identifies the panel.
- *
- * @return {boolean} Whether or not the panel is enabled.
- */
-const isEditorPanelEnabled = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => (state, panelName) => {
-  external_wp_deprecated_default()(`select( 'core/edit-post' ).isEditorPanelEnabled`, {
-    since: '6.5',
-    alternative: `select( 'core/editor' ).isEditorPanelEnabled`
-  });
-  return select(external_wp_editor_namespaceObject.store).isEditorPanelEnabled(panelName);
-});
-
-/**
- * Returns true if the given panel is open, or false otherwise. Panels are
- * closed by default.
- *
- * @deprecated
- *
- * @param {Object} state     Global application state.
- * @param {string} panelName A string that identifies the panel.
- *
- * @return {boolean} Whether or not the panel is open.
- */
-const isEditorPanelOpened = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => (state, panelName) => {
-  external_wp_deprecated_default()(`select( 'core/edit-post' ).isEditorPanelOpened`, {
-    since: '6.5',
-    alternative: `select( 'core/editor' ).isEditorPanelOpened`
-  });
-  return select(external_wp_editor_namespaceObject.store).isEditorPanelOpened(panelName);
-});
-
-/**
- * Returns true if a modal is active, or false otherwise.
- *
- * @deprecated since WP 6.3 use `core/interface` store's selector with the same name instead.
- *
- * @param {Object} state     Global application state.
- * @param {string} modalName A string that uniquely identifies the modal.
- *
- * @return {boolean} Whether the modal is active.
- */
-const selectors_isModalActive = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => (state, modalName) => {
-  external_wp_deprecated_default()(`select( 'core/edit-post' ).isModalActive`, {
-    since: '6.3',
-    alternative: `select( 'core/interface' ).isModalActive`
-  });
-  return !!select(store).isModalActive(modalName);
-});
-
-/**
- * Returns whether the given feature is enabled or not.
- *
- * @param {Object} state   Global application state.
- * @param {string} feature Feature slug.
- *
- * @return {boolean} Is active.
- */
-const selectors_isFeatureActive = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => (state, feature) => {
-  return !!select(external_wp_preferences_namespaceObject.store).get('core/edit-post', feature);
-});
-
-/**
- * Returns true if the plugin item is pinned to the header.
- * When the value is not set it defaults to true.
- *
- * @param {Object} state      Global application state.
- * @param {string} pluginName Plugin item name.
- *
- * @return {boolean} Whether the plugin item is pinned.
- */
-const isPluginItemPinned = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => (state, pluginName) => {
-  return select(store).isItemPinned('core/edit-post', pluginName);
-});
-
-/**
- * Returns an array of active meta box locations.
- *
- * @param {Object} state Post editor state.
- *
- * @return {string[]} Active meta box locations.
- */
-const getActiveMetaBoxLocations = rememo(state => {
-  return Object.keys(state.metaBoxes.locations).filter(location => isMetaBoxLocationActive(state, location));
-}, state => [state.metaBoxes.locations]);
-
-/**
- * Returns true if a metabox location is active and visible
- *
- * @param {Object} state    Post editor state.
- * @param {string} location Meta box location to test.
- *
- * @return {boolean} Whether the meta box location is active and visible.
- */
-const isMetaBoxLocationVisible = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => (state, location) => {
-  return isMetaBoxLocationActive(state, location) && getMetaBoxesPerLocation(state, location)?.some(({
-    id
-  }) => {
-    return select(external_wp_editor_namespaceObject.store).isEditorPanelEnabled(state, `meta-box-${id}`);
-  });
-});
-
-/**
- * Returns true if there is an active meta box in the given location, or false
- * otherwise.
- *
- * @param {Object} state    Post editor state.
- * @param {string} location Meta box location to test.
- *
- * @return {boolean} Whether the meta box location is active.
- */
-function isMetaBoxLocationActive(state, location) {
-  const metaBoxes = getMetaBoxesPerLocation(state, location);
-  return !!metaBoxes && metaBoxes.length !== 0;
-}
-
-/**
- * Returns the list of all the available meta boxes for a given location.
- *
- * @param {Object} state    Global application state.
- * @param {string} location Meta box location to test.
- *
- * @return {?Array} List of meta boxes.
- */
-function getMetaBoxesPerLocation(state, location) {
-  return state.metaBoxes.locations[location];
-}
-
-/**
- * Returns the list of all the available meta boxes.
- *
- * @param {Object} state Global application state.
- *
- * @return {Array} List of meta boxes.
- */
-const getAllMetaBoxes = rememo(state => {
-  return Object.values(state.metaBoxes.locations).flat();
-}, state => [state.metaBoxes.locations]);
-
-/**
- * Returns true if the post is using Meta Boxes
- *
- * @param {Object} state Global application state
- *
- * @return {boolean} Whether there are metaboxes or not.
- */
-function hasMetaBoxes(state) {
-  return getActiveMetaBoxLocations(state).length > 0;
-}
-
-/**
- * Returns true if the Meta Boxes are being saved.
- *
- * @param {Object} state Global application state.
- *
- * @return {boolean} Whether the metaboxes are being saved.
- */
-function selectors_isSavingMetaBoxes(state) {
-  return state.metaBoxes.isSaving;
-}
-
-/**
- * Returns the current editing canvas device type.
- *
- * @deprecated
- *
- * @param {Object} state Global application state.
- *
- * @return {string} Device type.
- */
-const __experimentalGetPreviewDeviceType = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => () => {
-  external_wp_deprecated_default()(`select( 'core/edit-site' ).__experimentalGetPreviewDeviceType`, {
-    since: '6.5',
-    version: '6.7',
-    alternative: `select( 'core/editor' ).getDeviceType`
-  });
-  return select(external_wp_editor_namespaceObject.store).getDeviceType();
-});
-
-/**
- * Returns true if the inserter is opened.
- *
- * @deprecated
- *
- * @param {Object} state Global application state.
- *
- * @return {boolean} Whether the inserter is opened.
- */
-const isInserterOpened = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => () => {
-  external_wp_deprecated_default()(`select( 'core/edit-post' ).isInserterOpened`, {
-    since: '6.5',
-    alternative: `select( 'core/editor' ).isInserterOpened`
-  });
-  return select(external_wp_editor_namespaceObject.store).isInserterOpened();
-});
-
-/**
- * Get the insertion point for the inserter.
- *
- * @deprecated
- *
- * @param {Object} state Global application state.
- *
- * @return {Object} The root client ID, index to insert at and starting filter value.
- */
-const __experimentalGetInsertionPoint = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => () => {
-  external_wp_deprecated_default()(`select( 'core/edit-post' ).__experimentalGetInsertionPoint`, {
-    since: '6.5',
-    version: '6.7'
-  });
-  return unlock(select(external_wp_editor_namespaceObject.store)).getInsertionPoint();
-});
-
-/**
- * Returns true if the list view is opened.
- *
- * @param {Object} state Global application state.
- *
- * @return {boolean} Whether the list view is opened.
- */
-const isListViewOpened = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => () => {
-  external_wp_deprecated_default()(`select( 'core/edit-post' ).isListViewOpened`, {
-    since: '6.5',
-    alternative: `select( 'core/editor' ).isListViewOpened`
-  });
-  return select(external_wp_editor_namespaceObject.store).isListViewOpened();
-});
-
-/**
- * Returns true if the template editing mode is enabled.
- *
- * @deprecated
- */
-const isEditingTemplate = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => () => {
-  external_wp_deprecated_default()(`select( 'core/edit-post' ).isEditingTemplate`, {
-    since: '6.5',
-    alternative: `select( 'core/editor' ).getRenderingMode`
-  });
-  return select(external_wp_editor_namespaceObject.store).getCurrentPostType() === 'wp_template';
-});
-
-/**
- * Returns true if meta boxes are initialized.
- *
- * @param {Object} state Global application state.
- *
- * @return {boolean} Whether meta boxes are initialized.
- */
-function areMetaBoxesInitialized(state) {
-  return state.metaBoxes.initialized;
-}
-
-/**
- * Retrieves the template of the currently edited post.
- *
- * @return {Object?} Post Template.
- */
-const getEditedPostTemplate = (0,external_wp_data_namespaceObject.createRegistrySelector)(select => () => {
-  const {
-    id: postId,
-    type: postType,
-    slug
-  } = select(external_wp_editor_namespaceObject.store).getCurrentPost();
-  const {
-    getSite,
-    getEditedEntityRecord,
-    getEntityRecords
-  } = select(external_wp_coreData_namespaceObject.store);
-  const siteSettings = getSite();
-  // First check if the current page is set as the posts page.
-  const isPostsPage = +postId === siteSettings?.page_for_posts;
-  if (isPostsPage) {
-    const defaultTemplateId = select(external_wp_coreData_namespaceObject.store).getDefaultTemplateId({
-      slug: 'home'
-    });
-    return getEditedEntityRecord('postType', 'wp_template', defaultTemplateId);
-  }
-  const currentTemplate = select(external_wp_editor_namespaceObject.store).getEditedPostAttribute('template');
-  if (currentTemplate) {
-    const templateWithSameSlug = getEntityRecords('postType', 'wp_template', {
-      per_page: -1
-    })?.find(template => template.slug === currentTemplate);
-    if (!templateWithSameSlug) {
-      return templateWithSameSlug;
+      return memo;
+    }, new window.FormData());
+    additionalData.forEach(
+      ([key, value]) => formData.append(key, value)
+    );
+    try {
+      await (0, import_api_fetch.default)({
+        url: window._wpMetaBoxUrl,
+        method: "POST",
+        body: formData,
+        parse: false
+      });
+      dispatch2.metaBoxUpdatesSuccess();
+    } catch {
+      dispatch2.metaBoxUpdatesFailure();
     }
-    return getEditedEntityRecord('postType', 'wp_template', templateWithSameSlug.id);
-  }
-  let slugToCheck;
-  // In `draft` status we might not have a slug available, so we use the `single`
-  // post type templates slug(ex page, single-post, single-product etc..).
-  // Pages do not need the `single` prefix in the slug to be prioritized
-  // through template hierarchy.
-  if (slug) {
-    slugToCheck = postType === 'page' ? `${postType}-${slug}` : `single-${postType}-${slug}`;
-  } else {
-    slugToCheck = postType === 'page' ? 'page' : `single-${postType}`;
-  }
-  const defaultTemplateId = select(external_wp_coreData_namespaceObject.store).getDefaultTemplateId({
-    slug: slugToCheck
-  });
-  return select(external_wp_coreData_namespaceObject.store).getEditedEntityRecord('postType', 'wp_template', defaultTemplateId);
-});
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/store/constants.js
-/**
- * The identifier for the data store.
- *
- * @type {string}
- */
-const constants_STORE_NAME = 'core/edit-post';
-
-/**
- * CSS selector string for the admin bar view post link anchor tag.
- *
- * @type {string}
- */
-const VIEW_AS_LINK_SELECTOR = '#wp-admin-bar-view a';
-
-/**
- * CSS selector string for the admin bar preview post link anchor tag.
- *
- * @type {string}
- */
-const VIEW_AS_PREVIEW_LINK_SELECTOR = '#wp-admin-bar-preview a';
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/store/index.js
-/**
- * WordPress dependencies
- */
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-
-/**
- * Store definition for the edit post namespace.
- *
- * @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
- *
- * @type {Object}
- */
-const store_store = (0,external_wp_data_namespaceObject.createReduxStore)(constants_STORE_NAME, {
-  reducer: store_reducer,
-  actions: store_actions_namespaceObject,
-  selectors: store_selectors_namespaceObject
-});
-(0,external_wp_data_namespaceObject.register)(store_store);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/text-editor/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-function TextEditor() {
-  const isRichEditingEnabled = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    return select(external_wp_editor_namespaceObject.store).getEditorSettings().richEditingEnabled;
-  }, []);
-  const {
-    switchEditorMode
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store_store);
-  const {
-    isWelcomeGuideVisible
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      isFeatureActive
-    } = select(store_store);
+  };
+  function metaBoxUpdatesSuccess() {
     return {
-      isWelcomeGuideVisible: isFeatureActive('welcomeGuide')
+      type: "META_BOX_UPDATES_SUCCESS"
     };
-  }, []);
-  const titleRef = (0,external_wp_element_namespaceObject.useRef)();
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    if (isWelcomeGuideVisible) {
+  }
+  function metaBoxUpdatesFailure() {
+    return {
+      type: "META_BOX_UPDATES_FAILURE"
+    };
+  }
+  var __experimentalSetPreviewDeviceType = (deviceType) => ({ registry }) => {
+    (0, import_deprecated.default)(
+      "dispatch( 'core/edit-post' ).__experimentalSetPreviewDeviceType",
+      {
+        since: "6.5",
+        version: "6.7",
+        hint: "registry.dispatch( editorStore ).setDeviceType"
+      }
+    );
+    registry.dispatch(import_editor4.store).setDeviceType(deviceType);
+  };
+  var setIsInserterOpened = (value) => ({ registry }) => {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).setIsInserterOpened", {
+      since: "6.5",
+      alternative: "dispatch( 'core/editor').setIsInserterOpened"
+    });
+    registry.dispatch(import_editor4.store).setIsInserterOpened(value);
+  };
+  var setIsListViewOpened = (isOpen) => ({ registry }) => {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).setIsListViewOpened", {
+      since: "6.5",
+      alternative: "dispatch( 'core/editor').setIsListViewOpened"
+    });
+    registry.dispatch(import_editor4.store).setIsListViewOpened(isOpen);
+  };
+  function setIsEditingTemplate() {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).setIsEditingTemplate", {
+      since: "6.5",
+      alternative: "dispatch( 'core/editor').setRenderingMode"
+    });
+    return { type: "NOTHING" };
+  }
+  function __unstableCreateTemplate() {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).__unstableCreateTemplate", {
+      since: "6.5"
+    });
+    return { type: "NOTHING" };
+  }
+  var metaBoxesInitialized2 = false;
+  var initializeMetaBoxes = () => ({ registry, select: select3, dispatch: dispatch2 }) => {
+    const isEditorReady = registry.select(import_editor4.store).__unstableIsEditorReady();
+    if (!isEditorReady) {
       return;
     }
-    titleRef?.current?.focus();
-  }, [isWelcomeGuideVisible]);
-  return (0,external_React_namespaceObject.createElement)("div", {
-    className: "edit-post-text-editor"
-  }, isRichEditingEnabled && (0,external_React_namespaceObject.createElement)("div", {
-    className: "edit-post-text-editor__toolbar"
-  }, (0,external_React_namespaceObject.createElement)("h2", null, (0,external_wp_i18n_namespaceObject.__)('Editing code')), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-    variant: "tertiary",
-    onClick: () => switchEditorMode('visual'),
-    shortcut: external_wp_keycodes_namespaceObject.displayShortcut.secondary('m')
-  }, (0,external_wp_i18n_namespaceObject.__)('Exit code editor'))), (0,external_React_namespaceObject.createElement)("div", {
-    className: "edit-post-text-editor__body"
-  }, (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostTitleRaw, {
-    ref: titleRef
-  }), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostTextEditor, null)));
-}
+    if (metaBoxesInitialized2) {
+      return;
+    }
+    const postType = registry.select(import_editor4.store).getCurrentPostType();
+    if (window.postboxes.page !== postType) {
+      window.postboxes.add_postbox_toggles(postType);
+    }
+    metaBoxesInitialized2 = true;
+    (0, import_hooks.addAction)(
+      "editor.savePost",
+      "core/edit-post/save-metaboxes",
+      async (post, options) => {
+        if (!options.isAutosave && select3.hasMetaBoxes()) {
+          await dispatch2.requestMetaBoxUpdates();
+        }
+      }
+    );
+    dispatch2({
+      type: "META_BOXES_INITIALIZED"
+    });
+  };
+  var toggleDistractionFree = () => ({ registry }) => {
+    (0, import_deprecated.default)("dispatch( 'core/edit-post' ).toggleDistractionFree", {
+      since: "6.6",
+      alternative: "dispatch( 'core/editor').toggleDistractionFree"
+    });
+    registry.dispatch(import_editor4.store).toggleDistractionFree();
+  };
+  var toggleFullscreenMode = () => ({ registry }) => {
+    const isFullscreen = registry.select(import_preferences2.store).get("core/edit-post", "fullscreenMode");
+    registry.dispatch(import_preferences2.store).toggle("core/edit-post", "fullscreenMode");
+    registry.dispatch(import_notices.store).createInfoNotice(
+      isFullscreen ? (0, import_i18n3.__)("Fullscreen mode deactivated.") : (0, import_i18n3.__)("Fullscreen mode activated."),
+      {
+        id: "core/edit-post/toggle-fullscreen-mode/notice",
+        type: "snackbar",
+        actions: [
+          {
+            label: (0, import_i18n3.__)("Undo"),
+            onClick: () => {
+              registry.dispatch(import_preferences2.store).toggle(
+                "core/edit-post",
+                "fullscreenMode"
+              );
+            }
+          }
+        ]
+      }
+    );
+  };
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/visual-editor/index.js
-
-/**
- * External dependencies
- */
-
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-const {
-  EditorCanvas
-} = unlock(external_wp_editor_namespaceObject.privateApis);
-const isGutenbergPlugin =  false ? 0 : false;
-function VisualEditor({
-  styles
-}) {
-  const {
-    isWelcomeGuideVisible,
-    renderingMode,
-    isBlockBasedTheme,
-    hasV3BlocksOnly,
-    isEditingTemplate
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      isFeatureActive
-    } = select(store_store);
-    const {
-      getEditorSettings,
-      getRenderingMode
-    } = select(external_wp_editor_namespaceObject.store);
-    const {
-      getBlockTypes
-    } = select(external_wp_blocks_namespaceObject.store);
-    const editorSettings = getEditorSettings();
-    return {
-      isWelcomeGuideVisible: isFeatureActive('welcomeGuide'),
-      renderingMode: getRenderingMode(),
-      isBlockBasedTheme: editorSettings.__unstableIsBlockBasedTheme,
-      hasV3BlocksOnly: getBlockTypes().every(type => {
-        return type.apiVersion >= 3;
+  // packages/edit-post/build-module/store/selectors.mjs
+  var selectors_exports = {};
+  __export(selectors_exports, {
+    __experimentalGetInsertionPoint: () => __experimentalGetInsertionPoint,
+    __experimentalGetPreviewDeviceType: () => __experimentalGetPreviewDeviceType,
+    areMetaBoxesInitialized: () => areMetaBoxesInitialized,
+    getActiveGeneralSidebarName: () => getActiveGeneralSidebarName,
+    getActiveMetaBoxLocations: () => getActiveMetaBoxLocations,
+    getAllMetaBoxes: () => getAllMetaBoxes,
+    getEditedPostTemplate: () => getEditedPostTemplate,
+    getEditorMode: () => getEditorMode,
+    getHiddenBlockTypes: () => getHiddenBlockTypes,
+    getMetaBoxesPerLocation: () => getMetaBoxesPerLocation,
+    getPreference: () => getPreference,
+    getPreferences: () => getPreferences,
+    hasMetaBoxes: () => hasMetaBoxes,
+    isEditingTemplate: () => isEditingTemplate,
+    isEditorPanelEnabled: () => isEditorPanelEnabled,
+    isEditorPanelOpened: () => isEditorPanelOpened,
+    isEditorPanelRemoved: () => isEditorPanelRemoved,
+    isEditorSidebarOpened: () => isEditorSidebarOpened,
+    isFeatureActive: () => isFeatureActive,
+    isInserterOpened: () => isInserterOpened,
+    isListViewOpened: () => isListViewOpened,
+    isMetaBoxLocationActive: () => isMetaBoxLocationActive,
+    isMetaBoxLocationVisible: () => isMetaBoxLocationVisible,
+    isModalActive: () => isModalActive,
+    isPluginItemPinned: () => isPluginItemPinned,
+    isPluginSidebarOpened: () => isPluginSidebarOpened,
+    isPublishSidebarOpened: () => isPublishSidebarOpened,
+    isSavingMetaBoxes: () => isSavingMetaBoxes2
+  });
+  var import_data6 = __toESM(require_data(), 1);
+  var import_preferences3 = __toESM(require_preferences(), 1);
+  var import_core_data4 = __toESM(require_core_data(), 1);
+  var import_editor5 = __toESM(require_editor(), 1);
+  var import_deprecated2 = __toESM(require_deprecated(), 1);
+  var { interfaceStore: interfaceStore2 } = unlock2(import_editor5.privateApis);
+  var EMPTY_ARRAY2 = [];
+  var EMPTY_OBJECT2 = {};
+  var getEditorMode = (0, import_data6.createRegistrySelector)(
+    (select3) => () => select3(import_preferences3.store).get("core", "editorMode") ?? "visual"
+  );
+  var isEditorSidebarOpened = (0, import_data6.createRegistrySelector)(
+    (select3) => () => {
+      const activeGeneralSidebar = select3(interfaceStore2).getActiveComplementaryArea("core");
+      return ["edit-post/document", "edit-post/block"].includes(
+        activeGeneralSidebar
+      );
+    }
+  );
+  var isPluginSidebarOpened = (0, import_data6.createRegistrySelector)(
+    (select3) => () => {
+      const activeGeneralSidebar = select3(interfaceStore2).getActiveComplementaryArea("core");
+      return !!activeGeneralSidebar && !["edit-post/document", "edit-post/block"].includes(
+        activeGeneralSidebar
+      );
+    }
+  );
+  var getActiveGeneralSidebarName = (0, import_data6.createRegistrySelector)(
+    (select3) => () => {
+      return select3(interfaceStore2).getActiveComplementaryArea("core");
+    }
+  );
+  function convertPanelsToOldFormat(inactivePanels, openPanels) {
+    const panelsWithEnabledState = inactivePanels?.reduce(
+      (accumulatedPanels, panelName) => ({
+        ...accumulatedPanels,
+        [panelName]: {
+          enabled: false
+        }
       }),
-      isEditingTemplate: select(external_wp_editor_namespaceObject.store).getCurrentPostType() === 'wp_template'
-    };
-  }, []);
-  const hasMetaBoxes = (0,external_wp_data_namespaceObject.useSelect)(select => select(store_store).hasMetaBoxes(), []);
-  let paddingBottom;
-
-  // Add a constant padding for the typewritter effect. When typing at the
-  // bottom, there needs to be room to scroll up.
-  if (!hasMetaBoxes && renderingMode === 'post-only') {
-    paddingBottom = '40vh';
-  }
-  styles = (0,external_wp_element_namespaceObject.useMemo)(() => [...styles, {
-    // We should move this in to future to the body.
-    css: paddingBottom ? `body{padding-bottom:${paddingBottom}}` : ''
-  }], [styles, paddingBottom]);
-  const isToBeIframed = (hasV3BlocksOnly || isGutenbergPlugin && isBlockBasedTheme) && !hasMetaBoxes || isEditingTemplate;
-  return (0,external_React_namespaceObject.createElement)("div", {
-    className: classnames_default()('edit-post-visual-editor', {
-      'has-inline-canvas': !isToBeIframed
-    })
-  }, (0,external_React_namespaceObject.createElement)(EditorCanvas, {
-    disableIframe: !isToBeIframed,
-    styles: styles
-    // We should auto-focus the canvas (title) on load.
-    // eslint-disable-next-line jsx-a11y/no-autofocus
-    ,
-    autoFocus: !isWelcomeGuideVisible
-  }));
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/keyboard-shortcuts/index.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-function KeyboardShortcuts() {
-  const {
-    getEditorMode,
-    isEditorSidebarOpened
-  } = (0,external_wp_data_namespaceObject.useSelect)(store_store);
-  const isModeToggleDisabled = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      richEditingEnabled,
-      codeEditingEnabled
-    } = select(external_wp_editor_namespaceObject.store).getEditorSettings();
-    return !richEditingEnabled || !codeEditingEnabled;
-  }, []);
-  const {
-    switchEditorMode,
-    openGeneralSidebar,
-    closeGeneralSidebar,
-    toggleFeature,
-    toggleDistractionFree
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store_store);
-  const {
-    registerShortcut
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_keyboardShortcuts_namespaceObject.store);
-  const {
-    replaceBlocks
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_blockEditor_namespaceObject.store);
-  const {
-    getBlockName,
-    getSelectedBlockClientId,
-    getBlockAttributes,
-    getBlockSelectionStart
-  } = (0,external_wp_data_namespaceObject.useSelect)(external_wp_blockEditor_namespaceObject.store);
-  const handleTextLevelShortcut = (event, level) => {
-    event.preventDefault();
-    const destinationBlockName = level === 0 ? 'core/paragraph' : 'core/heading';
-    const currentClientId = getSelectedBlockClientId();
-    if (currentClientId === null) {
-      return;
-    }
-    const blockName = getBlockName(currentClientId);
-    if (blockName !== 'core/paragraph' && blockName !== 'core/heading') {
-      return;
-    }
-    const attributes = getBlockAttributes(currentClientId);
-    const textAlign = blockName === 'core/paragraph' ? 'align' : 'textAlign';
-    const destinationTextAlign = destinationBlockName === 'core/paragraph' ? 'align' : 'textAlign';
-    replaceBlocks(currentClientId, (0,external_wp_blocks_namespaceObject.createBlock)(destinationBlockName, {
-      level,
-      content: attributes.content,
-      ...{
-        [destinationTextAlign]: attributes[textAlign]
-      }
-    }));
-  };
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    registerShortcut({
-      name: 'core/edit-post/toggle-mode',
-      category: 'global',
-      description: (0,external_wp_i18n_namespaceObject.__)('Switch between visual editor and code editor.'),
-      keyCombination: {
-        modifier: 'secondary',
-        character: 'm'
-      }
-    });
-    registerShortcut({
-      name: 'core/edit-post/toggle-distraction-free',
-      category: 'global',
-      description: (0,external_wp_i18n_namespaceObject.__)('Toggle distraction free mode.'),
-      keyCombination: {
-        modifier: 'primaryShift',
-        character: '\\'
-      }
-    });
-    registerShortcut({
-      name: 'core/edit-post/toggle-fullscreen',
-      category: 'global',
-      description: (0,external_wp_i18n_namespaceObject.__)('Toggle fullscreen mode.'),
-      keyCombination: {
-        modifier: 'secondary',
-        character: 'f'
-      }
-    });
-    registerShortcut({
-      name: 'core/edit-post/toggle-sidebar',
-      category: 'global',
-      description: (0,external_wp_i18n_namespaceObject.__)('Show or hide the Settings sidebar.'),
-      keyCombination: {
-        modifier: 'primaryShift',
-        character: ','
-      }
-    });
-    registerShortcut({
-      name: 'core/edit-post/next-region',
-      category: 'global',
-      description: (0,external_wp_i18n_namespaceObject.__)('Navigate to the next part of the editor.'),
-      keyCombination: {
-        modifier: 'ctrl',
-        character: '`'
-      },
-      aliases: [{
-        modifier: 'access',
-        character: 'n'
-      }]
-    });
-    registerShortcut({
-      name: 'core/edit-post/previous-region',
-      category: 'global',
-      description: (0,external_wp_i18n_namespaceObject.__)('Navigate to the previous part of the editor.'),
-      keyCombination: {
-        modifier: 'ctrlShift',
-        character: '`'
-      },
-      aliases: [{
-        modifier: 'access',
-        character: 'p'
-      }, {
-        modifier: 'ctrlShift',
-        character: '~'
-      }]
-    });
-    registerShortcut({
-      name: 'core/edit-post/keyboard-shortcuts',
-      category: 'main',
-      description: (0,external_wp_i18n_namespaceObject.__)('Display these keyboard shortcuts.'),
-      keyCombination: {
-        modifier: 'access',
-        character: 'h'
-      }
-    });
-    registerShortcut({
-      name: 'core/edit-post/transform-heading-to-paragraph',
-      category: 'block-library',
-      description: (0,external_wp_i18n_namespaceObject.__)('Transform heading to paragraph.'),
-      keyCombination: {
-        modifier: 'access',
-        character: `0`
-      }
-    });
-    [1, 2, 3, 4, 5, 6].forEach(level => {
-      registerShortcut({
-        name: `core/edit-post/transform-paragraph-to-heading-${level}`,
-        category: 'block-library',
-        description: (0,external_wp_i18n_namespaceObject.__)('Transform paragraph to heading.'),
-        keyCombination: {
-          modifier: 'access',
-          character: `${level}`
+      {}
+    );
+    const panels = openPanels?.reduce((accumulatedPanels, panelName) => {
+      const currentPanelState = accumulatedPanels?.[panelName];
+      return {
+        ...accumulatedPanels,
+        [panelName]: {
+          ...currentPanelState,
+          opened: true
         }
-      });
+      };
+    }, panelsWithEnabledState ?? {});
+    return panels ?? panelsWithEnabledState ?? EMPTY_OBJECT2;
+  }
+  var getPreferences = (0, import_data6.createRegistrySelector)((select3) => () => {
+    (0, import_deprecated2.default)(`select( 'core/edit-post' ).getPreferences`, {
+      since: "6.0",
+      alternative: `select( 'core/preferences' ).get`
     });
-  }, []);
-  (0,external_wp_keyboardShortcuts_namespaceObject.useShortcut)('core/edit-post/toggle-mode', () => {
-    switchEditorMode(getEditorMode() === 'visual' ? 'text' : 'visual');
-  }, {
-    isDisabled: isModeToggleDisabled
-  });
-  (0,external_wp_keyboardShortcuts_namespaceObject.useShortcut)('core/edit-post/toggle-fullscreen', () => {
-    toggleFeature('fullscreenMode');
-  });
-  (0,external_wp_keyboardShortcuts_namespaceObject.useShortcut)('core/edit-post/toggle-distraction-free', () => {
-    toggleDistractionFree();
-  });
-  (0,external_wp_keyboardShortcuts_namespaceObject.useShortcut)('core/edit-post/toggle-sidebar', event => {
-    // This shortcut has no known clashes, but use preventDefault to prevent any
-    // obscure shortcuts from triggering.
-    event.preventDefault();
-    if (isEditorSidebarOpened()) {
-      closeGeneralSidebar();
-    } else {
-      const sidebarToOpen = getBlockSelectionStart() ? 'edit-post/block' : 'edit-post/document';
-      openGeneralSidebar(sidebarToOpen);
-    }
-  });
-  (0,external_wp_keyboardShortcuts_namespaceObject.useShortcut)('core/edit-post/transform-heading-to-paragraph', event => handleTextLevelShortcut(event, 0));
-  [1, 2, 3, 4, 5, 6].forEach(level => {
-    //the loop is based off on a constant therefore
-    //the hook will execute the same way every time
-    //eslint-disable-next-line react-hooks/rules-of-hooks
-    (0,external_wp_keyboardShortcuts_namespaceObject.useShortcut)(`core/edit-post/transform-paragraph-to-heading-${level}`, event => handleTextLevelShortcut(event, level));
-  });
-  return null;
-}
-/* harmony default export */ const keyboard_shortcuts = (KeyboardShortcuts);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/preferences-modal/enable-custom-fields.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-const {
-  PreferenceBaseOption
-} = unlock(external_wp_preferences_namespaceObject.privateApis);
-function submitCustomFieldsForm() {
-  const customFieldsForm = document.getElementById('toggle-custom-fields-form');
-
-  // Ensure the referrer values is up to update with any
-  customFieldsForm.querySelector('[name="_wp_http_referer"]').setAttribute('value', (0,external_wp_url_namespaceObject.getPathAndQueryString)(window.location.href));
-  customFieldsForm.submit();
-}
-function CustomFieldsConfirmation({
-  willEnable
-}) {
-  const [isReloading, setIsReloading] = (0,external_wp_element_namespaceObject.useState)(false);
-  return (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)("p", {
-    className: "edit-post-preferences-modal__custom-fields-confirmation-message"
-  }, (0,external_wp_i18n_namespaceObject.__)('A page reload is required for this change. Make sure your content is saved before reloading.')), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-    className: "edit-post-preferences-modal__custom-fields-confirmation-button",
-    variant: "secondary",
-    isBusy: isReloading,
-    disabled: isReloading,
-    onClick: () => {
-      setIsReloading(true);
-      submitCustomFieldsForm();
-    }
-  }, willEnable ? (0,external_wp_i18n_namespaceObject.__)('Show & Reload Page') : (0,external_wp_i18n_namespaceObject.__)('Hide & Reload Page')));
-}
-function EnableCustomFieldsOption({
-  label,
-  areCustomFieldsEnabled
-}) {
-  const [isChecked, setIsChecked] = (0,external_wp_element_namespaceObject.useState)(areCustomFieldsEnabled);
-  return (0,external_React_namespaceObject.createElement)(PreferenceBaseOption, {
-    label: label,
-    isChecked: isChecked,
-    onChange: setIsChecked
-  }, isChecked !== areCustomFieldsEnabled && (0,external_React_namespaceObject.createElement)(CustomFieldsConfirmation, {
-    willEnable: isChecked
-  }));
-}
-/* harmony default export */ const enable_custom_fields = ((0,external_wp_data_namespaceObject.withSelect)(select => ({
-  areCustomFieldsEnabled: !!select(external_wp_editor_namespaceObject.store).getEditorSettings().enableCustomFields
-}))(EnableCustomFieldsOption));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/preferences-modal/enable-panel.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-const {
-  PreferenceBaseOption: enable_panel_PreferenceBaseOption
-} = unlock(external_wp_preferences_namespaceObject.privateApis);
-/* harmony default export */ const enable_panel = ((0,external_wp_compose_namespaceObject.compose)((0,external_wp_data_namespaceObject.withSelect)((select, {
-  panelName
-}) => {
-  const {
-    isEditorPanelEnabled,
-    isEditorPanelRemoved
-  } = select(external_wp_editor_namespaceObject.store);
-  return {
-    isRemoved: isEditorPanelRemoved(panelName),
-    isChecked: isEditorPanelEnabled(panelName)
-  };
-}), (0,external_wp_compose_namespaceObject.ifCondition)(({
-  isRemoved
-}) => !isRemoved), (0,external_wp_data_namespaceObject.withDispatch)((dispatch, {
-  panelName
-}) => ({
-  onChange: () => dispatch(external_wp_editor_namespaceObject.store).toggleEditorPanelEnabled(panelName)
-})))(enable_panel_PreferenceBaseOption));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/preferences-modal/meta-boxes-section.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-const {
-  PreferencesModalSection
-} = unlock(external_wp_preferences_namespaceObject.privateApis);
-function MetaBoxesSection({
-  areCustomFieldsRegistered,
-  metaBoxes,
-  ...sectionProps
-}) {
-  // The 'Custom Fields' meta box is a special case that we handle separately.
-  const thirdPartyMetaBoxes = metaBoxes.filter(({
-    id
-  }) => id !== 'postcustom');
-  if (!areCustomFieldsRegistered && thirdPartyMetaBoxes.length === 0) {
-    return null;
-  }
-  return (0,external_React_namespaceObject.createElement)(PreferencesModalSection, {
-    ...sectionProps
-  }, areCustomFieldsRegistered && (0,external_React_namespaceObject.createElement)(enable_custom_fields, {
-    label: (0,external_wp_i18n_namespaceObject.__)('Custom fields')
-  }), thirdPartyMetaBoxes.map(({
-    id,
-    title
-  }) => (0,external_React_namespaceObject.createElement)(enable_panel, {
-    key: id,
-    label: title,
-    panelName: `meta-box-${id}`
-  })));
-}
-/* harmony default export */ const meta_boxes_section = ((0,external_wp_data_namespaceObject.withSelect)(select => {
-  const {
-    getEditorSettings
-  } = select(external_wp_editor_namespaceObject.store);
-  const {
-    getAllMetaBoxes
-  } = select(store_store);
-  return {
-    // This setting should not live in the block editor's store.
-    areCustomFieldsRegistered: getEditorSettings().enableCustomFields !== undefined,
-    metaBoxes: getAllMetaBoxes()
-  };
-})(MetaBoxesSection));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/preferences-modal/enable-publish-sidebar.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-const {
-  PreferenceBaseOption: enable_publish_sidebar_PreferenceBaseOption
-} = unlock(external_wp_preferences_namespaceObject.privateApis);
-/* harmony default export */ const enable_publish_sidebar = ((0,external_wp_compose_namespaceObject.compose)((0,external_wp_data_namespaceObject.withSelect)(select => ({
-  isChecked: select(external_wp_editor_namespaceObject.store).isPublishSidebarEnabled()
-})), (0,external_wp_data_namespaceObject.withDispatch)(dispatch => {
-  const {
-    enablePublishSidebar,
-    disablePublishSidebar
-  } = dispatch(external_wp_editor_namespaceObject.store);
-  return {
-    onChange: isEnabled => isEnabled ? enablePublishSidebar() : disablePublishSidebar()
-  };
-}),
-// In < medium viewports we override this option and always show the publish sidebar.
-// See the edit-post's header component for the specific logic.
-(0,external_wp_viewport_namespaceObject.ifViewportMatches)('medium'))(enable_publish_sidebar_PreferenceBaseOption));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/preferences-modal/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-const {
-  PreferencesModalSection: preferences_modal_PreferencesModalSection,
-  PreferenceToggleControl
-} = unlock(external_wp_preferences_namespaceObject.privateApis);
-const {
-  PreferencesModal
-} = unlock(external_wp_editor_namespaceObject.privateApis);
-const PREFERENCES_MODAL_NAME = 'edit-post/preferences';
-function EditPostPreferencesModal() {
-  const isLargeViewport = (0,external_wp_compose_namespaceObject.useViewportMatch)('medium');
-  const {
-    closeModal
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store);
-  const {
-    isModalActive
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const modalActive = select(store).isModalActive(PREFERENCES_MODAL_NAME);
+    const corePreferences = ["editorMode", "hiddenBlockTypes"].reduce(
+      (accumulatedPrefs, preferenceKey) => {
+        const value = select3(import_preferences3.store).get(
+          "core",
+          preferenceKey
+        );
+        return {
+          ...accumulatedPrefs,
+          [preferenceKey]: value
+        };
+      },
+      {}
+    );
+    const inactivePanels = select3(import_preferences3.store).get(
+      "core",
+      "inactivePanels"
+    );
+    const openPanels = select3(import_preferences3.store).get("core", "openPanels");
+    const panels = convertPanelsToOldFormat(inactivePanels, openPanels);
     return {
-      isModalActive: modalActive
+      ...corePreferences,
+      panels
     };
-  }, []);
-  const extraSections = {
-    general: (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, isLargeViewport && (0,external_React_namespaceObject.createElement)(preferences_modal_PreferencesModalSection, {
-      title: (0,external_wp_i18n_namespaceObject.__)('Publishing')
-    }, (0,external_React_namespaceObject.createElement)(enable_publish_sidebar, {
-      help: (0,external_wp_i18n_namespaceObject.__)('Review settings, such as visibility and tags.'),
-      label: (0,external_wp_i18n_namespaceObject.__)('Enable pre-publish checks')
-    })), (0,external_React_namespaceObject.createElement)(meta_boxes_section, {
-      title: (0,external_wp_i18n_namespaceObject.__)('Advanced')
-    })),
-    appearance: (0,external_React_namespaceObject.createElement)(PreferenceToggleControl, {
-      scope: "core/edit-post",
-      featureName: "themeStyles",
-      help: (0,external_wp_i18n_namespaceObject.__)('Make the editor look like your theme.'),
-      label: (0,external_wp_i18n_namespaceObject.__)('Use theme styles')
-    })
-  };
-  if (!isModalActive) {
-    return null;
-  }
-  return (0,external_React_namespaceObject.createElement)(PreferencesModal, {
-    extraSections: extraSections,
-    isActive: isModalActive,
-    onClose: closeModal
   });
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/init-pattern-modal/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-const {
-  ReusableBlocksRenameHint
-} = unlock(external_wp_blockEditor_namespaceObject.privateApis);
-function InitPatternModal() {
-  const {
-    editPost
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_editor_namespaceObject.store);
-  const [isModalOpen, setIsModalOpen] = (0,external_wp_element_namespaceObject.useState)(false);
-  const [syncType, setSyncType] = (0,external_wp_element_namespaceObject.useState)(undefined);
-  const [title, setTitle] = (0,external_wp_element_namespaceObject.useState)('');
-  const {
-    postType,
-    isNewPost
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      getEditedPostAttribute,
-      isCleanNewPost
-    } = select(external_wp_editor_namespaceObject.store);
-    return {
-      postType: getEditedPostAttribute('type'),
-      isNewPost: isCleanNewPost()
-    };
-  }, []);
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    if (isNewPost && postType === 'wp_block') {
-      setIsModalOpen(true);
-    }
-    // We only want the modal to open when the page is first loaded.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  if (postType !== 'wp_block' || !isNewPost) {
-    return null;
+  function getPreference(state, preferenceKey, defaultValue) {
+    (0, import_deprecated2.default)(`select( 'core/edit-post' ).getPreference`, {
+      since: "6.0",
+      alternative: `select( 'core/preferences' ).get`
+    });
+    const preferences = getPreferences(state);
+    const value = preferences[preferenceKey];
+    return value === void 0 ? defaultValue : value;
   }
-  return (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, isModalOpen && (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Modal, {
-    title: (0,external_wp_i18n_namespaceObject.__)('Create pattern'),
-    onRequestClose: () => {
-      setIsModalOpen(false);
+  var getHiddenBlockTypes = (0, import_data6.createRegistrySelector)((select3) => () => {
+    return select3(import_preferences3.store).get("core", "hiddenBlockTypes") ?? EMPTY_ARRAY2;
+  });
+  var isPublishSidebarOpened = (0, import_data6.createRegistrySelector)(
+    (select3) => () => {
+      (0, import_deprecated2.default)(`select( 'core/edit-post' ).isPublishSidebarOpened`, {
+        since: "6.6",
+        alternative: `select( 'core/editor' ).isPublishSidebarOpened`
+      });
+      return select3(import_editor5.store).isPublishSidebarOpened();
+    }
+  );
+  var isEditorPanelRemoved = (0, import_data6.createRegistrySelector)(
+    (select3) => (state, panelName) => {
+      (0, import_deprecated2.default)(`select( 'core/edit-post' ).isEditorPanelRemoved`, {
+        since: "6.5",
+        alternative: `select( 'core/editor' ).isEditorPanelRemoved`
+      });
+      return select3(import_editor5.store).isEditorPanelRemoved(panelName);
+    }
+  );
+  var isEditorPanelEnabled = (0, import_data6.createRegistrySelector)(
+    (select3) => (state, panelName) => {
+      (0, import_deprecated2.default)(`select( 'core/edit-post' ).isEditorPanelEnabled`, {
+        since: "6.5",
+        alternative: `select( 'core/editor' ).isEditorPanelEnabled`
+      });
+      return select3(import_editor5.store).isEditorPanelEnabled(panelName);
+    }
+  );
+  var isEditorPanelOpened = (0, import_data6.createRegistrySelector)(
+    (select3) => (state, panelName) => {
+      (0, import_deprecated2.default)(`select( 'core/edit-post' ).isEditorPanelOpened`, {
+        since: "6.5",
+        alternative: `select( 'core/editor' ).isEditorPanelOpened`
+      });
+      return select3(import_editor5.store).isEditorPanelOpened(panelName);
+    }
+  );
+  var isModalActive = (0, import_data6.createRegistrySelector)(
+    (select3) => (state, modalName) => {
+      (0, import_deprecated2.default)(`select( 'core/edit-post' ).isModalActive`, {
+        since: "6.3",
+        alternative: `select( 'core/interface' ).isModalActive`
+      });
+      return !!select3(interfaceStore2).isModalActive(modalName);
+    }
+  );
+  var isFeatureActive = (0, import_data6.createRegistrySelector)(
+    (select3) => (state, feature) => {
+      return !!select3(import_preferences3.store).get("core/edit-post", feature);
+    }
+  );
+  var isPluginItemPinned = (0, import_data6.createRegistrySelector)(
+    (select3) => (state, pluginName) => {
+      return select3(interfaceStore2).isItemPinned("core", pluginName);
+    }
+  );
+  var getActiveMetaBoxLocations = (0, import_data6.createSelector)(
+    (state) => {
+      return Object.keys(state.metaBoxes.locations).filter(
+        (location) => isMetaBoxLocationActive(state, location)
+      );
     },
-    overlayClassName: "reusable-blocks-menu-items__convert-modal"
-  }, (0,external_React_namespaceObject.createElement)("form", {
-    onSubmit: event => {
-      event.preventDefault();
-      setIsModalOpen(false);
-      editPost({
-        title,
-        meta: {
-          wp_pattern_sync_status: syncType
-        }
+    (state) => [state.metaBoxes.locations]
+  );
+  var isMetaBoxLocationVisible = (0, import_data6.createRegistrySelector)(
+    (select3) => (state, location) => {
+      return isMetaBoxLocationActive(state, location) && getMetaBoxesPerLocation(state, location)?.some(({ id }) => {
+        return select3(import_editor5.store).isEditorPanelEnabled(
+          `meta-box-${id}`
+        );
       });
     }
-  }, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.__experimentalVStack, {
-    spacing: "5"
-  }, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.TextControl, {
-    label: (0,external_wp_i18n_namespaceObject.__)('Name'),
-    value: title,
-    onChange: setTitle,
-    placeholder: (0,external_wp_i18n_namespaceObject.__)('My pattern'),
-    className: "patterns-create-modal__name-input",
-    __nextHasNoMarginBottom: true,
-    __next40pxDefaultSize: true
-  }), (0,external_React_namespaceObject.createElement)(ReusableBlocksRenameHint, null), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.ToggleControl, {
-    label: (0,external_wp_i18n_namespaceObject._x)('Synced', 'Option that makes an individual pattern synchronized'),
-    help: (0,external_wp_i18n_namespaceObject.__)('Sync this pattern across multiple locations.'),
-    checked: !syncType,
-    onChange: () => {
-      setSyncType(!syncType ? 'unsynced' : undefined);
-    }
-  }), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.__experimentalHStack, {
-    justify: "right"
-  }, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-    variant: "primary",
-    type: "submit",
-    disabled: !title,
-    __experimentalIsFocusable: true
-  }, (0,external_wp_i18n_namespaceObject.__)('Create')))))));
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/browser-url/index.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-/**
- * Returns the Post's Edit URL.
- *
- * @param {number} postId Post ID.
- *
- * @return {string} Post edit URL.
- */
-function getPostEditURL(postId) {
-  return (0,external_wp_url_namespaceObject.addQueryArgs)('post.php', {
-    post: postId,
-    action: 'edit'
-  });
-}
-
-/**
- * Returns the Post's Trashed URL.
- *
- * @param {number} postId   Post ID.
- * @param {string} postType Post Type.
- *
- * @return {string} Post trashed URL.
- */
-function getPostTrashedURL(postId, postType) {
-  return (0,external_wp_url_namespaceObject.addQueryArgs)('edit.php', {
-    trashed: 1,
-    post_type: postType,
-    ids: postId
-  });
-}
-class BrowserURL extends external_wp_element_namespaceObject.Component {
-  constructor() {
-    super(...arguments);
-    this.state = {
-      historyId: null
-    };
+  );
+  function isMetaBoxLocationActive(state, location) {
+    const metaBoxes2 = getMetaBoxesPerLocation(state, location);
+    return !!metaBoxes2 && metaBoxes2.length !== 0;
   }
-  componentDidUpdate(prevProps) {
-    const {
+  function getMetaBoxesPerLocation(state, location) {
+    return state.metaBoxes.locations[location];
+  }
+  var getAllMetaBoxes = (0, import_data6.createSelector)(
+    (state) => {
+      return Object.values(state.metaBoxes.locations).flat();
+    },
+    (state) => [state.metaBoxes.locations]
+  );
+  function hasMetaBoxes(state) {
+    return getActiveMetaBoxLocations(state).length > 0;
+  }
+  function isSavingMetaBoxes2(state) {
+    return state.metaBoxes.isSaving;
+  }
+  var __experimentalGetPreviewDeviceType = (0, import_data6.createRegistrySelector)(
+    (select3) => () => {
+      (0, import_deprecated2.default)(
+        `select( 'core/edit-site' ).__experimentalGetPreviewDeviceType`,
+        {
+          since: "6.5",
+          version: "6.7",
+          alternative: `select( 'core/editor' ).getDeviceType`
+        }
+      );
+      return select3(import_editor5.store).getDeviceType();
+    }
+  );
+  var isInserterOpened = (0, import_data6.createRegistrySelector)((select3) => () => {
+    (0, import_deprecated2.default)(`select( 'core/edit-post' ).isInserterOpened`, {
+      since: "6.5",
+      alternative: `select( 'core/editor' ).isInserterOpened`
+    });
+    return select3(import_editor5.store).isInserterOpened();
+  });
+  var __experimentalGetInsertionPoint = (0, import_data6.createRegistrySelector)(
+    (select3) => () => {
+      (0, import_deprecated2.default)(
+        `select( 'core/edit-post' ).__experimentalGetInsertionPoint`,
+        {
+          since: "6.5",
+          version: "6.7"
+        }
+      );
+      return unlock2(select3(import_editor5.store)).getInserter();
+    }
+  );
+  var isListViewOpened = (0, import_data6.createRegistrySelector)((select3) => () => {
+    (0, import_deprecated2.default)(`select( 'core/edit-post' ).isListViewOpened`, {
+      since: "6.5",
+      alternative: `select( 'core/editor' ).isListViewOpened`
+    });
+    return select3(import_editor5.store).isListViewOpened();
+  });
+  var isEditingTemplate = (0, import_data6.createRegistrySelector)((select3) => () => {
+    (0, import_deprecated2.default)(`select( 'core/edit-post' ).isEditingTemplate`, {
+      since: "6.5",
+      alternative: `select( 'core/editor' ).getRenderingMode`
+    });
+    return select3(import_editor5.store).getCurrentPostType() === "wp_template";
+  });
+  function areMetaBoxesInitialized(state) {
+    return state.metaBoxes.initialized;
+  }
+  var getEditedPostTemplate = (0, import_data6.createRegistrySelector)(
+    (select3) => () => {
+      const { id: postId, type: postType } = select3(import_editor5.store).getCurrentPost();
+      const templateId = unlock2(select3(import_core_data4.store)).getTemplateId(
+        postType,
+        postId
+      );
+      if (!templateId) {
+        return void 0;
+      }
+      return select3(import_core_data4.store).getEditedEntityRecord(
+        "postType",
+        "wp_template",
+        templateId
+      );
+    }
+  );
+
+  // packages/edit-post/build-module/store/index.mjs
+  var store = (0, import_data7.createReduxStore)(STORE_NAME, {
+    reducer: reducer_default,
+    actions: actions_exports,
+    selectors: selectors_exports
+  });
+  (0, import_data7.register)(store);
+
+  // packages/edit-post/build-module/components/keyboard-shortcuts/index.mjs
+  function KeyboardShortcuts() {
+    const { toggleFullscreenMode: toggleFullscreenMode2 } = (0, import_data8.useDispatch)(store);
+    const { registerShortcut } = (0, import_data8.useDispatch)(import_keyboard_shortcuts.store);
+    (0, import_element19.useEffect)(() => {
+      registerShortcut({
+        name: "core/edit-post/toggle-fullscreen",
+        category: "global",
+        description: (0, import_i18n4.__)("Enable or disable fullscreen mode."),
+        keyCombination: {
+          modifier: "secondary",
+          character: "f"
+        }
+      });
+    }, []);
+    (0, import_keyboard_shortcuts.useShortcut)("core/edit-post/toggle-fullscreen", () => {
+      toggleFullscreenMode2();
+    });
+    return null;
+  }
+  var keyboard_shortcuts_default = KeyboardShortcuts;
+
+  // packages/edit-post/build-module/components/init-pattern-modal/index.mjs
+  var import_data9 = __toESM(require_data(), 1);
+  var import_i18n5 = __toESM(require_i18n(), 1);
+  var import_components3 = __toESM(require_components(), 1);
+  var import_element20 = __toESM(require_element(), 1);
+  var import_editor6 = __toESM(require_editor(), 1);
+  var import_jsx_runtime27 = __toESM(require_jsx_runtime(), 1);
+  function InitPatternModal() {
+    const { editPost } = (0, import_data9.useDispatch)(import_editor6.store);
+    const { isCleanNewPost } = (0, import_data9.useSelect)(import_editor6.store);
+    const [syncType, setSyncType] = (0, import_element20.useState)(void 0);
+    const [title, setTitle] = (0, import_element20.useState)("");
+    const [isModalOpen, setIsModalOpen] = (0, import_element20.useState)(() => isCleanNewPost());
+    if (!isModalOpen) {
+      return null;
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+      import_components3.Modal,
+      {
+        title: (0, import_i18n5.__)("Create pattern"),
+        onRequestClose: () => {
+          setIsModalOpen(false);
+        },
+        overlayClassName: "patterns-create-modal",
+        children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+          "form",
+          {
+            onSubmit: (event) => {
+              event.preventDefault();
+              setIsModalOpen(false);
+              editPost({
+                title,
+                meta: {
+                  wp_pattern_sync_status: syncType
+                }
+              });
+            },
+            children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Stack, { direction: "column", gap: "lg", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+                import_components3.TextControl,
+                {
+                  label: (0, import_i18n5.__)("Name"),
+                  value: title,
+                  onChange: setTitle,
+                  placeholder: (0, import_i18n5.__)("My pattern"),
+                  className: "patterns-create-modal__name-input"
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+                import_components3.ToggleControl,
+                {
+                  label: (0, import_i18n5._x)("Synced", "pattern (singular)"),
+                  help: (0, import_i18n5.__)(
+                    "Sync this pattern across multiple locations."
+                  ),
+                  checked: !syncType,
+                  onChange: () => {
+                    setSyncType(!syncType ? "unsynced" : void 0);
+                  }
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Stack, { justify: "end", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+                import_components3.Button,
+                {
+                  __next40pxDefaultSize: true,
+                  variant: "primary",
+                  type: "submit",
+                  disabled: !title,
+                  accessibleWhenDisabled: true,
+                  children: (0, import_i18n5.__)("Create")
+                }
+              ) })
+            ] })
+          }
+        )
+      }
+    );
+  }
+
+  // packages/edit-post/build-module/components/browser-url/index.mjs
+  var import_element22 = __toESM(require_element(), 1);
+  var import_data11 = __toESM(require_data(), 1);
+  var import_url3 = __toESM(require_url(), 1);
+  var import_editor8 = __toESM(require_editor(), 1);
+
+  // packages/edit-post/build-module/components/browser-url/use-classic-revision-redirect.mjs
+  var import_data10 = __toESM(require_data(), 1);
+  var import_core_data5 = __toESM(require_core_data(), 1);
+  var import_editor7 = __toESM(require_editor(), 1);
+  var import_element21 = __toESM(require_element(), 1);
+  var import_url2 = __toESM(require_url(), 1);
+  function useClassicRevisionRedirect() {
+    const registry = (0, import_data10.useRegistry)();
+    const { disableVisualRevisions, currentRevisionId, postType, postId } = (0, import_data10.useSelect)((select3) => {
+      const editor = select3(import_editor7.store);
+      return {
+        disableVisualRevisions: !!editor.getEditorSettings().disableVisualRevisions,
+        currentRevisionId: unlock2(editor).getCurrentRevisionId(),
+        postType: editor.getCurrentPostType(),
+        postId: editor.getCurrentPostId()
+      };
+    }, []);
+    const hasClassicRevisionScreen = ![
+      "wp_template",
+      "wp_template_part"
+    ].includes(postType);
+    (0, import_element21.useEffect)(() => {
+      if (!disableVisualRevisions || !hasClassicRevisionScreen || !currentRevisionId || !postType || !postId) {
+        return;
+      }
+      let cancelled = false;
+      registry.resolveSelect(import_core_data5.store).getRevision("postType", postType, postId, currentRevisionId, {
+        context: "edit",
+        _fields: "id"
+      }).then((revision) => {
+        if (cancelled || !revision) {
+          return;
+        }
+        const editor = registry.select(import_editor7.store);
+        const isStillSelected = !!editor.getEditorSettings().disableVisualRevisions && editor.getCurrentPostType() === postType && String(editor.getCurrentPostId()) === String(postId) && unlock2(editor).getCurrentRevisionId() === currentRevisionId;
+        if (!isStillSelected) {
+          return;
+        }
+        window.location.replace(
+          (0, import_url2.addQueryArgs)("revision.php", {
+            revision: currentRevisionId
+          })
+        );
+      });
+      return () => {
+        cancelled = true;
+      };
+    }, [
+      disableVisualRevisions,
+      hasClassicRevisionScreen,
+      currentRevisionId,
+      postType,
+      postId,
+      registry
+    ]);
+  }
+
+  // packages/edit-post/build-module/components/browser-url/index.mjs
+  var URL_WRITE_DEBOUNCE_MS = 300;
+  function getPostEditURL(postId, revisionId) {
+    const args = { post: postId, action: "edit" };
+    if (revisionId) {
+      args.revision = revisionId;
+    }
+    return (0, import_url3.addQueryArgs)("post.php", args);
+  }
+  function BrowserURL() {
+    useClassicRevisionRedirect();
+    const [initialRevisionId] = (0, import_element22.useState)(() => {
+      const revision = Number(
+        (0, import_url3.getQueryArg)(window.location.href, "revision")
+      );
+      return Number.isInteger(revision) && revision > 0 ? revision : null;
+    });
+    const hasHandledInitialRevisionRef = (0, import_element22.useRef)(false);
+    const { postId, postStatus, currentRevisionId } = (0, import_data11.useSelect)((select3) => {
+      const { getCurrentPost } = select3(import_editor8.store);
+      const { getCurrentRevisionId } = unlock2(select3(import_editor8.store));
+      const post = getCurrentPost();
+      let { id, status, type } = post;
+      const isTemplate = ["wp_template", "wp_template_part"].includes(
+        type
+      );
+      if (isTemplate) {
+        id = post.wp_id;
+      }
+      return {
+        postId: id,
+        postStatus: status,
+        // `post.php` rejects templates because `show_ui` is false. Adding
+        // their revision ID to this URL would create a dead link.
+        currentRevisionId: isTemplate ? null : getCurrentRevisionId()
+      };
+    }, []);
+    const { openRevision } = unlock2((0, import_data11.useDispatch)(import_editor8.store));
+    const lastURLWriteTimeRef = (0, import_element22.useRef)(null);
+    const lastPostIdRef = (0, import_element22.useRef)(null);
+    (0, import_element22.useEffect)(() => {
+      if (!postId) {
+        return;
+      }
+      if (initialRevisionId && !hasHandledInitialRevisionRef.current) {
+        hasHandledInitialRevisionRef.current = true;
+        openRevision(initialRevisionId);
+        return;
+      }
+      if (postStatus === "auto-draft") {
+        return;
+      }
+      const previousPostId = lastPostIdRef.current;
+      lastPostIdRef.current = postId;
+      const url = getPostEditURL(postId, currentRevisionId);
+      const write = () => {
+        lastURLWriteTimeRef.current = Date.now();
+        try {
+          window.history.replaceState(
+            { id: postId },
+            "Post " + postId,
+            url
+          );
+        } catch {
+        }
+      };
+      if (previousPostId !== null && previousPostId !== postId) {
+        write();
+        return;
+      }
+      if (lastURLWriteTimeRef.current === null) {
+        write();
+        return;
+      }
+      if (Date.now() - lastURLWriteTimeRef.current >= URL_WRITE_DEBOUNCE_MS) {
+        write();
+        return;
+      }
+      const timeoutId = setTimeout(write, URL_WRITE_DEBOUNCE_MS);
+      return () => clearTimeout(timeoutId);
+    }, [
       postId,
       postStatus,
-      postType,
-      isSavingPost,
-      hasHistory
-    } = this.props;
-    const {
-      historyId
-    } = this.state;
-
-    // Posts are still dirty while saving so wait for saving to finish
-    // to avoid the unsaved changes warning when trashing posts.
-    if (postStatus === 'trash' && !isSavingPost) {
-      this.setTrashURL(postId, postType);
-      return;
-    }
-    if ((postId !== prevProps.postId || postId !== historyId) && postStatus !== 'auto-draft' && postId && !hasHistory) {
-      this.setBrowserURL(postId);
-    }
-  }
-
-  /**
-   * Navigates the browser to the post trashed URL to show a notice about the trashed post.
-   *
-   * @param {number} postId   Post ID.
-   * @param {string} postType Post Type.
-   */
-  setTrashURL(postId, postType) {
-    window.location.href = getPostTrashedURL(postId, postType);
-  }
-
-  /**
-   * Replaces the browser URL with a post editor link for the given post ID.
-   *
-   * Note it is important that, since this function may be called when the
-   * editor first loads, the result generated `getPostEditURL` matches that
-   * produced by the server. Otherwise, the URL will change unexpectedly.
-   *
-   * @param {number} postId Post ID for which to generate post editor URL.
-   */
-  setBrowserURL(postId) {
-    window.history.replaceState({
-      id: postId
-    }, 'Post ' + postId, getPostEditURL(postId));
-    this.setState(() => ({
-      historyId: postId
-    }));
-  }
-  render() {
+      currentRevisionId,
+      initialRevisionId,
+      openRevision
+    ]);
     return null;
   }
-}
-/* harmony default export */ const browser_url = ((0,external_wp_data_namespaceObject.withSelect)(select => {
-  const {
-    getCurrentPost,
-    isSavingPost
-  } = select(external_wp_editor_namespaceObject.store);
-  const post = getCurrentPost();
-  let {
-    id,
-    status,
-    type
-  } = post;
-  const isTemplate = ['wp_template', 'wp_template_part'].includes(type);
-  if (isTemplate) {
-    id = post.wp_id;
-  }
-  return {
-    postId: id,
-    postStatus: status,
-    postType: type,
-    isSavingPost: isSavingPost()
-  };
-})(BrowserURL));
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/next.js
-
-/**
- * WordPress dependencies
- */
-
-const next = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M6.6 6L5.4 7l4.5 5-4.5 5 1.1 1 5.5-6-5.4-6zm6 0l-1.1 1 4.5 5-4.5 5 1.1 1 5.5-6-5.5-6z"
-}));
-/* harmony default export */ const library_next = (next);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/previous.js
-
-/**
- * WordPress dependencies
- */
-
-const previous = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M11.6 7l-1.1-1L5 12l5.5 6 1.1-1L7 12l4.6-5zm6 0l-1.1-1-5.5 6 5.5 6 1.1-1-4.6-5 4.6-5z"
-}));
-/* harmony default export */ const library_previous = (previous);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/wordpress.js
-
-/**
- * WordPress dependencies
- */
-
-const wordpress = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "-2 -2 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M20 10c0-5.51-4.49-10-10-10C4.48 0 0 4.49 0 10c0 5.52 4.48 10 10 10 5.51 0 10-4.48 10-10zM7.78 15.37L4.37 6.22c.55-.02 1.17-.08 1.17-.08.5-.06.44-1.13-.06-1.11 0 0-1.45.11-2.37.11-.18 0-.37 0-.58-.01C4.12 2.69 6.87 1.11 10 1.11c2.33 0 4.45.87 6.05 2.34-.68-.11-1.65.39-1.65 1.58 0 .74.45 1.36.9 2.1.35.61.55 1.36.55 2.46 0 1.49-1.4 5-1.4 5l-3.03-8.37c.54-.02.82-.17.82-.17.5-.05.44-1.25-.06-1.22 0 0-1.44.12-2.38.12-.87 0-2.33-.12-2.33-.12-.5-.03-.56 1.2-.06 1.22l.92.08 1.26 3.41zM17.41 10c.24-.64.74-1.87.43-4.25.7 1.29 1.05 2.71 1.05 4.25 0 3.29-1.73 6.24-4.4 7.78.97-2.59 1.94-5.2 2.92-7.78zM6.1 18.09C3.12 16.65 1.11 13.53 1.11 10c0-1.3.23-2.48.72-3.59C3.25 10.3 4.67 14.2 6.1 18.09zm4.03-6.63l2.58 6.98c-.86.29-1.76.45-2.71.45-.79 0-1.57-.11-2.29-.33.81-2.38 1.62-4.74 2.42-7.1z"
-}));
-/* harmony default export */ const library_wordpress = (wordpress);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/header/fullscreen-mode-close/index.js
-
-/**
- * External dependencies
- */
-
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-function FullscreenModeClose({
-  showTooltip,
-  icon,
-  href,
-  initialPost
-}) {
-  var _postType$labels$view;
-  const {
-    isActive,
-    isRequestingSiteIcon,
-    postType,
-    siteIconUrl
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      getCurrentPostType
-    } = select(external_wp_editor_namespaceObject.store);
-    const {
-      isFeatureActive
-    } = select(store_store);
-    const {
-      getEntityRecord,
-      getPostType,
-      isResolving
-    } = select(external_wp_coreData_namespaceObject.store);
-    const siteData = getEntityRecord('root', '__unstableBase', undefined) || {};
-    const _postType = initialPost?.type || getCurrentPostType();
-    return {
-      isActive: isFeatureActive('fullscreenMode'),
-      isRequestingSiteIcon: isResolving('getEntityRecord', ['root', '__unstableBase', undefined]),
-      postType: getPostType(_postType),
-      siteIconUrl: siteData.site_icon_url
-    };
-  }, []);
-  const disableMotion = (0,external_wp_compose_namespaceObject.useReducedMotion)();
-  if (!isActive || !postType) {
-    return null;
-  }
-  let buttonIcon = (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Icon, {
-    size: "36px",
-    icon: library_wordpress
-  });
-  const effect = {
-    expand: {
-      scale: 1.25,
-      transition: {
-        type: 'tween',
-        duration: '0.3'
-      }
-    }
-  };
-  if (siteIconUrl) {
-    buttonIcon = (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.__unstableMotion.img, {
-      variants: !disableMotion && effect,
-      alt: (0,external_wp_i18n_namespaceObject.__)('Site Icon'),
-      className: "edit-post-fullscreen-mode-close_site-icon",
-      src: siteIconUrl
-    });
-  }
-  if (isRequestingSiteIcon) {
-    buttonIcon = null;
-  }
-
-  // Override default icon if custom icon is provided via props.
-  if (icon) {
-    buttonIcon = (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Icon, {
-      size: "36px",
-      icon: icon
-    });
-  }
-  const classes = classnames_default()({
-    'edit-post-fullscreen-mode-close': true,
-    'has-icon': siteIconUrl
-  });
-  const buttonHref = href !== null && href !== void 0 ? href : (0,external_wp_url_namespaceObject.addQueryArgs)('edit.php', {
-    post_type: postType.slug
-  });
-  const buttonLabel = (_postType$labels$view = postType?.labels?.view_items) !== null && _postType$labels$view !== void 0 ? _postType$labels$view : (0,external_wp_i18n_namespaceObject.__)('Back');
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.__unstableMotion.div, {
-    whileHover: "expand"
-  }, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-    className: classes,
-    href: buttonHref,
-    label: buttonLabel,
-    showTooltip: showTooltip
-  }, buttonIcon));
-}
-/* harmony default export */ const fullscreen_mode_close = (FullscreenModeClose);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/header/mode-switcher/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-/**
- * Set of available mode options.
- *
- * @type {Array}
- */
-const MODES = [{
-  value: 'visual',
-  label: (0,external_wp_i18n_namespaceObject.__)('Visual editor')
-}, {
-  value: 'text',
-  label: (0,external_wp_i18n_namespaceObject.__)('Code editor')
-}];
-function ModeSwitcher() {
-  const {
-    shortcut,
-    isRichEditingEnabled,
-    isCodeEditingEnabled,
-    mode
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => ({
-    shortcut: select(external_wp_keyboardShortcuts_namespaceObject.store).getShortcutRepresentation('core/edit-post/toggle-mode'),
-    isRichEditingEnabled: select(external_wp_editor_namespaceObject.store).getEditorSettings().richEditingEnabled,
-    isCodeEditingEnabled: select(external_wp_editor_namespaceObject.store).getEditorSettings().codeEditingEnabled,
-    mode: select(store_store).getEditorMode()
-  }), []);
-  const {
-    switchEditorMode
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store_store);
-  let selectedMode = mode;
-  if (!isRichEditingEnabled && mode === 'visual') {
-    selectedMode = 'text';
-  }
-  if (!isCodeEditingEnabled && mode === 'text') {
-    selectedMode = 'visual';
-  }
-  const choices = MODES.map(choice => {
-    if (!isCodeEditingEnabled && choice.value === 'text') {
-      choice = {
-        ...choice,
-        disabled: true
-      };
-    }
-    if (!isRichEditingEnabled && choice.value === 'visual') {
-      choice = {
-        ...choice,
-        disabled: true,
-        info: (0,external_wp_i18n_namespaceObject.__)('You can enable the visual editor in your profile settings.')
-      };
-    }
-    if (choice.value !== selectedMode && !choice.disabled) {
-      return {
-        ...choice,
-        shortcut
-      };
-    }
-    return choice;
-  });
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.MenuGroup, {
-    label: (0,external_wp_i18n_namespaceObject.__)('Editor')
-  }, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.MenuItemsChoice, {
-    choices: choices,
-    value: selectedMode,
-    onSelect: switchEditorMode
-  }));
-}
-/* harmony default export */ const mode_switcher = (ModeSwitcher);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/header/preferences-menu-item/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-function PreferencesMenuItem() {
-  const {
-    openModal
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store);
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.MenuItem, {
-    onClick: () => {
-      openModal(PREFERENCES_MODAL_NAME);
-    }
-  }, (0,external_wp_i18n_namespaceObject.__)('Preferences'));
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/header/writing-menu/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-function WritingMenu() {
-  const {
-    set: setPreference
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_preferences_namespaceObject.store);
-  const {
-    toggleDistractionFree
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store_store);
-  const turnOffDistractionFree = () => {
-    setPreference('core', 'distractionFree', false);
-  };
-  const isLargeViewport = (0,external_wp_compose_namespaceObject.useViewportMatch)('medium');
-  if (!isLargeViewport) {
-    return null;
-  }
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.MenuGroup, {
-    label: (0,external_wp_i18n_namespaceObject._x)('View', 'noun')
-  }, (0,external_React_namespaceObject.createElement)(external_wp_preferences_namespaceObject.PreferenceToggleMenuItem, {
-    scope: "core",
-    name: "fixedToolbar",
-    onToggle: turnOffDistractionFree,
-    label: (0,external_wp_i18n_namespaceObject.__)('Top toolbar'),
-    info: (0,external_wp_i18n_namespaceObject.__)('Access all block and document tools in a single place'),
-    messageActivated: (0,external_wp_i18n_namespaceObject.__)('Top toolbar activated'),
-    messageDeactivated: (0,external_wp_i18n_namespaceObject.__)('Top toolbar deactivated')
-  }), (0,external_React_namespaceObject.createElement)(external_wp_preferences_namespaceObject.PreferenceToggleMenuItem, {
-    scope: "core",
-    name: "distractionFree",
-    handleToggling: false,
-    onToggle: toggleDistractionFree,
-    label: (0,external_wp_i18n_namespaceObject.__)('Distraction free'),
-    info: (0,external_wp_i18n_namespaceObject.__)('Write with calmness'),
-    messageActivated: (0,external_wp_i18n_namespaceObject.__)('Distraction free mode activated'),
-    messageDeactivated: (0,external_wp_i18n_namespaceObject.__)('Distraction free mode deactivated'),
-    shortcut: external_wp_keycodes_namespaceObject.displayShortcut.primaryShift('\\')
-  }), (0,external_React_namespaceObject.createElement)(external_wp_preferences_namespaceObject.PreferenceToggleMenuItem, {
-    scope: "core",
-    name: "focusMode",
-    label: (0,external_wp_i18n_namespaceObject.__)('Spotlight mode'),
-    info: (0,external_wp_i18n_namespaceObject.__)('Focus on one block at a time'),
-    messageActivated: (0,external_wp_i18n_namespaceObject.__)('Spotlight mode activated'),
-    messageDeactivated: (0,external_wp_i18n_namespaceObject.__)('Spotlight mode deactivated')
-  }), (0,external_React_namespaceObject.createElement)(external_wp_preferences_namespaceObject.PreferenceToggleMenuItem, {
-    scope: "core/edit-post",
-    name: "fullscreenMode",
-    label: (0,external_wp_i18n_namespaceObject.__)('Fullscreen mode'),
-    info: (0,external_wp_i18n_namespaceObject.__)('Show and hide the admin user interface'),
-    messageActivated: (0,external_wp_i18n_namespaceObject.__)('Fullscreen mode activated'),
-    messageDeactivated: (0,external_wp_i18n_namespaceObject.__)('Fullscreen mode deactivated'),
-    shortcut: external_wp_keycodes_namespaceObject.displayShortcut.secondary('f')
-  }));
-}
-/* harmony default export */ const writing_menu = (WritingMenu);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/header/more-menu/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-const MoreMenu = ({
-  showIconLabels
-}) => {
-  const isLargeViewport = (0,external_wp_compose_namespaceObject.useViewportMatch)('large');
-  return (0,external_React_namespaceObject.createElement)(MoreMenuDropdown, {
-    toggleProps: {
-      showTooltip: !showIconLabels,
-      ...(showIconLabels && {
-        variant: 'tertiary'
-      }),
-      size: 'compact'
-    }
-  }, ({
-    onClose
-  }) => (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, showIconLabels && !isLargeViewport && (0,external_React_namespaceObject.createElement)(pinned_items.Slot, {
-    className: showIconLabels && 'show-icon-labels',
-    scope: "core/edit-post"
-  }), (0,external_React_namespaceObject.createElement)(writing_menu, null), (0,external_React_namespaceObject.createElement)(mode_switcher, null), (0,external_React_namespaceObject.createElement)(action_item.Slot, {
-    name: "core/edit-post/plugin-more-menu",
-    label: (0,external_wp_i18n_namespaceObject.__)('Plugins'),
-    as: external_wp_components_namespaceObject.MenuGroup,
-    fillProps: {
-      onClick: onClose
-    }
-  }), (0,external_React_namespaceObject.createElement)(tools_more_menu_group.Slot, {
-    fillProps: {
-      onClose
-    }
-  }), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.MenuGroup, null, (0,external_React_namespaceObject.createElement)(PreferencesMenuItem, null))));
-};
-/* harmony default export */ const more_menu = (MoreMenu);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/header/post-publish-button-or-toggle.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-/**
- * Internal dependencies
- */
-
-function PostPublishButtonOrToggle({
-  forceIsDirty,
-  hasPublishAction,
-  isBeingScheduled,
-  isPending,
-  isPublished,
-  isPublishSidebarEnabled,
-  isPublishSidebarOpened,
-  isScheduled,
-  togglePublishSidebar,
-  setEntitiesSavedStatesCallback
-}) {
-  const IS_TOGGLE = 'toggle';
-  const IS_BUTTON = 'button';
-  const isSmallerThanMediumViewport = (0,external_wp_compose_namespaceObject.useViewportMatch)('medium', '<');
-  let component;
-
-  /**
-   * Conditions to show a BUTTON (publish directly) or a TOGGLE (open publish sidebar):
-   *
-   * 1) We want to show a BUTTON when the post status is at the _final stage_
-   * for a particular role (see https://wordpress.org/documentation/article/post-status/):
-   *
-   * - is published
-   * - is scheduled to be published
-   * - is pending and can't be published (but only for viewports >= medium).
-   * 	 Originally, we considered showing a button for pending posts that couldn't be published
-   * 	 (for example, for an author with the contributor role). Some languages can have
-   * 	 long translations for "Submit for review", so given the lack of UI real estate available
-   * 	 we decided to take into account the viewport in that case.
-   *  	 See: https://github.com/WordPress/gutenberg/issues/10475
-   *
-   * 2) Then, in small viewports, we'll show a TOGGLE.
-   *
-   * 3) Finally, we'll use the publish sidebar status to decide:
-   *
-   * - if it is enabled, we show a TOGGLE
-   * - if it is disabled, we show a BUTTON
-   */
-  if (isPublished || isScheduled && isBeingScheduled || isPending && !hasPublishAction && !isSmallerThanMediumViewport) {
-    component = IS_BUTTON;
-  } else if (isSmallerThanMediumViewport) {
-    component = IS_TOGGLE;
-  } else if (isPublishSidebarEnabled) {
-    component = IS_TOGGLE;
-  } else {
-    component = IS_BUTTON;
-  }
-  return (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostPublishButton, {
-    forceIsDirty: forceIsDirty,
-    isOpen: isPublishSidebarOpened,
-    isToggle: component === IS_TOGGLE,
-    onToggle: togglePublishSidebar,
-    setEntitiesSavedStatesCallback: setEntitiesSavedStatesCallback
-  });
-}
-/* harmony default export */ const post_publish_button_or_toggle = ((0,external_wp_compose_namespaceObject.compose)((0,external_wp_data_namespaceObject.withSelect)(select => {
-  var _select$getCurrentPos;
-  return {
-    hasPublishAction: (_select$getCurrentPos = select(external_wp_editor_namespaceObject.store).getCurrentPost()?._links?.['wp:action-publish']) !== null && _select$getCurrentPos !== void 0 ? _select$getCurrentPos : false,
-    isBeingScheduled: select(external_wp_editor_namespaceObject.store).isEditedPostBeingScheduled(),
-    isPending: select(external_wp_editor_namespaceObject.store).isCurrentPostPending(),
-    isPublished: select(external_wp_editor_namespaceObject.store).isCurrentPostPublished(),
-    isPublishSidebarEnabled: select(external_wp_editor_namespaceObject.store).isPublishSidebarEnabled(),
-    isPublishSidebarOpened: select(store_store).isPublishSidebarOpened(),
-    isScheduled: select(external_wp_editor_namespaceObject.store).isCurrentPostScheduled()
-  };
-}), (0,external_wp_data_namespaceObject.withDispatch)(dispatch => {
-  const {
-    togglePublishSidebar
-  } = dispatch(store_store);
-  return {
-    togglePublishSidebar
-  };
-}))(PostPublishButtonOrToggle));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/header/main-dashboard-button/index.js
-
-/**
- * WordPress dependencies
- */
-
-const slotName = '__experimentalMainDashboardButton';
-const {
-  Fill,
-  Slot: MainDashboardButtonSlot
-} = (0,external_wp_components_namespaceObject.createSlotFill)(slotName);
-const MainDashboardButton = Fill;
-const main_dashboard_button_Slot = ({
-  children
-}) => {
-  const fills = (0,external_wp_components_namespaceObject.__experimentalUseSlotFills)(slotName);
-  const hasFills = Boolean(fills && fills.length);
-  if (!hasFills) {
-    return children;
-  }
-  return (0,external_React_namespaceObject.createElement)(MainDashboardButtonSlot, {
-    bubblesVirtually: true
-  });
-};
-MainDashboardButton.Slot = main_dashboard_button_Slot;
-/* harmony default export */ const main_dashboard_button = (MainDashboardButton);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/header/index.js
-
-/**
- * External dependencies
- */
-
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-
-
-const {
-  DocumentTools,
-  PostViewLink,
-  PreviewDropdown
-} = unlock(external_wp_editor_namespaceObject.privateApis);
-const slideY = {
-  hidden: {
-    y: '-50px'
-  },
-  distractionFreeInactive: {
-    y: 0
-  },
-  hover: {
-    y: 0,
-    transition: {
-      type: 'tween',
-      delay: 0.2
+  // packages/edit-post/build-module/components/meta-boxes/index.mjs
+  var import_data14 = __toESM(require_data(), 1);
+
+  // packages/edit-post/build-module/components/meta-boxes/meta-boxes-area/index.mjs
+  var import_element23 = __toESM(require_element(), 1);
+  var import_components4 = __toESM(require_components(), 1);
+  var import_data12 = __toESM(require_data(), 1);
+  var import_block_editor = __toESM(require_block_editor(), 1);
+  var import_jsx_runtime28 = __toESM(require_jsx_runtime(), 1);
+  var { useNativeUndo } = unlock2(import_block_editor.privateApis);
+  function move(parent, node) {
+    if (parent.moveBefore && parent.isConnected && node.isConnected) {
+      parent.moveBefore(node, null);
+    } else {
+      parent.appendChild(node);
     }
   }
-};
-const slideX = {
-  hidden: {
-    x: '-100%'
-  },
-  distractionFreeInactive: {
-    x: 0
-  },
-  hover: {
-    x: 0,
-    transition: {
-      type: 'tween',
-      delay: 0.2
-    }
-  }
-};
-function Header({
-  setEntitiesSavedStatesCallback,
-  initialPost
-}) {
-  const isWideViewport = (0,external_wp_compose_namespaceObject.useViewportMatch)('large');
-  const isLargeViewport = (0,external_wp_compose_namespaceObject.useViewportMatch)('medium');
-  const blockToolbarRef = (0,external_wp_element_namespaceObject.useRef)();
-  const {
-    isTextEditor,
-    blockSelectionStart,
-    hasActiveMetaboxes,
-    hasFixedToolbar,
-    isPublishSidebarOpened,
-    showIconLabels,
-    hasHistory
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      get: getPreference
-    } = select(external_wp_preferences_namespaceObject.store);
-    const {
-      getEditorMode
-    } = select(store_store);
-    return {
-      isTextEditor: getEditorMode() === 'text',
-      blockSelectionStart: select(external_wp_blockEditor_namespaceObject.store).getBlockSelectionStart(),
-      hasActiveMetaboxes: select(store_store).hasMetaBoxes(),
-      hasHistory: !!select(external_wp_editor_namespaceObject.store).getEditorSettings().onNavigateToPreviousEntityRecord,
-      isPublishSidebarOpened: select(store_store).isPublishSidebarOpened(),
-      hasFixedToolbar: getPreference('core', 'fixedToolbar'),
-      showIconLabels: getPreference('core', 'showIconLabels')
-    };
-  }, []);
-  const [isBlockToolsCollapsed, setIsBlockToolsCollapsed] = (0,external_wp_element_namespaceObject.useState)(true);
-  const hasBlockSelection = !!blockSelectionStart;
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    // If we have a new block selection, show the block tools
-    if (blockSelectionStart) {
-      setIsBlockToolsCollapsed(false);
-    }
-  }, [blockSelectionStart]);
-  return (0,external_React_namespaceObject.createElement)("div", {
-    className: "edit-post-header"
-  }, (0,external_React_namespaceObject.createElement)(main_dashboard_button.Slot, null, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.__unstableMotion.div, {
-    variants: slideX,
-    transition: {
-      type: 'tween',
-      delay: 0.8
-    }
-  }, (0,external_React_namespaceObject.createElement)(fullscreen_mode_close, {
-    showTooltip: true,
-    initialPost: initialPost
-  }))), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.__unstableMotion.div, {
-    variants: slideY,
-    transition: {
-      type: 'tween',
-      delay: 0.8
-    },
-    className: "edit-post-header__toolbar"
-  }, (0,external_React_namespaceObject.createElement)(DocumentTools, {
-    disableBlockTools: isTextEditor
-  }), hasFixedToolbar && isLargeViewport && (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)("div", {
-    className: classnames_default()('selected-block-tools-wrapper', {
-      'is-collapsed': isBlockToolsCollapsed || !hasBlockSelection
-    })
-  }, (0,external_React_namespaceObject.createElement)(external_wp_blockEditor_namespaceObject.BlockToolbar, {
-    hideDragHandle: true
-  })), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Popover.Slot, {
-    ref: blockToolbarRef,
-    name: "block-toolbar"
-  }), hasBlockSelection && (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-    className: "edit-post-header__block-tools-toggle",
-    icon: isBlockToolsCollapsed ? library_next : library_previous,
-    onClick: () => {
-      setIsBlockToolsCollapsed(collapsed => !collapsed);
-    },
-    label: isBlockToolsCollapsed ? (0,external_wp_i18n_namespaceObject.__)('Show block tools') : (0,external_wp_i18n_namespaceObject.__)('Hide block tools')
-  })), (0,external_React_namespaceObject.createElement)("div", {
-    className: classnames_default()('edit-post-header__center', {
-      'is-collapsed': hasHistory && hasBlockSelection && !isBlockToolsCollapsed && hasFixedToolbar && isLargeViewport
-    })
-  }, hasHistory && (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.DocumentBar, null))), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.__unstableMotion.div, {
-    variants: slideY,
-    transition: {
-      type: 'tween',
-      delay: 0.8
-    },
-    className: "edit-post-header__settings"
-  }, !isPublishSidebarOpened &&
-  // This button isn't completely hidden by the publish sidebar.
-  // We can't hide the whole toolbar when the publish sidebar is open because
-  // we want to prevent mounting/unmounting the PostPublishButtonOrToggle DOM node.
-  // We track that DOM node to return focus to the PostPublishButtonOrToggle
-  // when the publish sidebar has been closed.
-  (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostSavedState, {
-    forceIsDirty: hasActiveMetaboxes
-  }), (0,external_React_namespaceObject.createElement)(PreviewDropdown, {
-    forceIsAutosaveable: hasActiveMetaboxes
-  }), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostPreviewButton, {
-    className: "edit-post-header__post-preview-button",
-    forceIsAutosaveable: hasActiveMetaboxes
-  }), (0,external_React_namespaceObject.createElement)(PostViewLink, null), (0,external_React_namespaceObject.createElement)(post_publish_button_or_toggle, {
-    forceIsDirty: hasActiveMetaboxes,
-    setEntitiesSavedStatesCallback: setEntitiesSavedStatesCallback
-  }), (isWideViewport || !showIconLabels) && (0,external_React_namespaceObject.createElement)(pinned_items.Slot, {
-    scope: "core/edit-post"
-  }), (0,external_React_namespaceObject.createElement)(more_menu, {
-    showIconLabels: showIconLabels
-  })));
-}
-/* harmony default export */ const header = (Header);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/drawer-left.js
-
-/**
- * WordPress dependencies
- */
-
-const drawerLeft = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  width: "24",
-  height: "24",
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  fillRule: "evenodd",
-  clipRule: "evenodd",
-  d: "M18 4H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM8.5 18.5H6c-.3 0-.5-.2-.5-.5V6c0-.3.2-.5.5-.5h2.5v13zm10-.5c0 .3-.2.5-.5.5h-8v-13h8c.3 0 .5.2.5.5v12z"
-}));
-/* harmony default export */ const drawer_left = (drawerLeft);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/drawer-right.js
-
-/**
- * WordPress dependencies
- */
-
-const drawerRight = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  width: "24",
-  height: "24",
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  fillRule: "evenodd",
-  clipRule: "evenodd",
-  d: "M18 4H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-4 14.5H6c-.3 0-.5-.2-.5-.5V6c0-.3.2-.5.5-.5h8v13zm4.5-.5c0 .3-.2.5-.5.5h-2.5v-13H18c.3 0 .5.2.5.5v12z"
-}));
-/* harmony default export */ const drawer_right = (drawerRight);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/settings-header/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-const {
-  Tabs
-} = unlock(external_wp_components_namespaceObject.privateApis);
-const SettingsHeader = (_, ref) => {
-  const {
-    documentLabel
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      getPostTypeLabel
-    } = select(external_wp_editor_namespaceObject.store);
-    return {
-      // translators: Default label for the Document sidebar tab, not selected.
-      documentLabel: getPostTypeLabel() || (0,external_wp_i18n_namespaceObject._x)('Document', 'noun')
-    };
-  }, []);
-  return (0,external_React_namespaceObject.createElement)(Tabs.TabList, {
-    ref: ref
-  }, (0,external_React_namespaceObject.createElement)(Tabs.Tab, {
-    tabId: sidebars.document
-    // Used for focus management in the SettingsSidebar component.
-    ,
-    "data-tab-id": sidebars.document
-  }, documentLabel), (0,external_React_namespaceObject.createElement)(Tabs.Tab, {
-    tabId: sidebars.block
-    // Used for focus management in the SettingsSidebar component.
-    ,
-    "data-tab-id": sidebars.block
-  }, (0,external_wp_i18n_namespaceObject.__)('Block')));
-};
-/* harmony default export */ const settings_header = ((0,external_wp_element_namespaceObject.forwardRef)(SettingsHeader));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/post-visibility/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-const {
-  PostPanelRow
-} = unlock(external_wp_editor_namespaceObject.privateApis);
-function PostVisibility() {
-  // Use internal state instead of a ref to make sure that the component
-  // re-renders when the popover's anchor updates.
-  const [popoverAnchor, setPopoverAnchor] = (0,external_wp_element_namespaceObject.useState)(null);
-  // Memoize popoverProps to avoid returning a new object every time.
-  const popoverProps = (0,external_wp_element_namespaceObject.useMemo)(() => ({
-    // Anchor the popover to the middle of the entire row so that it doesn't
-    // move around when the label changes.
-    anchor: popoverAnchor,
-    placement: 'bottom-end'
-  }), [popoverAnchor]);
-  return (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostVisibilityCheck, {
-    render: ({
-      canEdit
-    }) => (0,external_React_namespaceObject.createElement)(PostPanelRow, {
-      label: (0,external_wp_i18n_namespaceObject.__)('Visibility'),
-      ref: setPopoverAnchor
-    }, !canEdit && (0,external_React_namespaceObject.createElement)("span", null, (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostVisibilityLabel, null)), canEdit && (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Dropdown, {
-      contentClassName: "edit-post-post-visibility__dialog",
-      popoverProps: popoverProps,
-      focusOnMount: true,
-      renderToggle: ({
-        isOpen,
-        onToggle
-      }) => (0,external_React_namespaceObject.createElement)(PostVisibilityToggle, {
-        isOpen: isOpen,
-        onClick: onToggle
-      }),
-      renderContent: ({
-        onClose
-      }) => (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostVisibility, {
-        onClose: onClose
-      })
-    }))
-  });
-}
-function PostVisibilityToggle({
-  isOpen,
-  onClick
-}) {
-  const label = (0,external_wp_editor_namespaceObject.usePostVisibilityLabel)();
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-    __next40pxDefaultSize: true,
-    className: "edit-post-post-visibility__toggle",
-    variant: "tertiary",
-    "aria-expanded": isOpen
-    // translators: %s: Current post visibility.
-    ,
-    "aria-label": (0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('Select visibility: %s'), label),
-    onClick: onClick
-  }, label);
-}
-/* harmony default export */ const post_visibility = (PostVisibility);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/post-trash/index.js
-
-/**
- * WordPress dependencies
- */
-
-function PostTrash() {
-  return (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostTrashCheck, null, (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostTrash, null));
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/post-sticky/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-/**
- * Internal dependencies
- */
-
-const {
-  PostPanelRow: post_sticky_PostPanelRow
-} = unlock(external_wp_editor_namespaceObject.privateApis);
-function PostSticky() {
-  return (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostStickyCheck, null, (0,external_React_namespaceObject.createElement)(post_sticky_PostPanelRow, null, (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostSticky, null)));
-}
-/* harmony default export */ const post_sticky = (PostSticky);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/post-slug/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-function PostSlug() {
-  return (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostSlugCheck, null, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.PanelRow, {
-    className: "edit-post-post-slug"
-  }, (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostSlug, null)));
-}
-/* harmony default export */ const post_slug = (PostSlug);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/post-format/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-function PostFormat() {
-  return (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostFormatCheck, null, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.PanelRow, {
-    className: "edit-post-post-format"
-  }, (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostFormat, null)));
-}
-/* harmony default export */ const post_format = (PostFormat);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/post-pending-status/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-/**
- * Internal dependencies
- */
-
-const {
-  PostPanelRow: post_pending_status_PostPanelRow
-} = unlock(external_wp_editor_namespaceObject.privateApis);
-function PostPendingStatus() {
-  return (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostPendingStatusCheck, null, (0,external_React_namespaceObject.createElement)(post_pending_status_PostPanelRow, null, (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostPendingStatus, null)));
-}
-/* harmony default export */ const post_pending_status = (PostPendingStatus);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/plugin-post-status-info/index.js
-
-/**
- * Defines as extensibility slot for the Summary panel.
- */
-
-/**
- * WordPress dependencies
- */
-
-const {
-  Fill: plugin_post_status_info_Fill,
-  Slot: plugin_post_status_info_Slot
-} = (0,external_wp_components_namespaceObject.createSlotFill)('PluginPostStatusInfo');
-
-/**
- * Renders a row in the Summary panel of the Document sidebar.
- * It should be noted that this is named and implemented around the function it serves
- * and not its location, which may change in future iterations.
- *
- * @param {Object}  props             Component properties.
- * @param {string}  [props.className] An optional class name added to the row.
- * @param {Element} props.children    Children to be rendered.
- *
- * @example
- * ```js
- * // Using ES5 syntax
- * var __ = wp.i18n.__;
- * var PluginPostStatusInfo = wp.editPost.PluginPostStatusInfo;
- *
- * function MyPluginPostStatusInfo() {
- * 	return React.createElement(
- * 		PluginPostStatusInfo,
- * 		{
- * 			className: 'my-plugin-post-status-info',
- * 		},
- * 		__( 'My post status info' )
- * 	)
- * }
- * ```
- *
- * @example
- * ```jsx
- * // Using ESNext syntax
- * import { __ } from '@wordpress/i18n';
- * import { PluginPostStatusInfo } from '@wordpress/edit-post';
- *
- * const MyPluginPostStatusInfo = () => (
- * 	<PluginPostStatusInfo
- * 		className="my-plugin-post-status-info"
- * 	>
- * 		{ __( 'My post status info' ) }
- * 	</PluginPostStatusInfo>
- * );
- * ```
- *
- * @return {Component} The component to be rendered.
- */
-const PluginPostStatusInfo = ({
-  children,
-  className
-}) => (0,external_React_namespaceObject.createElement)(plugin_post_status_info_Fill, null, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.PanelRow, {
-  className: className
-}, children));
-PluginPostStatusInfo.Slot = plugin_post_status_info_Slot;
-/* harmony default export */ const plugin_post_status_info = (PluginPostStatusInfo);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/post-status/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-
-
-
-
-/**
- * Module Constants
- */
-const PANEL_NAME = 'post-status';
-function PostStatus() {
-  const {
-    isOpened,
-    isRemoved
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    // We use isEditorPanelRemoved to hide the panel if it was programatically removed. We do
-    // not use isEditorPanelEnabled since this panel should not be disabled through the UI.
-    const {
-      isEditorPanelRemoved,
-      isEditorPanelOpened
-    } = select(external_wp_editor_namespaceObject.store);
-    return {
-      isRemoved: isEditorPanelRemoved(PANEL_NAME),
-      isOpened: isEditorPanelOpened(PANEL_NAME)
-    };
-  }, []);
-  const {
-    toggleEditorPanelOpened
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_editor_namespaceObject.store);
-  if (isRemoved) {
-    return null;
-  }
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.PanelBody, {
-    className: "edit-post-post-status",
-    title: (0,external_wp_i18n_namespaceObject.__)('Summary'),
-    opened: isOpened,
-    onToggle: () => toggleEditorPanelOpened(PANEL_NAME)
-  }, (0,external_React_namespaceObject.createElement)(plugin_post_status_info.Slot, null, fills => (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)(post_visibility, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostSchedulePanel, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostTemplatePanel, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostURLPanel, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostSyncStatus, null), (0,external_React_namespaceObject.createElement)(post_sticky, null), (0,external_React_namespaceObject.createElement)(post_pending_status, null), (0,external_React_namespaceObject.createElement)(post_format, null), (0,external_React_namespaceObject.createElement)(post_slug, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostAuthorPanel, null), fills, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.__experimentalHStack, {
-    style: {
-      marginTop: '16px'
-    },
-    spacing: 4,
-    wrap: true
-  }, (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostSwitchToDraftButton, null), (0,external_React_namespaceObject.createElement)(PostTrash, null)))));
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/meta-boxes/meta-boxes-area/index.js
-
-/**
- * External dependencies
- */
-
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-/**
- * Render metabox area.
- *
- * @param {Object} props          Component props.
- * @param {string} props.location metabox location.
- * @return {Component} The component to be rendered.
- */
-function MetaBoxesArea({
-  location
-}) {
-  const container = (0,external_wp_element_namespaceObject.useRef)(null);
-  const formRef = (0,external_wp_element_namespaceObject.useRef)(null);
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    formRef.current = document.querySelector('.metabox-location-' + location);
-    if (formRef.current) {
-      container.current.appendChild(formRef.current);
-    }
-    return () => {
+  function MetaBoxesArea({ location }) {
+    const container = (0, import_element23.useRef)(null);
+    const formRef = (0, import_element23.useRef)(null);
+    (0, import_element23.useLayoutEffect)(() => {
+      formRef.current = document.querySelector(
+        ".metabox-location-" + location
+      );
       if (formRef.current) {
-        document.querySelector('#metaboxes').appendChild(formRef.current);
+        move(container.current, formRef.current);
       }
-    };
-  }, [location]);
-  const isSaving = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    return select(store_store).isSavingMetaBoxes();
-  }, []);
-  const classes = classnames_default()('edit-post-meta-boxes-area', `is-${location}`, {
-    'is-loading': isSaving
-  });
-  return (0,external_React_namespaceObject.createElement)("div", {
-    className: classes
-  }, isSaving && (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Spinner, null), (0,external_React_namespaceObject.createElement)("div", {
-    className: "edit-post-meta-boxes-area__container",
-    ref: container
-  }), (0,external_React_namespaceObject.createElement)("div", {
-    className: "edit-post-meta-boxes-area__clear"
-  }));
-}
-/* harmony default export */ const meta_boxes_area = (MetaBoxesArea);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/meta-boxes/meta-box-visibility.js
-/**
- * WordPress dependencies
- */
-
-
-
-class MetaBoxVisibility extends external_wp_element_namespaceObject.Component {
-  componentDidMount() {
-    this.updateDOM();
-  }
-  componentDidUpdate(prevProps) {
-    if (this.props.isVisible !== prevProps.isVisible) {
-      this.updateDOM();
-    }
-  }
-  updateDOM() {
-    const {
-      id,
-      isVisible
-    } = this.props;
-    const element = document.getElementById(id);
-    if (!element) {
-      return;
-    }
-    if (isVisible) {
-      element.classList.remove('is-hidden');
-    } else {
-      element.classList.add('is-hidden');
-    }
-  }
-  render() {
-    return null;
-  }
-}
-/* harmony default export */ const meta_box_visibility = ((0,external_wp_data_namespaceObject.withSelect)((select, {
-  id
-}) => ({
-  isVisible: select(external_wp_editor_namespaceObject.store).isEditorPanelEnabled(`meta-box-${id}`)
-}))(MetaBoxVisibility));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/meta-boxes/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-function MetaBoxes({
-  location
-}) {
-  const registry = (0,external_wp_data_namespaceObject.useRegistry)();
-  const {
-    metaBoxes,
-    areMetaBoxesInitialized,
-    isEditorReady
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      __unstableIsEditorReady
-    } = select(external_wp_editor_namespaceObject.store);
-    const {
-      getMetaBoxesPerLocation,
-      areMetaBoxesInitialized: _areMetaBoxesInitialized
-    } = select(store_store);
-    return {
-      metaBoxes: getMetaBoxesPerLocation(location),
-      areMetaBoxesInitialized: _areMetaBoxesInitialized(),
-      isEditorReady: __unstableIsEditorReady()
-    };
-  }, [location]);
-  const hasMetaBoxes = !!metaBoxes?.length;
-
-  // When editor is ready, initialize postboxes (wp core script) and metabox
-  // saving. This initializes all meta box locations, not just this specific
-  // one.
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    if (isEditorReady && hasMetaBoxes && !areMetaBoxesInitialized) {
-      registry.dispatch(store_store).initializeMetaBoxes();
-    }
-  }, [isEditorReady, hasMetaBoxes, areMetaBoxesInitialized]);
-  if (!areMetaBoxesInitialized) {
-    return null;
-  }
-  return (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (metaBoxes !== null && metaBoxes !== void 0 ? metaBoxes : []).map(({
-    id
-  }) => (0,external_React_namespaceObject.createElement)(meta_box_visibility, {
-    key: id,
-    id: id
-  })), (0,external_React_namespaceObject.createElement)(meta_boxes_area, {
-    location: location
-  }));
-}
-
-;// CONCATENATED MODULE: external ["wp","warning"]
-const external_wp_warning_namespaceObject = window["wp"]["warning"];
-var external_wp_warning_default = /*#__PURE__*/__webpack_require__.n(external_wp_warning_namespaceObject);
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/plugin-document-setting-panel/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-const {
-  Fill: plugin_document_setting_panel_Fill,
-  Slot: plugin_document_setting_panel_Slot
-} = (0,external_wp_components_namespaceObject.createSlotFill)('PluginDocumentSettingPanel');
-const {
-  EnablePluginDocumentSettingPanelOption
-} = unlock(external_wp_editor_namespaceObject.privateApis);
-
-/**
- * Renders items below the Status & Availability panel in the Document Sidebar.
- *
- * @param {Object}                props                                 Component properties.
- * @param {string}                props.name                            Required. A machine-friendly name for the panel.
- * @param {string}                [props.className]                     An optional class name added to the row.
- * @param {string}                [props.title]                         The title of the panel
- * @param {WPBlockTypeIconRender} [props.icon=inherits from the plugin] The [Dashicon](https://developer.wordpress.org/resource/dashicons/) icon slug string, or an SVG WP element, to be rendered when the sidebar is pinned to toolbar.
- * @param {Element}               props.children                        Children to be rendered
- *
- * @example
- * ```js
- * // Using ES5 syntax
- * var el = React.createElement;
- * var __ = wp.i18n.__;
- * var registerPlugin = wp.plugins.registerPlugin;
- * var PluginDocumentSettingPanel = wp.editPost.PluginDocumentSettingPanel;
- *
- * function MyDocumentSettingPlugin() {
- * 	return el(
- * 		PluginDocumentSettingPanel,
- * 		{
- * 			className: 'my-document-setting-plugin',
- * 			title: 'My Panel',
- * 			name: 'my-panel',
- * 		},
- * 		__( 'My Document Setting Panel' )
- * 	);
- * }
- *
- * registerPlugin( 'my-document-setting-plugin', {
- * 		render: MyDocumentSettingPlugin
- * } );
- * ```
- *
- * @example
- * ```jsx
- * // Using ESNext syntax
- * import { registerPlugin } from '@wordpress/plugins';
- * import { PluginDocumentSettingPanel } from '@wordpress/edit-post';
- *
- * const MyDocumentSettingTest = () => (
- * 		<PluginDocumentSettingPanel className="my-document-setting-plugin" title="My Panel" name="my-panel">
- *			<p>My Document Setting Panel</p>
- *		</PluginDocumentSettingPanel>
- *	);
- *
- *  registerPlugin( 'document-setting-test', { render: MyDocumentSettingTest } );
- * ```
- *
- * @return {Component} The component to be rendered.
- */
-const PluginDocumentSettingPanel = ({
-  name,
-  className,
-  title,
-  icon,
-  children
-}) => {
-  const {
-    name: pluginName
-  } = (0,external_wp_plugins_namespaceObject.usePluginContext)();
-  const panelName = `${pluginName}/${name}`;
-  const {
-    opened,
-    isEnabled
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      isEditorPanelOpened,
-      isEditorPanelEnabled
-    } = select(external_wp_editor_namespaceObject.store);
-    return {
-      opened: isEditorPanelOpened(panelName),
-      isEnabled: isEditorPanelEnabled(panelName)
-    };
-  }, [panelName]);
-  const {
-    toggleEditorPanelOpened
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_editor_namespaceObject.store);
-  if (undefined === name) {
-     true ? external_wp_warning_default()('PluginDocumentSettingPanel requires a name property.') : 0;
-  }
-  return (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)(EnablePluginDocumentSettingPanelOption, {
-    label: title,
-    panelName: panelName
-  }), (0,external_React_namespaceObject.createElement)(plugin_document_setting_panel_Fill, null, isEnabled && (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.PanelBody, {
-    className: className,
-    title: title,
-    icon: icon,
-    opened: opened,
-    onToggle: () => toggleEditorPanelOpened(panelName)
-  }, children)));
-};
-PluginDocumentSettingPanel.Slot = plugin_document_setting_panel_Slot;
-/* harmony default export */ const plugin_document_setting_panel = (PluginDocumentSettingPanel);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/plugin-sidebar/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-/**
- * Renders a sidebar when activated. The contents within the `PluginSidebar` will appear as content within the sidebar.
- * It also automatically renders a corresponding `PluginSidebarMenuItem` component when `isPinnable` flag is set to `true`.
- * If you wish to display the sidebar, you can with use the `PluginSidebarMoreMenuItem` component or the `wp.data.dispatch` API:
- *
- * ```js
- * wp.data.dispatch( 'core/edit-post' ).openGeneralSidebar( 'plugin-name/sidebar-name' );
- * ```
- *
- * @see PluginSidebarMoreMenuItem
- *
- * @param {Object}                props                                 Element props.
- * @param {string}                props.name                            A string identifying the sidebar. Must be unique for every sidebar registered within the scope of your plugin.
- * @param {string}                [props.className]                     An optional class name added to the sidebar body.
- * @param {string}                props.title                           Title displayed at the top of the sidebar.
- * @param {boolean}               [props.isPinnable=true]               Whether to allow to pin sidebar to the toolbar. When set to `true` it also automatically renders a corresponding menu item.
- * @param {WPBlockTypeIconRender} [props.icon=inherits from the plugin] The [Dashicon](https://developer.wordpress.org/resource/dashicons/) icon slug string, or an SVG WP element, to be rendered when the sidebar is pinned to toolbar.
- *
- * @example
- * ```js
- * // Using ES5 syntax
- * var __ = wp.i18n.__;
- * var el = React.createElement;
- * var PanelBody = wp.components.PanelBody;
- * var PluginSidebar = wp.editPost.PluginSidebar;
- * var moreIcon = React.createElement( 'svg' ); //... svg element.
- *
- * function MyPluginSidebar() {
- * 	return el(
- * 			PluginSidebar,
- * 			{
- * 				name: 'my-sidebar',
- * 				title: 'My sidebar title',
- * 				icon: moreIcon,
- * 			},
- * 			el(
- * 				PanelBody,
- * 				{},
- * 				__( 'My sidebar content' )
- * 			)
- * 	);
- * }
- * ```
- *
- * @example
- * ```jsx
- * // Using ESNext syntax
- * import { __ } from '@wordpress/i18n';
- * import { PanelBody } from '@wordpress/components';
- * import { PluginSidebar } from '@wordpress/edit-post';
- * import { more } from '@wordpress/icons';
- *
- * const MyPluginSidebar = () => (
- * 	<PluginSidebar
- * 		name="my-sidebar"
- * 		title="My sidebar title"
- * 		icon={ more }
- * 	>
- * 		<PanelBody>
- * 			{ __( 'My sidebar content' ) }
- * 		</PanelBody>
- * 	</PluginSidebar>
- * );
- * ```
- */
-function PluginSidebarEditPost({
-  className,
-  ...props
-}) {
-  const {
-    postTitle,
-    shortcut
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    return {
-      postTitle: select(external_wp_editor_namespaceObject.store).getEditedPostAttribute('title'),
-      shortcut: select(external_wp_keyboardShortcuts_namespaceObject.store).getShortcutRepresentation('core/edit-post/toggle-sidebar')
-    };
-  }, []);
-  return (0,external_React_namespaceObject.createElement)(complementary_area, {
-    panelClassName: className,
-    className: "edit-post-sidebar",
-    smallScreenTitle: postTitle || (0,external_wp_i18n_namespaceObject.__)('(no title)'),
-    scope: "core/edit-post",
-    toggleShortcut: shortcut,
-    ...props
-  });
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/icon/index.js
-/**
- * WordPress dependencies
- */
-
-
-/** @typedef {{icon: JSX.Element, size?: number} & import('@wordpress/primitives').SVGProps} IconProps */
-
-/**
- * Return an SVG icon.
- *
- * @param {IconProps}                                 props icon is the SVG component to render
- *                                                          size is a number specifiying the icon size in pixels
- *                                                          Other props will be passed to wrapped SVG component
- * @param {import('react').ForwardedRef<HTMLElement>} ref   The forwarded ref to the SVG element.
- *
- * @return {JSX.Element}  Icon component
- */
-function Icon({
-  icon,
-  size = 24,
-  ...props
-}, ref) {
-  return (0,external_wp_element_namespaceObject.cloneElement)(icon, {
-    width: size,
-    height: size,
-    ...props,
-    ref
-  });
-}
-/* harmony default export */ const icon = ((0,external_wp_element_namespaceObject.forwardRef)(Icon));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/layout.js
-
-/**
- * WordPress dependencies
- */
-
-const layout = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M18 5.5H6a.5.5 0 00-.5.5v3h13V6a.5.5 0 00-.5-.5zm.5 5H10v8h8a.5.5 0 00.5-.5v-7.5zm-10 0h-3V18a.5.5 0 00.5.5h2.5v-8zM6 4h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2z"
-}));
-/* harmony default export */ const library_layout = (layout);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/template-summary/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-function TemplateSummary() {
-  const template = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      getCurrentPost
-    } = select(external_wp_editor_namespaceObject.store);
-    return getCurrentPost();
-  }, []);
-  if (!template) {
-    return null;
-  }
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.PanelBody, null, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Flex, {
-    align: "flex-start",
-    gap: "3"
-  }, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.FlexItem, null, (0,external_React_namespaceObject.createElement)(icon, {
-    icon: library_layout
-  })), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.FlexBlock, null, (0,external_React_namespaceObject.createElement)("h2", {
-    className: "edit-post-template-summary__title"
-  }, template?.title || template?.slug), (0,external_React_namespaceObject.createElement)("p", null, template?.description))));
-}
-/* harmony default export */ const template_summary = (TemplateSummary);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/settings-sidebar/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-
-
-
-
-
-const {
-  Tabs: settings_sidebar_Tabs
-} = unlock(external_wp_components_namespaceObject.privateApis);
-const SIDEBAR_ACTIVE_BY_DEFAULT = external_wp_element_namespaceObject.Platform.select({
-  web: true,
-  native: false
-});
-const sidebars = {
-  document: 'edit-post/document',
-  block: 'edit-post/block'
-};
-const SidebarContent = ({
-  sidebarName,
-  keyboardShortcut,
-  isEditingTemplate
-}) => {
-  const tabListRef = (0,external_wp_element_namespaceObject.useRef)(null);
-  // Because `PluginSidebarEditPost` renders a `ComplementaryArea`, we
-  // need to forward the `Tabs` context so it can be passed through the
-  // underlying slot/fill.
-  const tabsContextValue = (0,external_wp_element_namespaceObject.useContext)(settings_sidebar_Tabs.Context);
-
-  // This effect addresses a race condition caused by tabbing from the last
-  // block in the editor into the settings sidebar. Without this effect, the
-  // selected tab and browser focus can become separated in an unexpected way
-  // (e.g the "block" tab is focused, but the "post" tab is selected).
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    const tabsElements = Array.from(tabListRef.current?.querySelectorAll('[role="tab"]') || []);
-    const selectedTabElement = tabsElements.find(
-    // We are purposefully using a custom `data-tab-id` attribute here
-    // because we don't want rely on any assumptions about `Tabs`
-    // component internals.
-    element => element.getAttribute('data-tab-id') === sidebarName);
-    const activeElement = selectedTabElement?.ownerDocument.activeElement;
-    const tabsHasFocus = tabsElements.some(element => {
-      return activeElement && activeElement.id === element.id;
+      return () => {
+        if (formRef.current) {
+          move(document.querySelector("#metaboxes"), formRef.current);
+        }
+      };
+    }, [location]);
+    const isSaving = (0, import_data12.useSelect)((select3) => {
+      return select3(store).isSavingMetaBoxes();
+    }, []);
+    const classes = clsx_default("edit-post-meta-boxes-area", `is-${location}`, {
+      "is-loading": isSaving
     });
-    if (tabsHasFocus && selectedTabElement && selectedTabElement.id !== activeElement?.id) {
-      selectedTabElement?.focus();
-    }
-  }, [sidebarName]);
-  return (0,external_React_namespaceObject.createElement)(PluginSidebarEditPost, {
-    identifier: sidebarName,
-    header: (0,external_React_namespaceObject.createElement)(settings_sidebar_Tabs.Context.Provider, {
-      value: tabsContextValue
-    }, (0,external_React_namespaceObject.createElement)(settings_header, {
-      ref: tabListRef
-    })),
-    closeLabel: (0,external_wp_i18n_namespaceObject.__)('Close Settings')
-    // This classname is added so we can apply a corrective negative
-    // margin to the panel.
-    // see https://github.com/WordPress/gutenberg/pull/55360#pullrequestreview-1737671049
-    ,
-    className: "edit-post-sidebar__panel",
-    headerClassName: "edit-post-sidebar__panel-tabs"
-    /* translators: button label text should, if possible, be under 16 characters. */,
-    title: (0,external_wp_i18n_namespaceObject.__)('Settings'),
-    toggleShortcut: keyboardShortcut,
-    icon: (0,external_wp_i18n_namespaceObject.isRTL)() ? drawer_left : drawer_right,
-    isActiveByDefault: SIDEBAR_ACTIVE_BY_DEFAULT
-  }, (0,external_React_namespaceObject.createElement)(settings_sidebar_Tabs.Context.Provider, {
-    value: tabsContextValue
-  }, (0,external_React_namespaceObject.createElement)(settings_sidebar_Tabs.TabPanel, {
-    tabId: sidebars.document,
-    focusable: false
-  }, !isEditingTemplate && (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)(PostStatus, null), (0,external_React_namespaceObject.createElement)(plugin_document_setting_panel.Slot, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostLastRevisionPanel, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostTaxonomiesPanel, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostFeaturedImagePanel, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostExcerptPanel, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostDiscussionPanel, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PageAttributesPanel, null), (0,external_React_namespaceObject.createElement)(MetaBoxes, {
-    location: "side"
-  })), isEditingTemplate && (0,external_React_namespaceObject.createElement)(template_summary, null)), (0,external_React_namespaceObject.createElement)(settings_sidebar_Tabs.TabPanel, {
-    tabId: sidebars.block,
-    focusable: false
-  }, (0,external_React_namespaceObject.createElement)(external_wp_blockEditor_namespaceObject.BlockInspector, null))));
-};
-const SettingsSidebar = () => {
-  const {
-    sidebarName,
-    isSettingsSidebarActive,
-    keyboardShortcut,
-    isEditingTemplate
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    // The settings sidebar is used by the edit-post/document and edit-post/block sidebars.
-    // sidebarName represents the sidebar that is active or that should be active when the SettingsSidebar toggle button is pressed.
-    // If one of the two sidebars is active the component will contain the content of that sidebar.
-    // When neither of the two sidebars is active we can not simply return null, because the PluginSidebarEditPost
-    // component, besides being used to render the sidebar, also renders the toggle button. In that case sidebarName
-    // should contain the sidebar that will be active when the toggle button is pressed. If a block
-    // is selected, that should be edit-post/block otherwise it's edit-post/document.
-    let sidebar = select(store).getActiveComplementaryArea(store_store.name);
-    let isSettingsSidebar = true;
-    if (![sidebars.document, sidebars.block].includes(sidebar)) {
-      isSettingsSidebar = false;
-      if (select(external_wp_blockEditor_namespaceObject.store).getBlockSelectionStart()) {
-        sidebar = sidebars.block;
+    const nativeUndoRef = useNativeUndo();
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: classes, ref: nativeUndoRef, children: [
+      isSaving && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_components4.Spinner, { className: "edit-post-meta-boxes-area__spinner" }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+        "div",
+        {
+          className: "edit-post-meta-boxes-area__container",
+          ref: container
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "edit-post-meta-boxes-area__clear" })
+    ] });
+  }
+  var meta_boxes_area_default = MetaBoxesArea;
+
+  // packages/edit-post/build-module/components/meta-boxes/meta-box-visibility.mjs
+  var import_element24 = __toESM(require_element(), 1);
+  var import_data13 = __toESM(require_data(), 1);
+  var import_editor9 = __toESM(require_editor(), 1);
+  function MetaBoxVisibility({ id }) {
+    const isVisible = (0, import_data13.useSelect)(
+      (select3) => {
+        return select3(import_editor9.store).isEditorPanelEnabled(
+          `meta-box-${id}`
+        );
+      },
+      [id]
+    );
+    (0, import_element24.useEffect)(() => {
+      const element = document.getElementById(id);
+      if (!element) {
+        return;
       }
-      sidebar = sidebars.document;
-    }
-    const shortcut = select(external_wp_keyboardShortcuts_namespaceObject.store).getShortcutRepresentation('core/edit-post/toggle-sidebar');
-    return {
-      sidebarName: sidebar,
-      isSettingsSidebarActive: isSettingsSidebar,
-      keyboardShortcut: shortcut,
-      isEditingTemplate: select(external_wp_editor_namespaceObject.store).getCurrentPostType() === 'wp_template'
-    };
-  }, []);
-  const {
-    openGeneralSidebar
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store_store);
-  const onTabSelect = (0,external_wp_element_namespaceObject.useCallback)(newSelectedTabId => {
-    if (!!newSelectedTabId) {
-      openGeneralSidebar(newSelectedTabId);
-    }
-  }, [openGeneralSidebar]);
-  return (0,external_React_namespaceObject.createElement)(settings_sidebar_Tabs
-  // Due to how this component is controlled (via a value from the
-  // `interfaceStore`), when the sidebar closes the currently selected
-  // tab can't be found. This causes the component to continuously reset
-  // the selection to `null` in an infinite loop.Proactively setting
-  // the selected tab to `null` avoids that.
-  , {
-    selectedTabId: isSettingsSidebarActive ? sidebarName : null,
-    onSelect: onTabSelect,
-    selectOnMove: false
-  }, (0,external_React_namespaceObject.createElement)(SidebarContent, {
-    sidebarName: sidebarName,
-    keyboardShortcut: keyboardShortcut,
-    isEditingTemplate: isEditingTemplate
-  }));
-};
-/* harmony default export */ const settings_sidebar = (SettingsSidebar);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/welcome-guide/image.js
-
-function WelcomeGuideImage({
-  nonAnimatedSrc,
-  animatedSrc
-}) {
-  return (0,external_React_namespaceObject.createElement)("picture", {
-    className: "edit-post-welcome-guide__image"
-  }, (0,external_React_namespaceObject.createElement)("source", {
-    srcSet: nonAnimatedSrc,
-    media: "(prefers-reduced-motion: reduce)"
-  }), (0,external_React_namespaceObject.createElement)("img", {
-    src: animatedSrc,
-    width: "312",
-    height: "240",
-    alt: ""
-  }));
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/welcome-guide/default.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-function WelcomeGuideDefault() {
-  const {
-    toggleFeature
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store_store);
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Guide, {
-    className: "edit-post-welcome-guide",
-    contentLabel: (0,external_wp_i18n_namespaceObject.__)('Welcome to the block editor'),
-    finishButtonText: (0,external_wp_i18n_namespaceObject.__)('Get started'),
-    onFinish: () => toggleFeature('welcomeGuide'),
-    pages: [{
-      image: (0,external_React_namespaceObject.createElement)(WelcomeGuideImage, {
-        nonAnimatedSrc: "https://s.w.org/images/block-editor/welcome-canvas.svg",
-        animatedSrc: "https://s.w.org/images/block-editor/welcome-canvas.gif"
-      }),
-      content: (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)("h1", {
-        className: "edit-post-welcome-guide__heading"
-      }, (0,external_wp_i18n_namespaceObject.__)('Welcome to the block editor')), (0,external_React_namespaceObject.createElement)("p", {
-        className: "edit-post-welcome-guide__text"
-      }, (0,external_wp_i18n_namespaceObject.__)('In the WordPress editor, each paragraph, image, or video is presented as a distinct “block” of content.')))
-    }, {
-      image: (0,external_React_namespaceObject.createElement)(WelcomeGuideImage, {
-        nonAnimatedSrc: "https://s.w.org/images/block-editor/welcome-editor.svg",
-        animatedSrc: "https://s.w.org/images/block-editor/welcome-editor.gif"
-      }),
-      content: (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)("h1", {
-        className: "edit-post-welcome-guide__heading"
-      }, (0,external_wp_i18n_namespaceObject.__)('Make each block your own')), (0,external_React_namespaceObject.createElement)("p", {
-        className: "edit-post-welcome-guide__text"
-      }, (0,external_wp_i18n_namespaceObject.__)('Each block comes with its own set of controls for changing things like color, width, and alignment. These will show and hide automatically when you have a block selected.')))
-    }, {
-      image: (0,external_React_namespaceObject.createElement)(WelcomeGuideImage, {
-        nonAnimatedSrc: "https://s.w.org/images/block-editor/welcome-library.svg",
-        animatedSrc: "https://s.w.org/images/block-editor/welcome-library.gif"
-      }),
-      content: (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)("h1", {
-        className: "edit-post-welcome-guide__heading"
-      }, (0,external_wp_i18n_namespaceObject.__)('Get to know the block library')), (0,external_React_namespaceObject.createElement)("p", {
-        className: "edit-post-welcome-guide__text"
-      }, (0,external_wp_element_namespaceObject.createInterpolateElement)((0,external_wp_i18n_namespaceObject.__)('All of the blocks available to you live in the block library. You’ll find it wherever you see the <InserterIconImage /> icon.'), {
-        InserterIconImage: (0,external_React_namespaceObject.createElement)("img", {
-          alt: (0,external_wp_i18n_namespaceObject.__)('inserter'),
-          src: "data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='18' height='18' rx='2' fill='%231E1E1E'/%3E%3Cpath d='M9.22727 4V14M4 8.77273H14' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E%0A"
-        })
-      })))
-    }, {
-      image: (0,external_React_namespaceObject.createElement)(WelcomeGuideImage, {
-        nonAnimatedSrc: "https://s.w.org/images/block-editor/welcome-documentation.svg",
-        animatedSrc: "https://s.w.org/images/block-editor/welcome-documentation.gif"
-      }),
-      content: (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)("h1", {
-        className: "edit-post-welcome-guide__heading"
-      }, (0,external_wp_i18n_namespaceObject.__)('Learn how to use the block editor')), (0,external_React_namespaceObject.createElement)("p", {
-        className: "edit-post-welcome-guide__text"
-      }, (0,external_wp_i18n_namespaceObject.__)('New to the block editor? Want to learn more about using it? '), (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.ExternalLink, {
-        href: (0,external_wp_i18n_namespaceObject.__)('https://wordpress.org/documentation/article/wordpress-block-editor/')
-      }, (0,external_wp_i18n_namespaceObject.__)("Here's a detailed guide."))))
-    }]
-  });
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/welcome-guide/template.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-function WelcomeGuideTemplate() {
-  const {
-    toggleFeature
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store_store);
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Guide, {
-    className: "edit-template-welcome-guide",
-    contentLabel: (0,external_wp_i18n_namespaceObject.__)('Welcome to the template editor'),
-    finishButtonText: (0,external_wp_i18n_namespaceObject.__)('Get started'),
-    onFinish: () => toggleFeature('welcomeGuideTemplate'),
-    pages: [{
-      image: (0,external_React_namespaceObject.createElement)(WelcomeGuideImage, {
-        nonAnimatedSrc: "https://s.w.org/images/block-editor/welcome-template-editor.svg",
-        animatedSrc: "https://s.w.org/images/block-editor/welcome-template-editor.gif"
-      }),
-      content: (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)("h1", {
-        className: "edit-post-welcome-guide__heading"
-      }, (0,external_wp_i18n_namespaceObject.__)('Welcome to the template editor')), (0,external_React_namespaceObject.createElement)("p", {
-        className: "edit-post-welcome-guide__text"
-      }, (0,external_wp_i18n_namespaceObject.__)('Templates help define the layout of the site. You can customize all aspects of your posts and pages using blocks and patterns in this editor.')))
-    }]
-  });
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/welcome-guide/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-function WelcomeGuide() {
-  const {
-    isActive,
-    isEditingTemplate
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      isFeatureActive
-    } = select(store_store);
-    const {
-      getCurrentPostType
-    } = select(external_wp_editor_namespaceObject.store);
-    const _isEditingTemplate = getCurrentPostType() === 'wp_template';
-    const feature = _isEditingTemplate ? 'welcomeGuideTemplate' : 'welcomeGuide';
-    return {
-      isActive: isFeatureActive(feature),
-      isEditingTemplate: _isEditingTemplate
-    };
-  }, []);
-  if (!isActive) {
-    return null;
-  }
-  return isEditingTemplate ? (0,external_React_namespaceObject.createElement)(WelcomeGuideTemplate, null) : (0,external_React_namespaceObject.createElement)(WelcomeGuideDefault, null);
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/plugin-post-publish-panel/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-const {
-  Fill: plugin_post_publish_panel_Fill,
-  Slot: plugin_post_publish_panel_Slot
-} = (0,external_wp_components_namespaceObject.createSlotFill)('PluginPostPublishPanel');
-
-/**
- * Renders provided content to the post-publish panel in the publish flow
- * (side panel that opens after a user publishes the post).
- *
- * @param {Object}                props                                 Component properties.
- * @param {string}                [props.className]                     An optional class name added to the panel.
- * @param {string}                [props.title]                         Title displayed at the top of the panel.
- * @param {boolean}               [props.initialOpen=false]             Whether to have the panel initially opened. When no title is provided it is always opened.
- * @param {WPBlockTypeIconRender} [props.icon=inherits from the plugin] The [Dashicon](https://developer.wordpress.org/resource/dashicons/) icon slug string, or an SVG WP element, to be rendered when the sidebar is pinned to toolbar.
- * @param {Element}               props.children                        Children to be rendered
- *
- * @example
- * ```js
- * // Using ES5 syntax
- * var __ = wp.i18n.__;
- * var PluginPostPublishPanel = wp.editPost.PluginPostPublishPanel;
- *
- * function MyPluginPostPublishPanel() {
- * 	return React.createElement(
- * 		PluginPostPublishPanel,
- * 		{
- * 			className: 'my-plugin-post-publish-panel',
- * 			title: __( 'My panel title' ),
- * 			initialOpen: true,
- * 		},
- * 		__( 'My panel content' )
- * 	);
- * }
- * ```
- *
- * @example
- * ```jsx
- * // Using ESNext syntax
- * import { __ } from '@wordpress/i18n';
- * import { PluginPostPublishPanel } from '@wordpress/edit-post';
- *
- * const MyPluginPostPublishPanel = () => (
- * 	<PluginPostPublishPanel
- * 		className="my-plugin-post-publish-panel"
- * 		title={ __( 'My panel title' ) }
- * 		initialOpen={ true }
- * 	>
- *         { __( 'My panel content' ) }
- * 	</PluginPostPublishPanel>
- * );
- * ```
- *
- * @return {Component} The component to be rendered.
- */
-const PluginPostPublishPanel = ({
-  children,
-  className,
-  title,
-  initialOpen = false,
-  icon
-}) => {
-  const {
-    icon: pluginIcon
-  } = (0,external_wp_plugins_namespaceObject.usePluginContext)();
-  return (0,external_React_namespaceObject.createElement)(plugin_post_publish_panel_Fill, null, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.PanelBody, {
-    className: className,
-    initialOpen: initialOpen || !title,
-    title: title,
-    icon: icon !== null && icon !== void 0 ? icon : pluginIcon
-  }, children));
-};
-PluginPostPublishPanel.Slot = plugin_post_publish_panel_Slot;
-/* harmony default export */ const plugin_post_publish_panel = (PluginPostPublishPanel);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/sidebar/plugin-pre-publish-panel/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-const {
-  Fill: plugin_pre_publish_panel_Fill,
-  Slot: plugin_pre_publish_panel_Slot
-} = (0,external_wp_components_namespaceObject.createSlotFill)('PluginPrePublishPanel');
-
-/**
- * Renders provided content to the pre-publish side panel in the publish flow
- * (side panel that opens when a user first pushes "Publish" from the main editor).
- *
- * @param {Object}                props                                 Component props.
- * @param {string}                [props.className]                     An optional class name added to the panel.
- * @param {string}                [props.title]                         Title displayed at the top of the panel.
- * @param {boolean}               [props.initialOpen=false]             Whether to have the panel initially opened.
- *                                                                      When no title is provided it is always opened.
- * @param {WPBlockTypeIconRender} [props.icon=inherits from the plugin] The [Dashicon](https://developer.wordpress.org/resource/dashicons/)
- *                                                                      icon slug string, or an SVG WP element, to be rendered when
- *                                                                      the sidebar is pinned to toolbar.
- * @param {Element}               props.children                        Children to be rendered
- *
- * @example
- * ```js
- * // Using ES5 syntax
- * var __ = wp.i18n.__;
- * var PluginPrePublishPanel = wp.editPost.PluginPrePublishPanel;
- *
- * function MyPluginPrePublishPanel() {
- * 	return React.createElement(
- * 		PluginPrePublishPanel,
- * 		{
- * 			className: 'my-plugin-pre-publish-panel',
- * 			title: __( 'My panel title' ),
- * 			initialOpen: true,
- * 		},
- * 		__( 'My panel content' )
- * 	);
- * }
- * ```
- *
- * @example
- * ```jsx
- * // Using ESNext syntax
- * import { __ } from '@wordpress/i18n';
- * import { PluginPrePublishPanel } from '@wordpress/edit-post';
- *
- * const MyPluginPrePublishPanel = () => (
- * 	<PluginPrePublishPanel
- * 		className="my-plugin-pre-publish-panel"
- * 		title={ __( 'My panel title' ) }
- * 		initialOpen={ true }
- * 	>
- * 	    { __( 'My panel content' ) }
- * 	</PluginPrePublishPanel>
- * );
- * ```
- *
- * @return {Component} The component to be rendered.
- */
-const PluginPrePublishPanel = ({
-  children,
-  className,
-  title,
-  initialOpen = false,
-  icon
-}) => {
-  const {
-    icon: pluginIcon
-  } = (0,external_wp_plugins_namespaceObject.usePluginContext)();
-  return (0,external_React_namespaceObject.createElement)(plugin_pre_publish_panel_Fill, null, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.PanelBody, {
-    className: className,
-    initialOpen: initialOpen || !title,
-    title: title,
-    icon: icon !== null && icon !== void 0 ? icon : pluginIcon
-  }, children));
-};
-PluginPrePublishPanel.Slot = plugin_pre_publish_panel_Slot;
-/* harmony default export */ const plugin_pre_publish_panel = (PluginPrePublishPanel);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/layout/actions-panel.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-const {
-  Fill: actions_panel_Fill,
-  Slot: actions_panel_Slot
-} = (0,external_wp_components_namespaceObject.createSlotFill)('ActionsPanel');
-const ActionsPanelFill = (/* unused pure expression or super */ null && (actions_panel_Fill));
-function ActionsPanel({
-  setEntitiesSavedStatesCallback,
-  closeEntitiesSavedStates,
-  isEntitiesSavedStatesOpen
-}) {
-  const {
-    closePublishSidebar,
-    togglePublishSidebar
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store_store);
-  const {
-    publishSidebarOpened,
-    hasActiveMetaboxes,
-    hasNonPostEntityChanges
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => ({
-    publishSidebarOpened: select(store_store).isPublishSidebarOpened(),
-    hasActiveMetaboxes: select(store_store).hasMetaBoxes(),
-    hasNonPostEntityChanges: select(external_wp_editor_namespaceObject.store).hasNonPostEntityChanges()
-  }), []);
-  const openEntitiesSavedStates = (0,external_wp_element_namespaceObject.useCallback)(() => setEntitiesSavedStatesCallback(true), []);
-
-  // It is ok for these components to be unmounted when not in visual use.
-  // We don't want more than one present at a time, decide which to render.
-  let unmountableContent;
-  if (publishSidebarOpened) {
-    unmountableContent = (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostPublishPanel, {
-      onClose: closePublishSidebar,
-      forceIsDirty: hasActiveMetaboxes,
-      PrePublishExtension: plugin_pre_publish_panel.Slot,
-      PostPublishExtension: plugin_post_publish_panel.Slot
-    });
-  } else if (hasNonPostEntityChanges) {
-    unmountableContent = (0,external_React_namespaceObject.createElement)("div", {
-      className: "edit-post-layout__toggle-entities-saved-states-panel"
-    }, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-      variant: "secondary",
-      className: "edit-post-layout__toggle-entities-saved-states-panel-button",
-      onClick: openEntitiesSavedStates,
-      "aria-expanded": false
-    }, (0,external_wp_i18n_namespaceObject.__)('Open save panel')));
-  } else {
-    unmountableContent = (0,external_React_namespaceObject.createElement)("div", {
-      className: "edit-post-layout__toggle-publish-panel"
-    }, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-      variant: "secondary",
-      className: "edit-post-layout__toggle-publish-panel-button",
-      onClick: togglePublishSidebar,
-      "aria-expanded": false
-    }, (0,external_wp_i18n_namespaceObject.__)('Open publish panel')));
-  }
-
-  // Since EntitiesSavedStates controls its own panel, we can keep it
-  // always mounted to retain its own component state (such as checkboxes).
-  return (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, isEntitiesSavedStatesOpen && (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.EntitiesSavedStates, {
-    close: closeEntitiesSavedStates
-  }), (0,external_React_namespaceObject.createElement)(actions_panel_Slot, {
-    bubblesVirtually: true
-  }), !isEntitiesSavedStatesOpen && unmountableContent);
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/start-page-options/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-function useStartPatterns() {
-  // A pattern is a start pattern if it includes 'core/post-content' in its blockTypes,
-  // and it has no postTypes declared and the current post type is page or if
-  // the current post type is part of the postTypes declared.
-  const {
-    blockPatternsWithPostContentBlockType,
-    postType
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      getPatternsByBlockTypes
-    } = select(external_wp_blockEditor_namespaceObject.store);
-    const {
-      getCurrentPostType
-    } = select(external_wp_editor_namespaceObject.store);
-    return {
-      blockPatternsWithPostContentBlockType: getPatternsByBlockTypes('core/post-content'),
-      postType: getCurrentPostType()
-    };
-  }, []);
-  return (0,external_wp_element_namespaceObject.useMemo)(() => {
-    // filter patterns without postTypes declared if the current postType is page
-    // or patterns that declare the current postType in its post type array.
-    return blockPatternsWithPostContentBlockType.filter(pattern => {
-      return postType === 'page' && !pattern.postTypes || Array.isArray(pattern.postTypes) && pattern.postTypes.includes(postType);
-    });
-  }, [postType, blockPatternsWithPostContentBlockType]);
-}
-function PatternSelection({
-  blockPatterns,
-  onChoosePattern
-}) {
-  const shownBlockPatterns = (0,external_wp_compose_namespaceObject.useAsyncList)(blockPatterns);
-  const {
-    resetEditorBlocks
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_editor_namespaceObject.store);
-  return (0,external_React_namespaceObject.createElement)(external_wp_blockEditor_namespaceObject.__experimentalBlockPatternsList, {
-    blockPatterns: blockPatterns,
-    shownPatterns: shownBlockPatterns,
-    onClickPattern: (_pattern, blocks) => {
-      resetEditorBlocks(blocks);
-      onChoosePattern();
-    }
-  });
-}
-function StartPageOptionsModal({
-  onClose
-}) {
-  const startPatterns = useStartPatterns();
-  const hasStartPattern = startPatterns.length > 0;
-  if (!hasStartPattern) {
-    return null;
-  }
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Modal, {
-    className: "edit-post-start-page-options__modal",
-    title: (0,external_wp_i18n_namespaceObject.__)('Choose a pattern'),
-    isFullScreen: true,
-    onRequestClose: onClose
-  }, (0,external_React_namespaceObject.createElement)("div", {
-    className: "edit-post-start-page-options__modal-content"
-  }, (0,external_React_namespaceObject.createElement)(PatternSelection, {
-    blockPatterns: startPatterns,
-    onChoosePattern: onClose
-  })));
-}
-function StartPageOptions() {
-  const [isClosed, setIsClosed] = (0,external_wp_element_namespaceObject.useState)(false);
-  const shouldEnableModal = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      isCleanNewPost,
-      getRenderingMode
-    } = select(external_wp_editor_namespaceObject.store);
-    const {
-      isFeatureActive
-    } = select(store_store);
-    return getRenderingMode() === 'post-only' && !isFeatureActive('welcomeGuide') && isCleanNewPost();
-  }, []);
-  if (!shouldEnableModal || isClosed) {
-    return null;
-  }
-  return (0,external_React_namespaceObject.createElement)(StartPageOptionsModal, {
-    onClose: () => setIsClosed(true)
-  });
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/block-default.js
-
-/**
- * WordPress dependencies
- */
-
-const blockDefault = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M19 8h-1V6h-5v2h-2V6H6v2H5c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-8c0-1.1-.9-2-2-2zm.5 10c0 .3-.2.5-.5.5H5c-.3 0-.5-.2-.5-.5v-8c0-.3.2-.5.5-.5h14c.3 0 .5.2.5.5v8z"
-}));
-/* harmony default export */ const block_default = (blockDefault);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/fullscreen.js
-
-/**
- * WordPress dependencies
- */
-
-const fullscreen = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M6 4a2 2 0 0 0-2 2v3h1.5V6a.5.5 0 0 1 .5-.5h3V4H6Zm3 14.5H6a.5.5 0 0 1-.5-.5v-3H4v3a2 2 0 0 0 2 2h3v-1.5Zm6 1.5v-1.5h3a.5.5 0 0 0 .5-.5v-3H20v3a2 2 0 0 1-2 2h-3Zm3-16a2 2 0 0 1 2 2v3h-1.5V6a.5.5 0 0 0-.5-.5h-3V4h3Z"
-}));
-/* harmony default export */ const library_fullscreen = (fullscreen);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/list-view.js
-
-/**
- * WordPress dependencies
- */
-
-const listView = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  viewBox: "0 0 24 24",
-  xmlns: "http://www.w3.org/2000/svg"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M3 6h11v1.5H3V6Zm3.5 5.5h11V13h-11v-1.5ZM21 17H10v1.5h11V17Z"
-}));
-/* harmony default export */ const list_view = (listView);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/code.js
-
-/**
- * WordPress dependencies
- */
-
-const code = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  viewBox: "0 0 24 24",
-  xmlns: "http://www.w3.org/2000/svg"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M20.8 10.7l-4.3-4.3-1.1 1.1 4.3 4.3c.1.1.1.3 0 .4l-4.3 4.3 1.1 1.1 4.3-4.3c.7-.8.7-1.9 0-2.6zM4.2 11.8l4.3-4.3-1-1-4.3 4.3c-.7.7-.7 1.8 0 2.5l4.3 4.3 1.1-1.1-4.3-4.3c-.2-.1-.2-.3-.1-.4z"
-}));
-/* harmony default export */ const library_code = (code);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/keyboard.js
-
-/**
- * WordPress dependencies
- */
-
-const keyboard = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "m16 15.5h-8v-1.5h8zm-7.5-2.5h-2v-2h2zm3 0h-2v-2h2zm3 0h-2v-2h2zm3 0h-2v-2h2zm-9-3h-2v-2h2zm3 0h-2v-2h2zm3 0h-2v-2h2zm3 0h-2v-2h2z"
-}), (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "m18.5 6.5h-13a.5.5 0 0 0 -.5.5v9.5a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-9.5a.5.5 0 0 0 -.5-.5zm-13-1.5h13a2 2 0 0 1 2 2v9.5a2 2 0 0 1 -2 2h-13a2 2 0 0 1 -2-2v-9.5a2 2 0 0 1 2-2z"
-}));
-/* harmony default export */ const library_keyboard = (keyboard);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/icons/build-module/library/format-list-bullets.js
-
-/**
- * WordPress dependencies
- */
-
-const formatListBullets = (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.SVG, {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24"
-}, (0,external_React_namespaceObject.createElement)(external_wp_primitives_namespaceObject.Path, {
-  d: "M11.1 15.8H20v-1.5h-8.9v1.5zm0-8.6v1.5H20V7.2h-8.9zM6 13c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-7c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
-}));
-/* harmony default export */ const format_list_bullets = (formatListBullets);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/hooks/commands/use-common-commands.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-function useCommonCommands() {
-  const {
-    openGeneralSidebar,
-    closeGeneralSidebar,
-    switchEditorMode,
-    toggleDistractionFree
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store_store);
-  const {
-    openModal
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store);
-  const {
-    editorMode,
-    activeSidebar,
-    isListViewOpen,
-    isFullscreen,
-    isPublishSidebarEnabled,
-    showBlockBreadcrumbs,
-    isDistractionFree,
-    isTopToolbar,
-    isFocusMode
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      get
-    } = select(external_wp_preferences_namespaceObject.store);
-    const {
-      getEditorMode
-    } = select(store_store);
-    const {
-      isListViewOpened
-    } = select(external_wp_editor_namespaceObject.store);
-    return {
-      activeSidebar: select(store).getActiveComplementaryArea(store_store.name),
-      editorMode: getEditorMode(),
-      isListViewOpen: isListViewOpened(),
-      isPublishSidebarEnabled: select(external_wp_editor_namespaceObject.store).isPublishSidebarEnabled(),
-      showBlockBreadcrumbs: get('core', 'showBlockBreadcrumbs'),
-      isDistractionFree: get('core', 'distractionFree'),
-      isFocusMode: get('core', 'focusMode'),
-      isTopToolbar: get('core', 'fixedToolbar'),
-      isFullscreen: get('core/edit-post', 'fullscreenMode')
-    };
-  }, []);
-  const {
-    toggle
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_preferences_namespaceObject.store);
-  const {
-    createInfoNotice
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_notices_namespaceObject.store);
-  const {
-    __unstableSaveForPreview,
-    setIsListViewOpened
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_editor_namespaceObject.store);
-  const {
-    getCurrentPostId
-  } = (0,external_wp_data_namespaceObject.useSelect)(external_wp_editor_namespaceObject.store);
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/open-settings-sidebar',
-    label: (0,external_wp_i18n_namespaceObject.__)('Toggle settings sidebar'),
-    icon: (0,external_wp_i18n_namespaceObject.isRTL)() ? drawer_left : drawer_right,
-    callback: ({
-      close
-    }) => {
-      close();
-      if (activeSidebar === 'edit-post/document') {
-        closeGeneralSidebar();
+      if (isVisible) {
+        element.classList.remove("is-hidden");
       } else {
-        openGeneralSidebar('edit-post/document');
+        element.classList.add("is-hidden");
       }
-    }
-  });
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/open-block-inspector',
-    label: (0,external_wp_i18n_namespaceObject.__)('Toggle block inspector'),
-    icon: block_default,
-    callback: ({
-      close
-    }) => {
-      close();
-      if (activeSidebar === 'edit-post/block') {
-        closeGeneralSidebar();
-      } else {
-        openGeneralSidebar('edit-post/block');
-      }
-    }
-  });
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/toggle-distraction-free',
-    label: isDistractionFree ? (0,external_wp_i18n_namespaceObject.__)('Exit Distraction Free') : (0,external_wp_i18n_namespaceObject.__)('Enter Distraction Free '),
-    callback: ({
-      close
-    }) => {
-      toggleDistractionFree();
-      close();
-    }
-  });
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/toggle-spotlight-mode',
-    label: (0,external_wp_i18n_namespaceObject.__)('Toggle spotlight'),
-    callback: ({
-      close
-    }) => {
-      toggle('core', 'focusMode');
-      close();
-      createInfoNotice(isFocusMode ? (0,external_wp_i18n_namespaceObject.__)('Spotlight off.') : (0,external_wp_i18n_namespaceObject.__)('Spotlight on.'), {
-        id: 'core/edit-post/toggle-spotlight-mode/notice',
-        type: 'snackbar',
-        actions: [{
-          label: (0,external_wp_i18n_namespaceObject.__)('Undo'),
-          onClick: () => {
-            toggle('core', 'focusMode');
-          }
-        }]
-      });
-    }
-  });
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/toggle-fullscreen-mode',
-    label: isFullscreen ? (0,external_wp_i18n_namespaceObject.__)('Exit fullscreen') : (0,external_wp_i18n_namespaceObject.__)('Enter fullscreen'),
-    icon: library_fullscreen,
-    callback: ({
-      close
-    }) => {
-      toggle('core/edit-post', 'fullscreenMode');
-      close();
-      createInfoNotice(isFullscreen ? (0,external_wp_i18n_namespaceObject.__)('Fullscreen off.') : (0,external_wp_i18n_namespaceObject.__)('Fullscreen on.'), {
-        id: 'core/edit-post/toggle-fullscreen-mode/notice',
-        type: 'snackbar',
-        actions: [{
-          label: (0,external_wp_i18n_namespaceObject.__)('Undo'),
-          onClick: () => {
-            toggle('core/edit-post', 'fullscreenMode');
-          }
-        }]
-      });
-    }
-  });
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/toggle-list-view',
-    label: isListViewOpen ? (0,external_wp_i18n_namespaceObject.__)('Close List View') : (0,external_wp_i18n_namespaceObject.__)('Open List View'),
-    icon: list_view,
-    callback: ({
-      close
-    }) => {
-      setIsListViewOpened(!isListViewOpen);
-      close();
-      createInfoNotice(isListViewOpen ? (0,external_wp_i18n_namespaceObject.__)('List View off.') : (0,external_wp_i18n_namespaceObject.__)('List View on.'), {
-        id: 'core/edit-post/toggle-list-view/notice',
-        type: 'snackbar'
-      });
-    }
-  });
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/toggle-top-toolbar',
-    label: (0,external_wp_i18n_namespaceObject.__)('Toggle top toolbar'),
-    callback: ({
-      close
-    }) => {
-      toggle('core', 'fixedToolbar');
-      if (isDistractionFree) {
-        toggleDistractionFree();
-      }
-      close();
-      createInfoNotice(isTopToolbar ? (0,external_wp_i18n_namespaceObject.__)('Top toolbar off.') : (0,external_wp_i18n_namespaceObject.__)('Top toolbar on.'), {
-        id: 'core/edit-post/toggle-top-toolbar/notice',
-        type: 'snackbar',
-        actions: [{
-          label: (0,external_wp_i18n_namespaceObject.__)('Undo'),
-          onClick: () => {
-            toggle('core', 'fixedToolbar');
-          }
-        }]
-      });
-    }
-  });
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/toggle-code-editor',
-    label: editorMode === 'visual' ? (0,external_wp_i18n_namespaceObject.__)('Open code editor') : (0,external_wp_i18n_namespaceObject.__)('Exit code editor'),
-    icon: library_code,
-    callback: ({
-      close
-    }) => {
-      switchEditorMode(editorMode === 'visual' ? 'text' : 'visual');
-      close();
-    }
-  });
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/open-preferences',
-    label: (0,external_wp_i18n_namespaceObject.__)('Editor preferences'),
-    callback: () => {
-      openModal(PREFERENCES_MODAL_NAME);
-    }
-  });
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/open-shortcut-help',
-    label: (0,external_wp_i18n_namespaceObject.__)('Keyboard shortcuts'),
-    icon: library_keyboard,
-    callback: () => {
-      openModal(KEYBOARD_SHORTCUT_HELP_MODAL_NAME);
-    }
-  });
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/toggle-breadcrumbs',
-    label: showBlockBreadcrumbs ? (0,external_wp_i18n_namespaceObject.__)('Hide block breadcrumbs') : (0,external_wp_i18n_namespaceObject.__)('Show block breadcrumbs'),
-    callback: ({
-      close
-    }) => {
-      toggle('core', 'showBlockBreadcrumbs');
-      close();
-      createInfoNotice(showBlockBreadcrumbs ? (0,external_wp_i18n_namespaceObject.__)('Breadcrumbs hidden.') : (0,external_wp_i18n_namespaceObject.__)('Breadcrumbs visible.'), {
-        id: 'core/edit-post/toggle-breadcrumbs/notice',
-        type: 'snackbar'
-      });
-    }
-  });
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/toggle-publish-sidebar',
-    label: isPublishSidebarEnabled ? (0,external_wp_i18n_namespaceObject.__)('Disable pre-publish checks') : (0,external_wp_i18n_namespaceObject.__)('Enable pre-publish checks'),
-    icon: format_list_bullets,
-    callback: ({
-      close
-    }) => {
-      close();
-      toggle('core/edit-post', 'isPublishSidebarEnabled');
-      createInfoNotice(isPublishSidebarEnabled ? (0,external_wp_i18n_namespaceObject.__)('Pre-publish checks disabled.') : (0,external_wp_i18n_namespaceObject.__)('Pre-publish checks enabled.'), {
-        id: 'core/edit-post/publish-sidebar/notice',
-        type: 'snackbar'
-      });
-    }
-  });
-  (0,external_wp_commands_namespaceObject.useCommand)({
-    name: 'core/preview-link',
-    label: (0,external_wp_i18n_namespaceObject.__)('Preview in a new tab'),
-    icon: library_external,
-    callback: async ({
-      close
-    }) => {
-      close();
-      const postId = getCurrentPostId();
-      const link = await __unstableSaveForPreview();
-      window.open(link, `wp-preview-${postId}`);
-    }
-  });
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/layout/index.js
-
-/**
- * External dependencies
- */
-
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-const {
-  getLayoutStyles
-} = unlock(external_wp_blockEditor_namespaceObject.privateApis);
-const {
-  useCommands
-} = unlock(external_wp_coreCommands_namespaceObject.privateApis);
-const {
-  useCommandContext
-} = unlock(external_wp_commands_namespaceObject.privateApis);
-const {
-  InserterSidebar,
-  ListViewSidebar
-} = unlock(external_wp_editor_namespaceObject.privateApis);
-const interfaceLabels = {
-  /* translators: accessibility text for the editor top bar landmark region. */
-  header: (0,external_wp_i18n_namespaceObject.__)('Editor top bar'),
-  /* translators: accessibility text for the editor content landmark region. */
-  body: (0,external_wp_i18n_namespaceObject.__)('Editor content'),
-  /* translators: accessibility text for the editor settings landmark region. */
-  sidebar: (0,external_wp_i18n_namespaceObject.__)('Editor settings'),
-  /* translators: accessibility text for the editor publish landmark region. */
-  actions: (0,external_wp_i18n_namespaceObject.__)('Editor publish'),
-  /* translators: accessibility text for the editor footer landmark region. */
-  footer: (0,external_wp_i18n_namespaceObject.__)('Editor footer')
-};
-function useEditorStyles() {
-  const {
-    hasThemeStyleSupport,
-    editorSettings
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => ({
-    hasThemeStyleSupport: select(store_store).isFeatureActive('themeStyles'),
-    editorSettings: select(external_wp_editor_namespaceObject.store).getEditorSettings()
-  }), []);
-
-  // Compute the default styles.
-  return (0,external_wp_element_namespaceObject.useMemo)(() => {
-    var _editorSettings$style, _editorSettings$style2;
-    const presetStyles = (_editorSettings$style = editorSettings.styles?.filter(style => style.__unstableType && style.__unstableType !== 'theme')) !== null && _editorSettings$style !== void 0 ? _editorSettings$style : [];
-    const defaultEditorStyles = [...editorSettings.defaultEditorStyles, ...presetStyles];
-
-    // Has theme styles if the theme supports them and if some styles were not preset styles (in which case they're theme styles).
-    const hasThemeStyles = hasThemeStyleSupport && presetStyles.length !== ((_editorSettings$style2 = editorSettings.styles?.length) !== null && _editorSettings$style2 !== void 0 ? _editorSettings$style2 : 0);
-
-    // If theme styles are not present or displayed, ensure that
-    // base layout styles are still present in the editor.
-    if (!editorSettings.disableLayoutStyles && !hasThemeStyles) {
-      defaultEditorStyles.push({
-        css: getLayoutStyles({
-          style: {},
-          selector: 'body',
-          hasBlockGapSupport: false,
-          hasFallbackGapSupport: true,
-          fallbackGapValue: '0.5em'
-        })
-      });
-    }
-    return hasThemeStyles ? editorSettings.styles : defaultEditorStyles;
-  }, [editorSettings.defaultEditorStyles, editorSettings.disableLayoutStyles, editorSettings.styles, hasThemeStyleSupport]);
-}
-function Layout({
-  initialPost
-}) {
-  useCommands();
-  useCommonCommands();
-  (0,external_wp_blockEditor_namespaceObject.useBlockCommands)();
-  const isMobileViewport = (0,external_wp_compose_namespaceObject.useViewportMatch)('medium', '<');
-  const isHugeViewport = (0,external_wp_compose_namespaceObject.useViewportMatch)('huge', '>=');
-  const isWideViewport = (0,external_wp_compose_namespaceObject.useViewportMatch)('large');
-  const isLargeViewport = (0,external_wp_compose_namespaceObject.useViewportMatch)('medium');
-  const {
-    openGeneralSidebar,
-    closeGeneralSidebar
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store_store);
-  const {
-    createErrorNotice
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_notices_namespaceObject.store);
-  const {
-    setIsInserterOpened
-  } = (0,external_wp_data_namespaceObject.useDispatch)(external_wp_editor_namespaceObject.store);
-  const {
-    mode,
-    isFullscreenActive,
-    isRichEditingEnabled,
-    sidebarIsOpened,
-    hasActiveMetaboxes,
-    previousShortcut,
-    nextShortcut,
-    hasBlockSelected,
-    isInserterOpened,
-    isListViewOpened,
-    showIconLabels,
-    isDistractionFree,
-    showBlockBreadcrumbs,
-    showMetaBoxes,
-    documentLabel,
-    hasHistory
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      get
-    } = select(external_wp_preferences_namespaceObject.store);
-    const {
-      getEditorSettings,
-      getPostTypeLabel
-    } = select(external_wp_editor_namespaceObject.store);
-    const editorSettings = getEditorSettings();
-    const postTypeLabel = getPostTypeLabel();
-    return {
-      showMetaBoxes: select(external_wp_editor_namespaceObject.store).getRenderingMode() === 'post-only',
-      sidebarIsOpened: !!(select(store).getActiveComplementaryArea(store_store.name) || select(store_store).isPublishSidebarOpened()),
-      isFullscreenActive: select(store_store).isFeatureActive('fullscreenMode'),
-      isInserterOpened: select(external_wp_editor_namespaceObject.store).isInserterOpened(),
-      isListViewOpened: select(external_wp_editor_namespaceObject.store).isListViewOpened(),
-      mode: select(store_store).getEditorMode(),
-      isRichEditingEnabled: editorSettings.richEditingEnabled,
-      hasActiveMetaboxes: select(store_store).hasMetaBoxes(),
-      previousShortcut: select(external_wp_keyboardShortcuts_namespaceObject.store).getAllShortcutKeyCombinations('core/edit-post/previous-region'),
-      nextShortcut: select(external_wp_keyboardShortcuts_namespaceObject.store).getAllShortcutKeyCombinations('core/edit-post/next-region'),
-      showIconLabels: get('core', 'showIconLabels'),
-      isDistractionFree: get('core', 'distractionFree'),
-      showBlockBreadcrumbs: get('core', 'showBlockBreadcrumbs'),
-      // translators: Default label for the Document in the Block Breadcrumb.
-      documentLabel: postTypeLabel || (0,external_wp_i18n_namespaceObject._x)('Document', 'noun'),
-      hasBlockSelected: !!select(external_wp_blockEditor_namespaceObject.store).getBlockSelectionStart(),
-      hasHistory: !!getEditorSettings().onNavigateToPreviousEntityRecord
-    };
-  }, []);
-
-  // Set the right context for the command palette
-  const commandContext = hasBlockSelected ? 'block-selection-edit' : 'post-editor-edit';
-  useCommandContext(commandContext);
-  const styles = useEditorStyles();
-  const openSidebarPanel = () => openGeneralSidebar(hasBlockSelected ? 'edit-post/block' : 'edit-post/document');
-
-  // Inserter and Sidebars are mutually exclusive
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    if (sidebarIsOpened && !isHugeViewport) {
-      setIsInserterOpened(false);
-    }
-  }, [isHugeViewport, setIsInserterOpened, sidebarIsOpened]);
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    if (isInserterOpened && !isHugeViewport) {
-      closeGeneralSidebar();
-    }
-  }, [closeGeneralSidebar, isInserterOpened, isHugeViewport]);
-
-  // Local state for save panel.
-  // Note 'truthy' callback implies an open panel.
-  const [entitiesSavedStatesCallback, setEntitiesSavedStatesCallback] = (0,external_wp_element_namespaceObject.useState)(false);
-  const closeEntitiesSavedStates = (0,external_wp_element_namespaceObject.useCallback)(arg => {
-    if (typeof entitiesSavedStatesCallback === 'function') {
-      entitiesSavedStatesCallback(arg);
-    }
-    setEntitiesSavedStatesCallback(false);
-  }, [entitiesSavedStatesCallback]);
-
-  // We need to add the show-icon-labels class to the body element so it is applied to modals.
-  if (showIconLabels) {
-    document.body.classList.add('show-icon-labels');
-  } else {
-    document.body.classList.remove('show-icon-labels');
-  }
-  const className = classnames_default()('edit-post-layout', 'is-mode-' + mode, {
-    'is-sidebar-opened': sidebarIsOpened,
-    'has-metaboxes': hasActiveMetaboxes,
-    'is-distraction-free': isDistractionFree && isWideViewport,
-    'is-entity-save-view-open': !!entitiesSavedStatesCallback
-  });
-  const secondarySidebarLabel = isListViewOpened ? (0,external_wp_i18n_namespaceObject.__)('Document Overview') : (0,external_wp_i18n_namespaceObject.__)('Block Library');
-  const secondarySidebar = () => {
-    if (mode === 'visual' && isInserterOpened) {
-      return (0,external_React_namespaceObject.createElement)(InserterSidebar, null);
-    }
-    if (mode === 'visual' && isListViewOpened) {
-      return (0,external_React_namespaceObject.createElement)(ListViewSidebar, null);
-    }
+    }, [id, isVisible]);
     return null;
+  }
+
+  // packages/edit-post/build-module/components/meta-boxes/index.mjs
+  var import_jsx_runtime29 = __toESM(require_jsx_runtime(), 1);
+  function MetaBoxes({ location }) {
+    const metaBoxes2 = (0, import_data14.useSelect)(
+      (select3) => select3(store).getMetaBoxesPerLocation(location),
+      [location]
+    );
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+      (metaBoxes2 ?? []).map(({ id }) => /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(MetaBoxVisibility, { id }, id)),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(meta_boxes_area_default, { location })
+    ] });
+  }
+
+  // packages/edit-post/build-module/components/more-menu/index.mjs
+  var import_i18n11 = __toESM(require_i18n(), 1);
+  var import_compose = __toESM(require_compose(), 1);
+  var import_editor16 = __toESM(require_editor(), 1);
+  var import_keycodes = __toESM(require_keycodes(), 1);
+
+  // packages/edit-post/build-module/components/more-menu/manage-patterns-menu-item.mjs
+  var import_core_data6 = __toESM(require_core_data(), 1);
+  var import_data15 = __toESM(require_data(), 1);
+  var import_editor10 = __toESM(require_editor(), 1);
+  var import_i18n6 = __toESM(require_i18n(), 1);
+  var import_url4 = __toESM(require_url(), 1);
+  var import_jsx_runtime30 = __toESM(require_jsx_runtime(), 1);
+  var { MoreMenuItem } = unlock2(import_editor10.privateApis);
+  function ManagePatternsMenuItem() {
+    const url = (0, import_data15.useSelect)((select3) => {
+      const { canUser } = select3(import_core_data6.store);
+      const defaultUrl = (0, import_url4.addQueryArgs)("edit.php", {
+        post_type: "wp_block"
+      });
+      const patternsUrl = (0, import_url4.addQueryArgs)("site-editor.php", {
+        p: "/pattern"
+      });
+      return canUser("create", {
+        kind: "postType",
+        name: "wp_template"
+      }) ? patternsUrl : defaultUrl;
+    }, []);
+    return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(MoreMenuItem, { href: url, children: (0, import_i18n6.__)("Manage patterns") });
+  }
+  var manage_patterns_menu_item_default = ManagePatternsMenuItem;
+
+  // packages/edit-post/build-module/components/more-menu/welcome-guide-menu-item.mjs
+  var import_i18n7 = __toESM(require_i18n(), 1);
+  var import_data16 = __toESM(require_data(), 1);
+  var import_editor11 = __toESM(require_editor(), 1);
+  var import_preferences4 = __toESM(require_preferences(), 1);
+  var import_jsx_runtime31 = __toESM(require_jsx_runtime(), 1);
+  var { MoreMenuItem: MoreMenuItem2 } = unlock2(import_editor11.privateApis);
+  function WelcomeGuideMenuItem() {
+    const isEditingTemplate2 = (0, import_data16.useSelect)(
+      (select3) => select3(import_editor11.store).getCurrentPostType() === "wp_template",
+      []
+    );
+    const { toggle } = (0, import_data16.useDispatch)(import_preferences4.store);
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+      MoreMenuItem2,
+      {
+        onClick: () => toggle(
+          "core/edit-post",
+          isEditingTemplate2 ? "welcomeGuideTemplate" : "welcomeGuide"
+        ),
+        "aria-haspopup": "dialog",
+        children: (0, import_i18n7.__)("Welcome Guide")
+      }
+    );
+  }
+
+  // packages/edit-post/build-module/components/preferences-modal/index.mjs
+  var import_i18n10 = __toESM(require_i18n(), 1);
+  var import_preferences8 = __toESM(require_preferences(), 1);
+  var import_editor15 = __toESM(require_editor(), 1);
+
+  // packages/edit-post/build-module/components/preferences-modal/meta-boxes-section.mjs
+  var import_i18n9 = __toESM(require_i18n(), 1);
+  var import_data19 = __toESM(require_data(), 1);
+  var import_editor14 = __toESM(require_editor(), 1);
+  var import_preferences7 = __toESM(require_preferences(), 1);
+
+  // packages/edit-post/build-module/components/preferences-modal/enable-custom-fields.mjs
+  var import_element25 = __toESM(require_element(), 1);
+  var import_i18n8 = __toESM(require_i18n(), 1);
+  var import_components5 = __toESM(require_components(), 1);
+  var import_data17 = __toESM(require_data(), 1);
+  var import_editor12 = __toESM(require_editor(), 1);
+  var import_preferences5 = __toESM(require_preferences(), 1);
+  var import_url5 = __toESM(require_url(), 1);
+  var import_jsx_runtime32 = __toESM(require_jsx_runtime(), 1);
+  var { PreferenceBaseOption } = unlock2(import_preferences5.privateApis);
+  function submitCustomFieldsForm() {
+    const customFieldsForm = document.getElementById(
+      "toggle-custom-fields-form"
+    );
+    customFieldsForm.querySelector('[name="_wp_http_referer"]').setAttribute("value", (0, import_url5.getPathAndQueryString)(window.location.href));
+    customFieldsForm.submit();
+  }
+  function CustomFieldsConfirmation({ willEnable }) {
+    const [isReloading, setIsReloading] = (0, import_element25.useState)(false);
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "edit-post-preferences-modal__custom-fields-confirmation-message", children: (0, import_i18n8.__)(
+        "A page reload is required for this change. Make sure your content is saved before reloading."
+      ) }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+        import_components5.Button,
+        {
+          __next40pxDefaultSize: true,
+          variant: "secondary",
+          isBusy: isReloading,
+          accessibleWhenDisabled: true,
+          disabled: isReloading,
+          onClick: () => {
+            setIsReloading(true);
+            submitCustomFieldsForm();
+          },
+          children: willEnable ? (0, import_i18n8.__)("Show & Reload Page") : (0, import_i18n8.__)("Hide & Reload Page")
+        }
+      )
+    ] });
+  }
+  function EnableCustomFieldsOption({ label }) {
+    const areCustomFieldsEnabled = (0, import_data17.useSelect)((select3) => {
+      return !!select3(import_editor12.store).getEditorSettings().enableCustomFields;
+    }, []);
+    const [isChecked, setIsChecked] = (0, import_element25.useState)(areCustomFieldsEnabled);
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+      PreferenceBaseOption,
+      {
+        label,
+        isChecked,
+        onChange: setIsChecked,
+        children: isChecked !== areCustomFieldsEnabled && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(CustomFieldsConfirmation, { willEnable: isChecked })
+      }
+    );
+  }
+
+  // packages/edit-post/build-module/components/preferences-modal/enable-panel.mjs
+  var import_data18 = __toESM(require_data(), 1);
+  var import_editor13 = __toESM(require_editor(), 1);
+  var import_preferences6 = __toESM(require_preferences(), 1);
+  var import_jsx_runtime33 = __toESM(require_jsx_runtime(), 1);
+  var { PreferenceBaseOption: PreferenceBaseOption2 } = unlock2(import_preferences6.privateApis);
+  function EnablePanelOption(props) {
+    const { toggleEditorPanelEnabled: toggleEditorPanelEnabled2 } = (0, import_data18.useDispatch)(import_editor13.store);
+    const { isChecked, isRemoved } = (0, import_data18.useSelect)(
+      (select3) => {
+        const { isEditorPanelEnabled: isEditorPanelEnabled2, isEditorPanelRemoved: isEditorPanelRemoved2 } = select3(import_editor13.store);
+        return {
+          isChecked: isEditorPanelEnabled2(props.panelName),
+          isRemoved: isEditorPanelRemoved2(props.panelName)
+        };
+      },
+      [props.panelName]
+    );
+    if (isRemoved) {
+      return null;
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+      PreferenceBaseOption2,
+      {
+        isChecked,
+        onChange: () => toggleEditorPanelEnabled2(props.panelName),
+        ...props
+      }
+    );
+  }
+
+  // packages/edit-post/build-module/components/preferences-modal/meta-boxes-section.mjs
+  var import_jsx_runtime34 = __toESM(require_jsx_runtime(), 1);
+  var { PreferencesModalSection } = unlock2(import_preferences7.privateApis);
+  function MetaBoxesSection(sectionProps) {
+    const { areCustomFieldsRegistered, metaBoxes: metaBoxes2 } = (0, import_data19.useSelect)((select3) => {
+      const { getEditorSettings } = select3(import_editor14.store);
+      const { getAllMetaBoxes: getAllMetaBoxes2 } = select3(store);
+      return {
+        areCustomFieldsRegistered: getEditorSettings().enableCustomFields !== void 0,
+        metaBoxes: getAllMetaBoxes2()
+      };
+    }, []);
+    const thirdPartyMetaBoxes = metaBoxes2.filter(
+      ({ id }) => id !== "postcustom"
+    );
+    if (!areCustomFieldsRegistered && thirdPartyMetaBoxes.length === 0) {
+      return null;
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(PreferencesModalSection, { ...sectionProps, children: [
+      areCustomFieldsRegistered && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(EnableCustomFieldsOption, { label: (0, import_i18n9.__)("Custom fields") }),
+      thirdPartyMetaBoxes.map(({ id, title }) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+        EnablePanelOption,
+        {
+          label: title,
+          panelName: `meta-box-${id}`
+        },
+        id
+      ))
+    ] });
+  }
+
+  // packages/edit-post/build-module/components/preferences-modal/index.mjs
+  var import_jsx_runtime35 = __toESM(require_jsx_runtime(), 1);
+  var { PreferenceToggleControl } = unlock2(import_preferences8.privateApis);
+  var { PreferencesModal } = unlock2(import_editor15.privateApis);
+  function EditPostPreferencesModal() {
+    const extraSections = {
+      general: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(MetaBoxesSection, { title: (0, import_i18n10.__)("Advanced") }),
+      appearance: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+        PreferenceToggleControl,
+        {
+          scope: "core/edit-post",
+          featureName: "themeStyles",
+          help: (0, import_i18n10.__)("Make the editor look like your theme."),
+          label: (0, import_i18n10.__)("Use theme styles")
+        }
+      )
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(PreferencesModal, { extraSections });
+  }
+
+  // packages/edit-post/build-module/components/more-menu/index.mjs
+  var import_jsx_runtime36 = __toESM(require_jsx_runtime(), 1);
+  var { MoreMenuPreferenceItem, ToolsMoreMenuGroup, ViewMoreMenuGroup } = unlock2(import_editor16.privateApis);
+  var MoreMenu = () => {
+    const isLargeViewport = (0, import_compose.useViewportMatch)("large");
+    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+      isLargeViewport && /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(ViewMoreMenuGroup, { children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
+        MoreMenuPreferenceItem,
+        {
+          scope: "core/edit-post",
+          name: "fullscreenMode",
+          label: (0, import_i18n11.__)("Fullscreen mode"),
+          info: (0, import_i18n11.__)("Show and hide the admin user interface"),
+          messageActivated: (0, import_i18n11.__)("Fullscreen mode activated."),
+          messageDeactivated: (0, import_i18n11.__)(
+            "Fullscreen mode deactivated."
+          ),
+          shortcut: import_keycodes.keyboardShortcut.secondary("f")
+        }
+      ) }),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(ToolsMoreMenuGroup, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(manage_patterns_menu_item_default, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(WelcomeGuideMenuItem, {})
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(EditPostPreferencesModal, {})
+    ] });
   };
-  function onPluginAreaError(name) {
-    createErrorNotice((0,external_wp_i18n_namespaceObject.sprintf)( /* translators: %s: plugin name */
-    (0,external_wp_i18n_namespaceObject.__)('The "%s" plugin has encountered an error and cannot be rendered.'), name));
+  var more_menu_default = MoreMenu;
+
+  // packages/edit-post/build-module/components/welcome-guide/index.mjs
+  var import_data22 = __toESM(require_data(), 1);
+
+  // packages/edit-post/build-module/components/welcome-guide/default.mjs
+  var import_data20 = __toESM(require_data(), 1);
+  var import_components6 = __toESM(require_components(), 1);
+  var import_i18n12 = __toESM(require_i18n(), 1);
+  var import_element26 = __toESM(require_element(), 1);
+
+  // packages/edit-post/build-module/components/welcome-guide/image.mjs
+  var import_jsx_runtime37 = __toESM(require_jsx_runtime(), 1);
+  function WelcomeGuideImage({ nonAnimatedSrc, animatedSrc }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("picture", { className: "edit-post-welcome-guide__image", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
+        "source",
+        {
+          srcSet: nonAnimatedSrc,
+          media: "(prefers-reduced-motion: reduce)"
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("img", { src: animatedSrc, width: "312", height: "240", alt: "" })
+    ] });
   }
-  return (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, (0,external_React_namespaceObject.createElement)(fullscreen_mode, {
-    isActive: isFullscreenActive
-  }), (0,external_React_namespaceObject.createElement)(browser_url, {
-    hasHistory: hasHistory
-  }), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.UnsavedChangesWarning, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.AutosaveMonitor, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.LocalAutosaveMonitor, null), (0,external_React_namespaceObject.createElement)(keyboard_shortcuts, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.EditorKeyboardShortcutsRegister, null), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.EditorKeyboardShortcuts, null), (0,external_React_namespaceObject.createElement)(interface_skeleton, {
-    isDistractionFree: isDistractionFree && isWideViewport,
-    className: className,
-    labels: {
-      ...interfaceLabels,
-      secondarySidebar: secondarySidebarLabel
-    },
-    header: (0,external_React_namespaceObject.createElement)(header, {
-      setEntitiesSavedStatesCallback: setEntitiesSavedStatesCallback,
-      initialPost: initialPost
-    }),
-    editorNotices: (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.EditorNotices, null),
-    secondarySidebar: secondarySidebar(),
-    sidebar: (!isMobileViewport || sidebarIsOpened) && (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, !isMobileViewport && !sidebarIsOpened && (0,external_React_namespaceObject.createElement)("div", {
-      className: "edit-post-layout__toggle-sidebar-panel"
-    }, (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.Button, {
-      variant: "secondary",
-      className: "edit-post-layout__toggle-sidebar-panel-button",
-      onClick: openSidebarPanel,
-      "aria-expanded": false
-    }, hasBlockSelected ? (0,external_wp_i18n_namespaceObject.__)('Open block settings') : (0,external_wp_i18n_namespaceObject.__)('Open document settings'))), (0,external_React_namespaceObject.createElement)(complementary_area.Slot, {
-      scope: "core/edit-post"
-    })),
-    notices: (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.EditorSnackbars, null),
-    content: (0,external_React_namespaceObject.createElement)(external_React_namespaceObject.Fragment, null, !isDistractionFree && (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.EditorNotices, null), (mode === 'text' || !isRichEditingEnabled) && (0,external_React_namespaceObject.createElement)(TextEditor, null), !isLargeViewport && (0,external_React_namespaceObject.createElement)(external_wp_blockEditor_namespaceObject.BlockToolbar, {
-      hideDragHandle: true
-    }), isRichEditingEnabled && mode === 'visual' && (0,external_React_namespaceObject.createElement)(VisualEditor, {
-      styles: styles
-    }), !isDistractionFree && showMetaBoxes && (0,external_React_namespaceObject.createElement)("div", {
-      className: "edit-post-layout__metaboxes"
-    }, (0,external_React_namespaceObject.createElement)(MetaBoxes, {
-      location: "normal"
-    }), (0,external_React_namespaceObject.createElement)(MetaBoxes, {
-      location: "advanced"
-    })), isMobileViewport && sidebarIsOpened && (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.ScrollLock, null)),
-    footer: !isDistractionFree && !isMobileViewport && showBlockBreadcrumbs && isRichEditingEnabled && mode === 'visual' && (0,external_React_namespaceObject.createElement)("div", {
-      className: "edit-post-layout__footer"
-    }, (0,external_React_namespaceObject.createElement)(external_wp_blockEditor_namespaceObject.BlockBreadcrumb, {
-      rootLabelText: documentLabel
-    })),
-    actions: (0,external_React_namespaceObject.createElement)(ActionsPanel, {
-      closeEntitiesSavedStates: closeEntitiesSavedStates,
-      isEntitiesSavedStatesOpen: entitiesSavedStatesCallback,
-      setEntitiesSavedStatesCallback: setEntitiesSavedStatesCallback
-    }),
-    shortcuts: {
-      previous: previousShortcut,
-      next: nextShortcut
-    }
-  }), (0,external_React_namespaceObject.createElement)(EditPostPreferencesModal, null), (0,external_React_namespaceObject.createElement)(keyboard_shortcut_help_modal, null), (0,external_React_namespaceObject.createElement)(WelcomeGuide, null), (0,external_React_namespaceObject.createElement)(InitPatternModal, null), (0,external_React_namespaceObject.createElement)(StartPageOptions, null), (0,external_React_namespaceObject.createElement)(external_wp_plugins_namespaceObject.PluginArea, {
-    onError: onPluginAreaError
-  }), !isDistractionFree && (0,external_React_namespaceObject.createElement)(settings_sidebar, null));
-}
-/* harmony default export */ const components_layout = (Layout);
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/editor-initialization/listener-hooks.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-/**
- * This listener hook monitors for block selection and triggers the appropriate
- * sidebar state.
- *
- * @param {number} postId The current post id.
- */
-const useBlockSelectionListener = postId => {
-  const {
-    hasBlockSelection,
-    isEditorSidebarOpened,
-    isDistractionFree
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    const {
-      get
-    } = select(external_wp_preferences_namespaceObject.store);
-    return {
-      hasBlockSelection: !!select(external_wp_blockEditor_namespaceObject.store).getBlockSelectionStart(),
-      isEditorSidebarOpened: select(constants_STORE_NAME).isEditorSidebarOpened(),
-      isDistractionFree: get('core', 'distractionFree')
-    };
-  }, [postId]);
-  const {
-    openGeneralSidebar
-  } = (0,external_wp_data_namespaceObject.useDispatch)(constants_STORE_NAME);
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    if (!isEditorSidebarOpened || isDistractionFree) {
-      return;
-    }
-    if (hasBlockSelection) {
-      openGeneralSidebar('edit-post/block');
-    } else {
-      openGeneralSidebar('edit-post/document');
-    }
-  }, [hasBlockSelection, isEditorSidebarOpened]);
-};
-
-/**
- * This listener hook monitors any change in permalink and updates the view
- * post link in the admin bar.
- *
- * @param {number} postId
- */
-const useUpdatePostLinkListener = postId => {
-  const {
-    newPermalink
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => ({
-    newPermalink: select(external_wp_editor_namespaceObject.store).getCurrentPost().link
-  }), [postId]);
-  const nodeToUpdate = (0,external_wp_element_namespaceObject.useRef)();
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    nodeToUpdate.current = document.querySelector(VIEW_AS_PREVIEW_LINK_SELECTOR) || document.querySelector(VIEW_AS_LINK_SELECTOR);
-  }, [postId]);
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    if (!newPermalink || !nodeToUpdate.current) {
-      return;
-    }
-    nodeToUpdate.current.setAttribute('href', newPermalink);
-  }, [newPermalink]);
-};
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/editor-initialization/index.js
-/**
- * Internal dependencies
- */
-
-
-/**
- * Data component used for initializing the editor and re-initializes
- * when postId changes or on unmount.
- *
- * @param {number} postId The id of the post.
- * @return {null} This is a data component so does not render any ui.
- */
-function EditorInitialization({
-  postId
-}) {
-  useBlockSelectionListener(postId);
-  useUpdatePostLinkListener(postId);
-  return null;
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/hooks/use-navigate-to-entity-record.js
-/**
- * WordPress dependencies
- */
-
-
-/**
- * A hook that records the 'entity' history in the post editor as a user
- * navigates between editing a post and editing the post template or patterns.
- *
- * Implemented as a stack, so a little similar to the browser history API.
- *
- * Used to control displaying UI elements like the back button.
- *
- * @param {number} initialPostId   The post id of the post when the editor loaded.
- * @param {string} initialPostType The post type of the post when the editor loaded.
- *
- * @return {Object} An object containing the `currentPost` variable and
- *                 `onNavigateToEntityRecord` and `onNavigateToPreviousEntityRecord` functions.
- */
-function useNavigateToEntityRecord(initialPostId, initialPostType) {
-  const [postHistory, dispatch] = (0,external_wp_element_namespaceObject.useReducer)((historyState, {
-    type,
-    post
-  }) => {
-    if (type === 'push') {
-      return [...historyState, post];
-    }
-    if (type === 'pop') {
-      // Try to leave one item in the history.
-      if (historyState.length > 1) {
-        return historyState.slice(0, -1);
+  // packages/edit-post/build-module/components/welcome-guide/default.mjs
+  var import_jsx_runtime38 = __toESM(require_jsx_runtime(), 1);
+  function WelcomeGuideDefault() {
+    const { toggleFeature: toggleFeature2 } = (0, import_data20.useDispatch)(store);
+    return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
+      import_components6.Guide,
+      {
+        className: "edit-post-welcome-guide",
+        contentLabel: (0, import_i18n12.__)("Welcome to the editor"),
+        finishButtonText: (0, import_i18n12.__)("Get started"),
+        onFinish: () => toggleFeature2("welcomeGuide"),
+        pages: [
+          {
+            image: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
+              WelcomeGuideImage,
+              {
+                nonAnimatedSrc: "https://s.w.org/images/block-editor/welcome-canvas.svg",
+                animatedSrc: "https://s.w.org/images/block-editor/welcome-canvas.gif"
+              }
+            ),
+            content: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("h1", { className: "edit-post-welcome-guide__heading", children: (0, import_i18n12.__)("Welcome to the editor") }),
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("p", { className: "edit-post-welcome-guide__text", children: (0, import_i18n12.__)(
+                "In the WordPress editor, each paragraph, image, or video is presented as a distinct \u201Cblock\u201D of content."
+              ) })
+            ] })
+          },
+          {
+            image: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
+              WelcomeGuideImage,
+              {
+                nonAnimatedSrc: "https://s.w.org/images/block-editor/welcome-editor.svg",
+                animatedSrc: "https://s.w.org/images/block-editor/welcome-editor.gif"
+              }
+            ),
+            content: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("h1", { className: "edit-post-welcome-guide__heading", children: (0, import_i18n12.__)("Customize each block") }),
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("p", { className: "edit-post-welcome-guide__text", children: (0, import_i18n12.__)(
+                "Each block comes with its own set of controls for changing things like color, width, and alignment. These will show and hide automatically when you have a block selected."
+              ) })
+            ] })
+          },
+          {
+            image: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
+              WelcomeGuideImage,
+              {
+                nonAnimatedSrc: "https://s.w.org/images/block-editor/welcome-library.svg",
+                animatedSrc: "https://s.w.org/images/block-editor/welcome-library.gif"
+              }
+            ),
+            content: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("h1", { className: "edit-post-welcome-guide__heading", children: (0, import_i18n12.__)("Explore all blocks") }),
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("p", { className: "edit-post-welcome-guide__text", children: (0, import_element26.createInterpolateElement)(
+                (0, import_i18n12.__)(
+                  "All of the blocks available to you live in the block library. You\u2019ll find it wherever you see the <InserterIconImage /> icon."
+                ),
+                {
+                  InserterIconImage: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
+                    "img",
+                    {
+                      alt: (0, import_i18n12.__)("inserter"),
+                      src: "data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='18' height='18' rx='2' fill='%231E1E1E'/%3E%3Cpath d='M9.22727 4V14M4 8.77273H14' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E%0A"
+                    }
+                  )
+                }
+              ) })
+            ] })
+          },
+          {
+            image: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
+              WelcomeGuideImage,
+              {
+                nonAnimatedSrc: "https://s.w.org/images/block-editor/welcome-documentation.svg",
+                animatedSrc: "https://s.w.org/images/block-editor/welcome-documentation.gif"
+              }
+            ),
+            content: /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("h1", { className: "edit-post-welcome-guide__heading", children: (0, import_i18n12.__)("Learn more") }),
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("p", { className: "edit-post-welcome-guide__text", children: (0, import_element26.createInterpolateElement)(
+                (0, import_i18n12.__)(
+                  "New to the block editor? Want to learn more about using it? <a>Here's a detailed guide.</a>"
+                ),
+                {
+                  a: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
+                    import_components6.ExternalLink,
+                    {
+                      href: (0, import_i18n12.__)(
+                        "https://wordpress.org/documentation/article/wordpress-block-editor/"
+                      )
+                    }
+                  )
+                }
+              ) })
+            ] })
+          }
+        ]
       }
+    );
+  }
+
+  // packages/edit-post/build-module/components/welcome-guide/template.mjs
+  var import_data21 = __toESM(require_data(), 1);
+  var import_components7 = __toESM(require_components(), 1);
+  var import_i18n13 = __toESM(require_i18n(), 1);
+  var import_jsx_runtime39 = __toESM(require_jsx_runtime(), 1);
+  function WelcomeGuideTemplate() {
+    const { toggleFeature: toggleFeature2 } = (0, import_data21.useDispatch)(store);
+    return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+      import_components7.Guide,
+      {
+        className: "edit-template-welcome-guide",
+        contentLabel: (0, import_i18n13.__)("Welcome to the template editor"),
+        finishButtonText: (0, import_i18n13.__)("Get started"),
+        onFinish: () => toggleFeature2("welcomeGuideTemplate"),
+        pages: [
+          {
+            image: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+              WelcomeGuideImage,
+              {
+                nonAnimatedSrc: "https://s.w.org/images/block-editor/welcome-template-editor.svg",
+                animatedSrc: "https://s.w.org/images/block-editor/welcome-template-editor.gif"
+              }
+            ),
+            content: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("h1", { className: "edit-post-welcome-guide__heading", children: (0, import_i18n13.__)("Welcome to the template editor") }),
+              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "edit-post-welcome-guide__text", children: (0, import_i18n13.__)(
+                "Templates help define the layout of the site. You can customize all aspects of your posts and pages using blocks and patterns in this editor."
+              ) })
+            ] })
+          }
+        ]
+      }
+    );
+  }
+
+  // packages/edit-post/build-module/components/welcome-guide/index.mjs
+  var import_jsx_runtime40 = __toESM(require_jsx_runtime(), 1);
+  function WelcomeGuide({ postType }) {
+    const { isActive, isEditingTemplate: isEditingTemplate2 } = (0, import_data22.useSelect)(
+      (select3) => {
+        const { isFeatureActive: isFeatureActive2 } = select3(store);
+        const _isEditingTemplate = postType === "wp_template";
+        const feature = _isEditingTemplate ? "welcomeGuideTemplate" : "welcomeGuide";
+        return {
+          isActive: isFeatureActive2(feature),
+          isEditingTemplate: _isEditingTemplate
+        };
+      },
+      [postType]
+    );
+    if (!isActive) {
+      return null;
     }
-    return historyState;
-  }, [{
+    return isEditingTemplate2 ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(WelcomeGuideTemplate, {}) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(WelcomeGuideDefault, {});
+  }
+
+  // packages/edit-post/build-module/commands/use-commands.mjs
+  var import_data23 = __toESM(require_data(), 1);
+  var import_i18n14 = __toESM(require_i18n(), 1);
+  var import_commands = __toESM(require_commands(), 1);
+  var import_preferences9 = __toESM(require_preferences(), 1);
+  var import_notices2 = __toESM(require_notices(), 1);
+  function useCommands() {
+    const { isFullscreen } = (0, import_data23.useSelect)((select3) => {
+      const { get } = select3(import_preferences9.store);
+      return {
+        isFullscreen: get("core/edit-post", "fullscreenMode")
+      };
+    }, []);
+    const { toggle } = (0, import_data23.useDispatch)(import_preferences9.store);
+    const { createInfoNotice } = (0, import_data23.useDispatch)(import_notices2.store);
+    (0, import_commands.useCommand)({
+      name: "core/toggle-fullscreen-mode",
+      label: isFullscreen ? (0, import_i18n14.__)("Exit fullscreen") : (0, import_i18n14.__)("Enter fullscreen"),
+      icon: fullscreen_default,
+      category: "command",
+      callback: ({ close }) => {
+        toggle("core/edit-post", "fullscreenMode");
+        close();
+        createInfoNotice(
+          isFullscreen ? (0, import_i18n14.__)("Fullscreen off.") : (0, import_i18n14.__)("Fullscreen on."),
+          {
+            id: "core/edit-post/toggle-fullscreen-mode/notice",
+            type: "snackbar",
+            actions: [
+              {
+                label: (0, import_i18n14.__)("Undo"),
+                onClick: () => {
+                  toggle("core/edit-post", "fullscreenMode");
+                }
+              }
+            ]
+          }
+        );
+      }
+    });
+  }
+
+  // packages/edit-post/build-module/hooks/use-navigate-to-entity-record.mjs
+  var import_element27 = __toESM(require_element(), 1);
+  var import_data24 = __toESM(require_data(), 1);
+  var import_editor17 = __toESM(require_editor(), 1);
+  var import_core_data7 = __toESM(require_core_data(), 1);
+  function useNavigateToEntityRecord(initialPostId, initialPostType, defaultRenderingMode) {
+    const registry = (0, import_data24.useRegistry)();
+    const [postHistory, dispatch2] = (0, import_element27.useReducer)(
+      (historyState, { type, post: post2, previousRenderingMode: previousRenderingMode2, selectedBlockClientId }) => {
+        if (type === "push") {
+          const updatedHistory = [...historyState];
+          const currentIndex = updatedHistory.length - 1;
+          updatedHistory[currentIndex] = {
+            ...updatedHistory[currentIndex],
+            selectedBlockClientId
+          };
+          return [...updatedHistory, { post: post2, previousRenderingMode: previousRenderingMode2 }];
+        }
+        if (type === "pop") {
+          if (historyState.length > 1) {
+            return historyState.slice(0, -1);
+          }
+        }
+        return historyState;
+      },
+      [
+        {
+          post: { postId: initialPostId, postType: initialPostType }
+        }
+      ]
+    );
+    const { post, previousRenderingMode } = postHistory[postHistory.length - 1];
+    const { getRenderingMode } = (0, import_data24.useSelect)(import_editor17.store);
+    const { setRenderingMode } = (0, import_data24.useDispatch)(import_editor17.store);
+    const { editEntityRecord } = (0, import_data24.useDispatch)(import_core_data7.store);
+    const onNavigateToEntityRecord = (0, import_element27.useCallback)(
+      (params) => {
+        const entityEdits = registry.select(import_core_data7.store).getEntityRecordEdits("postType", post.postType, post.postId);
+        const externalClientId = entityEdits?.selection?.selectionStart?.clientId ?? null;
+        dispatch2({
+          type: "push",
+          post: { postId: params.postId, postType: params.postType },
+          // Save the current rendering mode so we can restore it when navigating back.
+          previousRenderingMode: getRenderingMode(),
+          selectedBlockClientId: externalClientId
+        });
+        setRenderingMode(defaultRenderingMode);
+      },
+      [
+        registry,
+        post.postType,
+        post.postId,
+        getRenderingMode,
+        setRenderingMode,
+        defaultRenderingMode
+      ]
+    );
+    const onNavigateToPreviousEntityRecord = (0, import_element27.useCallback)(() => {
+      if (postHistory.length > 1) {
+        const previousItem = postHistory[postHistory.length - 2];
+        if (previousItem.selectedBlockClientId) {
+          editEntityRecord(
+            "postType",
+            previousItem.post.postType,
+            previousItem.post.postId,
+            {
+              selection: {
+                selectionStart: {
+                  clientId: previousItem.selectedBlockClientId
+                },
+                selectionEnd: {
+                  clientId: previousItem.selectedBlockClientId
+                }
+              }
+            },
+            { undoIgnore: true }
+          );
+        }
+      }
+      dispatch2({
+        type: "pop"
+      });
+      if (previousRenderingMode) {
+        setRenderingMode(previousRenderingMode);
+      }
+    }, [
+      setRenderingMode,
+      previousRenderingMode,
+      postHistory,
+      editEntityRecord
+    ]);
+    return {
+      currentPost: post,
+      onNavigateToEntityRecord,
+      onNavigateToPreviousEntityRecord: postHistory.length > 1 ? onNavigateToPreviousEntityRecord : void 0
+    };
+  }
+
+  // packages/edit-post/build-module/components/meta-boxes/use-meta-box-initialization.mjs
+  var import_data25 = __toESM(require_data(), 1);
+  var import_editor18 = __toESM(require_editor(), 1);
+  var import_core_data8 = __toESM(require_core_data(), 1);
+  var import_element28 = __toESM(require_element(), 1);
+  var useMetaBoxInitialization = (enabled) => {
+    const {
+      isEnabledAndEditorReady,
+      isCollaborationEnabled,
+      hasIncompatibleMetaBoxes,
+      hasActiveMetaBoxes
+    } = (0, import_data25.useSelect)(
+      (select3) => {
+        const {
+          __unstableIsEditorReady,
+          isCollaborationEnabledForCurrentPost
+        } = unlock2(select3(import_editor18.store));
+        return {
+          isEnabledAndEditorReady: enabled && __unstableIsEditorReady(),
+          isCollaborationEnabled: isCollaborationEnabledForCurrentPost(),
+          hasIncompatibleMetaBoxes: enabled ? select3(store).getAllMetaBoxes().some((metaBox) => !metaBox.__rtc_compatible) : false,
+          hasActiveMetaBoxes: enabled && select3(store).hasMetaBoxes()
+        };
+      },
+      [enabled]
+    );
+    const { setCollaborationSupported } = unlock2((0, import_data25.useDispatch)(import_core_data8.store));
+    const { updateEditorSettings } = (0, import_data25.useDispatch)(import_editor18.store);
+    const { initializeMetaBoxes: initializeMetaBoxes2 } = (0, import_data25.useDispatch)(store);
+    (0, import_element28.useEffect)(() => {
+      if (isEnabledAndEditorReady) {
+        initializeMetaBoxes2();
+        if (isCollaborationEnabled && hasIncompatibleMetaBoxes) {
+          setCollaborationSupported(false);
+        }
+        if (hasActiveMetaBoxes) {
+          updateEditorSettings({ disableVisualRevisions: true });
+        }
+      }
+    }, [
+      isEnabledAndEditorReady,
+      initializeMetaBoxes2,
+      isCollaborationEnabled,
+      setCollaborationSupported,
+      hasIncompatibleMetaBoxes,
+      hasActiveMetaBoxes,
+      updateEditorSettings
+    ]);
+  };
+
+  // packages/edit-post/build-module/components/layout/index.mjs
+  var import_jsx_runtime41 = __toESM(require_jsx_runtime(), 1);
+  var { useCommandContext } = unlock2(import_commands2.privateApis);
+  var { useDrag } = unlock2(import_components8.privateApis);
+  var { Editor, FullscreenMode, UploadProgressSnackbar } = unlock2(import_editor19.privateApis);
+  var DESIGN_POST_TYPES = [
+    "wp_template",
+    "wp_template_part",
+    "wp_block",
+    "wp_navigation"
+  ];
+  function useEditorStyles(settings) {
+    const { hasThemeStyleSupport } = (0, import_data26.useSelect)((select3) => {
+      return {
+        hasThemeStyleSupport: select3(store).isFeatureActive("themeStyles")
+      };
+    }, []);
+    return (0, import_element29.useMemo)(() => {
+      const presetStyles = settings.styles?.filter(
+        (style) => style.__unstableType && style.__unstableType !== "theme"
+      ) ?? [];
+      const defaultEditorStyles = [
+        ...settings?.defaultEditorStyles ?? [],
+        ...presetStyles
+      ];
+      const hasThemeStyles = hasThemeStyleSupport && presetStyles.length !== (settings.styles?.length ?? 0);
+      if (!settings.disableLayoutStyles && !hasThemeStyles) {
+        defaultEditorStyles.push({
+          css: getLayoutStyles({
+            style: {},
+            selector: "body",
+            hasBlockGapSupport: false,
+            hasFallbackGapSupport: true,
+            fallbackGapValue: "0.5em"
+          })
+        });
+      }
+      return hasThemeStyles ? settings.styles ?? [] : defaultEditorStyles;
+    }, [
+      settings.defaultEditorStyles,
+      settings.disableLayoutStyles,
+      settings.styles,
+      hasThemeStyleSupport
+    ]);
+  }
+  function MetaBoxesMain() {
+    const [isOpen, openHeight, hasAnyVisible] = (0, import_data26.useSelect)((select3) => {
+      const { get } = select3(import_preferences10.store);
+      const { isMetaBoxLocationVisible: isMetaBoxLocationVisible2 } = select3(store);
+      return [
+        !!get("core/edit-post", "metaBoxesMainIsOpen"),
+        get("core/edit-post", "metaBoxesMainOpenHeight"),
+        isMetaBoxLocationVisible2("normal") || isMetaBoxLocationVisible2("advanced") || isMetaBoxLocationVisible2("side")
+      ];
+    }, []);
+    const { set: setPreference } = (0, import_data26.useDispatch)(import_preferences10.store);
+    const isShort = (0, import_compose2.useMediaQuery)("(max-height: 549px)");
+    const [{ min: min2 = 0, max: max2 }, setHeightConstraints] = (0, import_element29.useState)(() => ({}));
+    const effectSizeConstraints = (0, import_compose2.useRefEffect)((node) => {
+      const container = node.closest(
+        ".interface-interface-skeleton__content"
+      );
+      if (!container) {
+        return;
+      }
+      const noticeContainer = container.querySelector(".editor-notices");
+      const resizeHandle = container.querySelector(
+        ".edit-post-meta-boxes-main__presenter"
+      );
+      const deriveConstraints = () => {
+        const fullHeight = container.offsetHeight;
+        let nextMax = fullHeight;
+        if (noticeContainer) {
+          nextMax -= noticeContainer.offsetHeight;
+        }
+        const nextMin = resizeHandle?.offsetHeight ?? 0;
+        setHeightConstraints({ min: nextMin, max: nextMax });
+      };
+      const observer = new window.ResizeObserver(deriveConstraints);
+      observer.observe(container);
+      if (noticeContainer) {
+        observer.observe(noticeContainer);
+      }
+      return () => observer.disconnect();
+    }, []);
+    const metaBoxesMainRef = (0, import_element29.useRef)();
+    const setMainRefs = (0, import_compose2.useMergeRefs)([
+      metaBoxesMainRef,
+      effectSizeConstraints
+    ]);
+    const separatorRef = (0, import_element29.useRef)();
+    const separatorHelpId = (0, import_element29.useId)();
+    const heightRef = (0, import_element29.useRef)();
+    const getAriaValueNow = (height) => Math.round((height - min2) / (max2 - min2) * 100);
+    const persistIsOpen = (to = !isOpen) => setPreference("core/edit-post", "metaBoxesMainIsOpen", to);
+    const applyHeight = (candidateHeight = "auto", isPersistent) => {
+      let styleHeight;
+      if (candidateHeight === "auto") {
+        isPersistent = false;
+        styleHeight = candidateHeight;
+      } else {
+        candidateHeight = Math.min(max2, Math.max(min2, candidateHeight));
+        heightRef.current = candidateHeight;
+        styleHeight = `${candidateHeight}px`;
+      }
+      if (isPersistent) {
+        setPreference(
+          "core/edit-post",
+          "metaBoxesMainOpenHeight",
+          candidateHeight
+        );
+      } else {
+        metaBoxesMainRef.current.style.height = styleHeight;
+        if (!isShort) {
+          separatorRef.current.ariaValueNow = getAriaValueNow(candidateHeight);
+        }
+      }
+    };
+    const bindDragGesture = useDrag(
+      ({ movement, first, last, memo, tap, args }) => {
+        const pane = metaBoxesMainRef.current;
+        const [, yMovement] = movement;
+        if (first) {
+          pane.classList.add("is-resizing");
+          let fromHeight = heightRef.current ?? pane.offsetHeight;
+          if (isOpen) {
+            if (fromHeight > max2) {
+              fromHeight = max2;
+            }
+          } else {
+            fromHeight = min2;
+          }
+          applyHeight(fromHeight - yMovement);
+          return { fromHeight };
+        }
+        if (!first && !last && !tap) {
+          applyHeight(memo.fromHeight - yMovement);
+          return memo;
+        }
+        pane.classList.remove("is-resizing");
+        if (tap) {
+          const [onTap] = args;
+          onTap?.();
+          return;
+        }
+        const nextIsOpen = heightRef.current > min2;
+        persistIsOpen(nextIsOpen);
+        applyHeight(heightRef.current, nextIsOpen);
+      },
+      { keyboardDisplacement: 20, filterTaps: true }
+    );
+    if (!hasAnyVisible) {
+      return;
+    }
+    const contents = /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(
+      "div",
+      {
+        className: "edit-post-layout__metaboxes edit-post-meta-boxes-main__liner",
+        hidden: !isOpen,
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(MetaBoxes, { location: "normal" }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(MetaBoxes, { location: "advanced" })
+        ]
+      }
+    );
+    const isAutoHeight = openHeight === void 0;
+    const usedOpenHeight = isShort ? "auto" : openHeight;
+    const usedHeight = isOpen ? usedOpenHeight : min2;
+    const usedAriaValueNow = max2 === void 0 || isAutoHeight ? 50 : getAriaValueNow(usedHeight);
+    const paneLabel = (0, import_i18n15.__)("Meta Boxes");
+    const toggle = /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(
+      "button",
+      {
+        "aria-expanded": isOpen,
+        onClick: ({ detail }) => {
+          if (isShort || !detail) {
+            persistIsOpen();
+          }
+        },
+        ...!isShort && bindDragGesture(persistIsOpen),
+        children: [
+          paneLabel,
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_components8.Icon, { icon: isOpen ? chevron_up_default : chevron_down_default })
+        ]
+      }
+    );
+    const separator = !isShort && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(tooltip_exports.Root, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
+          tooltip_exports.Trigger,
+          {
+            render: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
+              "button",
+              {
+                ref: separatorRef,
+                role: "separator",
+                "aria-valuenow": usedAriaValueNow,
+                "aria-label": (0, import_i18n15.__)("Drag to resize"),
+                "aria-describedby": separatorHelpId,
+                ...bindDragGesture()
+              }
+            )
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(tooltip_exports.Popup, { children: (0, import_i18n15.__)("Drag to resize") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(VisuallyHidden, { id: separatorHelpId, children: (0, import_i18n15.__)(
+        "Use up and down arrow keys to resize the meta box pane."
+      ) })
+    ] });
+    return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(
+      navigable_region_default,
+      {
+        ariaLabel: paneLabel,
+        ref: setMainRefs,
+        className: clsx_default(
+          "edit-post-meta-boxes-main",
+          !isShort && "is-resizable"
+        ),
+        style: { height: usedHeight },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "edit-post-meta-boxes-main__presenter", children: [
+            toggle,
+            separator
+          ] }),
+          contents
+        ]
+      }
+    );
+  }
+  function Layout({
     postId: initialPostId,
-    postType: initialPostType
-  }]);
-  const initialPost = (0,external_wp_element_namespaceObject.useMemo)(() => {
-    return {
-      type: initialPostType,
-      id: initialPostId
-    };
-  }, [initialPostType, initialPostId]);
-  const onNavigateToEntityRecord = (0,external_wp_element_namespaceObject.useCallback)(params => {
-    dispatch({
-      type: 'push',
-      post: {
-        postId: params.postId,
-        postType: params.postType
-      }
-    });
-  }, []);
-  const onNavigateToPreviousEntityRecord = (0,external_wp_element_namespaceObject.useCallback)(() => {
-    dispatch({
-      type: 'pop'
-    });
-  }, []);
-  const currentPost = postHistory[postHistory.length - 1];
-  return {
-    currentPost,
-    initialPost,
-    onNavigateToEntityRecord,
-    onNavigateToPreviousEntityRecord: postHistory.length > 1 ? onNavigateToPreviousEntityRecord : undefined
-  };
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/editor.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-
-const {
-  ExperimentalEditorProvider
-} = unlock(external_wp_editor_namespaceObject.privateApis);
-const {
-  BlockRemovalWarningModal
-} = unlock(external_wp_blockEditor_namespaceObject.privateApis);
-// Prevent accidental removal of certain blocks, asking the user for
-// confirmation.
-const blockRemovalRules = {
-  'bindings/core/pattern-overrides': (0,external_wp_i18n_namespaceObject.__)('Blocks from synced patterns that can have overriden content.')
-};
-function Editor({
-  postId: initialPostId,
-  postType: initialPostType,
-  settings,
-  initialEdits,
-  ...props
-}) {
-  const {
-    initialPost,
-    currentPost,
-    onNavigateToEntityRecord,
-    onNavigateToPreviousEntityRecord
-  } = useNavigateToEntityRecord(initialPostId, initialPostType);
-  const {
-    hasInlineToolbar,
-    post,
-    preferredStyleVariations,
-    template
-  } = (0,external_wp_data_namespaceObject.useSelect)(select => {
-    var _getPostType$viewable;
+    postType: initialPostType,
+    settings,
+    initialEdits
+  }) {
+    useCommands();
+    const { createErrorNotice } = (0, import_data26.useDispatch)(import_notices3.store);
     const {
-      isFeatureActive,
-      getEditedPostTemplate
-    } = select(store_store);
+      currentPost: { postId: currentPostId, postType: currentPostType },
+      onNavigateToEntityRecord,
+      onNavigateToPreviousEntityRecord
+    } = useNavigateToEntityRecord(
+      initialPostId,
+      initialPostType,
+      "post-only"
+    );
+    const isEditingTemplate2 = currentPostType === "wp_template";
     const {
-      getEntityRecord,
-      getPostType,
-      canUser
-    } = select(external_wp_coreData_namespaceObject.store);
-    const {
-      getEditorSettings
-    } = select(external_wp_editor_namespaceObject.store);
-    const postObject = getEntityRecord('postType', currentPost.postType, currentPost.postId);
-    const supportsTemplateMode = getEditorSettings().supportsTemplateMode;
-    const isViewable = (_getPostType$viewable = getPostType(currentPost.postType)?.viewable) !== null && _getPostType$viewable !== void 0 ? _getPostType$viewable : false;
-    const canEditTemplate = canUser('create', 'templates');
-    return {
-      hasInlineToolbar: isFeatureActive('inlineToolbar'),
-      preferredStyleVariations: select(external_wp_preferences_namespaceObject.store).get('core/edit-post', 'preferredStyleVariations'),
-      template: supportsTemplateMode && isViewable && canEditTemplate && currentPost.postType !== 'wp_template' ? getEditedPostTemplate() : null,
-      post: postObject
-    };
-  }, [currentPost.postType, currentPost.postId]);
-  const {
-    updatePreferredStyleVariations
-  } = (0,external_wp_data_namespaceObject.useDispatch)(store_store);
-  const editorSettings = (0,external_wp_element_namespaceObject.useMemo)(() => ({
-    ...settings,
-    onNavigateToEntityRecord,
-    onNavigateToPreviousEntityRecord,
-    defaultRenderingMode: 'post-only',
-    __experimentalPreferredStyleVariations: {
-      value: preferredStyleVariations,
-      onChange: updatePreferredStyleVariations
-    },
-    hasInlineToolbar
-  }), [settings, hasInlineToolbar, preferredStyleVariations, updatePreferredStyleVariations, onNavigateToEntityRecord, onNavigateToPreviousEntityRecord]);
-  if (!post) {
-    return null;
-  }
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.SlotFillProvider, null, (0,external_React_namespaceObject.createElement)(ExperimentalEditorProvider, {
-    settings: editorSettings,
-    post: post,
-    initialEdits: initialEdits,
-    useSubRegistry: false,
-    __unstableTemplate: template,
-    ...props
-  }, (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.ErrorBoundary, null, (0,external_React_namespaceObject.createElement)(external_wp_commands_namespaceObject.CommandMenu, null), (0,external_React_namespaceObject.createElement)(EditorInitialization, {
-    postId: currentPost.postId
-  }), (0,external_React_namespaceObject.createElement)(components_layout, {
-    initialPost: initialPost
-  }), (0,external_React_namespaceObject.createElement)(BlockRemovalWarningModal, {
-    rules: blockRemovalRules
-  })), (0,external_React_namespaceObject.createElement)(external_wp_editor_namespaceObject.PostLockedModal, null)));
-}
-/* harmony default export */ const editor = (Editor);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/block-settings-menu/plugin-block-settings-menu-item.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-const isEverySelectedBlockAllowed = (selected, allowed) => selected.filter(id => !allowed.includes(id)).length === 0;
-
-/**
- * Plugins may want to add an item to the menu either for every block
- * or only for the specific ones provided in the `allowedBlocks` component property.
- *
- * If there are multiple blocks selected the item will be rendered if every block
- * is of one allowed type (not necessarily the same).
- *
- * @param {string[]} selectedBlocks Array containing the names of the blocks selected
- * @param {string[]} allowedBlocks  Array containing the names of the blocks allowed
- * @return {boolean} Whether the item will be rendered or not.
- */
-const shouldRenderItem = (selectedBlocks, allowedBlocks) => !Array.isArray(allowedBlocks) || isEverySelectedBlockAllowed(selectedBlocks, allowedBlocks);
-
-/**
- * Renders a new item in the block settings menu.
- *
- * @param {Object}                props                 Component props.
- * @param {Array}                 [props.allowedBlocks] An array containing a list of block names for which the item should be shown. If not present, it'll be rendered for any block. If multiple blocks are selected, it'll be shown if and only if all of them are in the allowed list.
- * @param {WPBlockTypeIconRender} [props.icon]          The [Dashicon](https://developer.wordpress.org/resource/dashicons/) icon slug string, or an SVG WP element.
- * @param {string}                props.label           The menu item text.
- * @param {Function}              props.onClick         Callback function to be executed when the user click the menu item.
- * @param {boolean}               [props.small]         Whether to render the label or not.
- * @param {string}                [props.role]          The ARIA role for the menu item.
- *
- * @example
- * ```js
- * // Using ES5 syntax
- * var __ = wp.i18n.__;
- * var PluginBlockSettingsMenuItem = wp.editPost.PluginBlockSettingsMenuItem;
- *
- * function doOnClick(){
- * 	// To be called when the user clicks the menu item.
- * }
- *
- * function MyPluginBlockSettingsMenuItem() {
- * 	return React.createElement(
- * 		PluginBlockSettingsMenuItem,
- * 		{
- * 			allowedBlocks: [ 'core/paragraph' ],
- * 			icon: 'dashicon-name',
- * 			label: __( 'Menu item text' ),
- * 			onClick: doOnClick,
- * 		}
- * 	);
- * }
- * ```
- *
- * @example
- * ```jsx
- * // Using ESNext syntax
- * import { __ } from '@wordpress/i18n';
- * import { PluginBlockSettingsMenuItem } from '@wordpress/edit-post';
- *
- * const doOnClick = ( ) => {
- *     // To be called when the user clicks the menu item.
- * };
- *
- * const MyPluginBlockSettingsMenuItem = () => (
- *     <PluginBlockSettingsMenuItem
- * 		allowedBlocks={ [ 'core/paragraph' ] }
- * 		icon='dashicon-name'
- * 		label={ __( 'Menu item text' ) }
- * 		onClick={ doOnClick } />
- * );
- * ```
- *
- * @return {Component} The component to be rendered.
- */
-const PluginBlockSettingsMenuItem = ({
-  allowedBlocks,
-  icon,
-  label,
-  onClick,
-  small,
-  role
-}) => (0,external_React_namespaceObject.createElement)(external_wp_blockEditor_namespaceObject.BlockSettingsMenuControls, null, ({
-  selectedBlocks,
-  onClose
-}) => {
-  if (!shouldRenderItem(selectedBlocks, allowedBlocks)) {
-    return null;
-  }
-  return (0,external_React_namespaceObject.createElement)(external_wp_components_namespaceObject.MenuItem, {
-    onClick: (0,external_wp_compose_namespaceObject.compose)(onClick, onClose),
-    icon: icon,
-    label: small ? label : undefined,
-    role: role
-  }, !small && label);
-});
-/* harmony default export */ const plugin_block_settings_menu_item = (PluginBlockSettingsMenuItem);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/header/plugin-more-menu-item/index.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-/**
- * Renders a menu item in `Plugins` group in `More Menu` drop down, and can be used to as a button or link depending on the props provided.
- * The text within the component appears as the menu item label.
- *
- * @param {Object}                props                                 Component properties.
- * @param {string}                [props.href]                          When `href` is provided then the menu item is represented as an anchor rather than button. It corresponds to the `href` attribute of the anchor.
- * @param {WPBlockTypeIconRender} [props.icon=inherits from the plugin] The [Dashicon](https://developer.wordpress.org/resource/dashicons/) icon slug string, or an SVG WP element, to be rendered to the left of the menu item label.
- * @param {Function}              [props.onClick=noop]                  The callback function to be executed when the user clicks the menu item.
- * @param {...*}                  [props.other]                         Any additional props are passed through to the underlying [MenuItem](https://github.com/WordPress/gutenberg/tree/HEAD/packages/components/src/menu-item/README.md) component.
- *
- * @example
- * ```js
- * // Using ES5 syntax
- * var __ = wp.i18n.__;
- * var PluginMoreMenuItem = wp.editPost.PluginMoreMenuItem;
- * var moreIcon = React.createElement( 'svg' ); //... svg element.
- *
- * function onButtonClick() {
- * 	alert( 'Button clicked.' );
- * }
- *
- * function MyButtonMoreMenuItem() {
- * 	return React.createElement(
- * 		PluginMoreMenuItem,
- * 		{
- * 			icon: moreIcon,
- * 			onClick: onButtonClick,
- * 		},
- * 		__( 'My button title' )
- * 	);
- * }
- * ```
- *
- * @example
- * ```jsx
- * // Using ESNext syntax
- * import { __ } from '@wordpress/i18n';
- * import { PluginMoreMenuItem } from '@wordpress/edit-post';
- * import { more } from '@wordpress/icons';
- *
- * function onButtonClick() {
- * 	alert( 'Button clicked.' );
- * }
- *
- * const MyButtonMoreMenuItem = () => (
- * 	<PluginMoreMenuItem
- * 		icon={ more }
- * 		onClick={ onButtonClick }
- * 	>
- * 		{ __( 'My button title' ) }
- * 	</PluginMoreMenuItem>
- * );
- * ```
- *
- * @return {Component} The component to be rendered.
- */
-/* harmony default export */ const plugin_more_menu_item = ((0,external_wp_compose_namespaceObject.compose)((0,external_wp_plugins_namespaceObject.withPluginContext)((context, ownProps) => {
-  var _ownProps$as;
-  return {
-    as: (_ownProps$as = ownProps.as) !== null && _ownProps$as !== void 0 ? _ownProps$as : external_wp_components_namespaceObject.MenuItem,
-    icon: ownProps.icon || context.icon,
-    name: 'core/edit-post/plugin-more-menu'
-  };
-}))(action_item));
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/components/header/plugin-sidebar-more-menu-item/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-/**
- * Renders a menu item in `Plugins` group in `More Menu` drop down,
- * and can be used to activate the corresponding `PluginSidebar` component.
- * The text within the component appears as the menu item label.
- *
- * @param {Object}                props                                 Component props.
- * @param {string}                props.target                          A string identifying the target sidebar you wish to be activated by this menu item. Must be the same as the `name` prop you have given to that sidebar.
- * @param {WPBlockTypeIconRender} [props.icon=inherits from the plugin] The [Dashicon](https://developer.wordpress.org/resource/dashicons/) icon slug string, or an SVG WP element, to be rendered to the left of the menu item label.
- *
- * @example
- * ```js
- * // Using ES5 syntax
- * var __ = wp.i18n.__;
- * var PluginSidebarMoreMenuItem = wp.editPost.PluginSidebarMoreMenuItem;
- * var moreIcon = React.createElement( 'svg' ); //... svg element.
- *
- * function MySidebarMoreMenuItem() {
- * 	return React.createElement(
- * 		PluginSidebarMoreMenuItem,
- * 		{
- * 			target: 'my-sidebar',
- * 			icon: moreIcon,
- * 		},
- * 		__( 'My sidebar title' )
- * 	)
- * }
- * ```
- *
- * @example
- * ```jsx
- * // Using ESNext syntax
- * import { __ } from '@wordpress/i18n';
- * import { PluginSidebarMoreMenuItem } from '@wordpress/edit-post';
- * import { more } from '@wordpress/icons';
- *
- * const MySidebarMoreMenuItem = () => (
- * 	<PluginSidebarMoreMenuItem
- * 		target="my-sidebar"
- * 		icon={ more }
- * 	>
- * 		{ __( 'My sidebar title' ) }
- * 	</PluginSidebarMoreMenuItem>
- * );
- * ```
- *
- * @return {Component} The component to be rendered.
- */
-
-function PluginSidebarMoreMenuItem(props) {
-  return (0,external_React_namespaceObject.createElement)(ComplementaryAreaMoreMenuItem
-  // Menu item is marked with unstable prop for backward compatibility.
-  // @see https://github.com/WordPress/gutenberg/issues/14457
-  , {
-    __unstableExplicitMenuItem: true,
-    scope: "core/edit-post",
-    ...props
-  });
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/edit-post/build-module/index.js
-
-/**
- * WordPress dependencies
- */
-
-
-
-
-
-
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-const {
-  PluginPostExcerpt: __experimentalPluginPostExcerpt
-} = unlock(external_wp_editor_namespaceObject.privateApis);
-
-/**
- * Initializes and returns an instance of Editor.
- *
- * @param {string}  id           Unique identifier for editor instance.
- * @param {string}  postType     Post type of the post to edit.
- * @param {Object}  postId       ID of the post to edit.
- * @param {?Object} settings     Editor settings object.
- * @param {Object}  initialEdits Programmatic edits to apply initially, to be
- *                               considered as non-user-initiated (bypass for
- *                               unsaved changes prompt).
- */
-function initializeEditor(id, postType, postId, settings, initialEdits) {
-  const isMediumOrBigger = window.matchMedia('(min-width: 782px)').matches;
-  const target = document.getElementById(id);
-  const root = (0,external_wp_element_namespaceObject.createRoot)(target);
-  (0,external_wp_data_namespaceObject.dispatch)(external_wp_preferences_namespaceObject.store).setDefaults('core/edit-post', {
-    fullscreenMode: true,
-    isPublishSidebarEnabled: true,
-    preferredStyleVariations: {},
-    themeStyles: true,
-    welcomeGuide: true,
-    welcomeGuideTemplate: true
-  });
-  (0,external_wp_data_namespaceObject.dispatch)(external_wp_preferences_namespaceObject.store).setDefaults('core', {
-    allowRightClickOverrides: true,
-    editorMode: 'visual',
-    fixedToolbar: false,
-    hiddenBlockTypes: [],
-    inactivePanels: [],
-    openPanels: ['post-status'],
-    showBlockBreadcrumbs: true,
-    showIconLabels: false,
-    showListViewByDefault: false
-  });
-  (0,external_wp_data_namespaceObject.dispatch)(external_wp_blocks_namespaceObject.store).reapplyBlockTypeFilters();
-
-  // Check if the block list view should be open by default.
-  // If `distractionFree` mode is enabled, the block list view should not be open.
-  // This behavior is disabled for small viewports.
-  if (isMediumOrBigger && (0,external_wp_data_namespaceObject.select)(external_wp_preferences_namespaceObject.store).get('core', 'showListViewByDefault') && !(0,external_wp_data_namespaceObject.select)(external_wp_preferences_namespaceObject.store).get('core', 'distractionFree')) {
-    (0,external_wp_data_namespaceObject.dispatch)(external_wp_editor_namespaceObject.store).setIsListViewOpened(true);
-  }
-  (0,external_wp_blockLibrary_namespaceObject.registerCoreBlocks)();
-  (0,external_wp_widgets_namespaceObject.registerLegacyWidgetBlock)({
-    inserter: false
-  });
-  (0,external_wp_widgets_namespaceObject.registerWidgetGroupBlock)({
-    inserter: false
-  });
-  if (false) {}
-
-  /*
-   * Prevent adding template part in the post editor.
-   * Only add the filter when the post editor is initialized, not imported.
-   * Also only add the filter(s) after registerCoreBlocks()
-   * so that common filters in the block library are not overwritten.
-   */
-  (0,external_wp_hooks_namespaceObject.addFilter)('blockEditor.__unstableCanInsertBlockType', 'removeTemplatePartsFromInserter', (canInsert, blockType) => {
-    if (blockType.name === 'core/template-part') {
-      return false;
+      mode,
+      isFullscreenActive,
+      hasResolvedMode,
+      hasActiveMetaboxes,
+      hasBlockSelected,
+      showIconLabels,
+      isDistractionFree,
+      showMetaBoxes,
+      isWelcomeGuideVisible,
+      templateId
+    } = (0, import_data26.useSelect)(
+      (select3) => {
+        const { get } = select3(import_preferences10.store);
+        const { isFeatureActive: isFeatureActive2, hasMetaBoxes: hasMetaBoxes2 } = select3(store);
+        const { canUser, getPostType, getTemplateId } = unlock2(
+          select3(import_core_data9.store)
+        );
+        const supportsTemplateMode = settings.supportsTemplateMode;
+        const isViewable = getPostType(currentPostType)?.viewable ?? false;
+        const canViewTemplate = canUser("read", {
+          kind: "postType",
+          name: "wp_template"
+        });
+        const { getBlockSelectionStart, isZoomOut } = unlock2(
+          select3(import_block_editor2.store)
+        );
+        const { getEditorMode: getEditorMode2, getDefaultRenderingMode } = unlock2(
+          select3(import_editor19.store)
+        );
+        const isNotDesignPostType = !DESIGN_POST_TYPES.includes(currentPostType);
+        const isDirectlyEditingPattern = currentPostType === "wp_block" && !onNavigateToPreviousEntityRecord;
+        const _templateId = getTemplateId(currentPostType, currentPostId);
+        const defaultMode = getDefaultRenderingMode(currentPostType);
+        return {
+          mode: getEditorMode2(),
+          isFullscreenActive: isFeatureActive2("fullscreenMode"),
+          hasActiveMetaboxes: hasMetaBoxes2(),
+          hasResolvedMode: defaultMode === "template-locked" ? !!_templateId : defaultMode !== void 0,
+          hasBlockSelected: !!getBlockSelectionStart(),
+          showIconLabels: get("core", "showIconLabels"),
+          isDistractionFree: get("core", "distractionFree"),
+          showMetaBoxes: isNotDesignPostType && !isZoomOut() || isDirectlyEditingPattern,
+          isWelcomeGuideVisible: isFeatureActive2("welcomeGuide"),
+          templateId: supportsTemplateMode && isViewable && canViewTemplate && !isEditingTemplate2 ? _templateId : null
+        };
+      },
+      [
+        currentPostType,
+        currentPostId,
+        isEditingTemplate2,
+        settings.supportsTemplateMode,
+        onNavigateToPreviousEntityRecord
+      ]
+    );
+    useMetaBoxInitialization(hasActiveMetaboxes && hasResolvedMode);
+    const commandContext = hasBlockSelected ? "block-selection-edit" : "entity-edit";
+    useCommandContext(commandContext);
+    const styles = useEditorStyles(settings);
+    const editorSettings = (0, import_element29.useMemo)(
+      () => ({
+        ...settings,
+        styles,
+        onNavigateToEntityRecord,
+        onNavigateToPreviousEntityRecord
+      }),
+      [
+        settings,
+        styles,
+        onNavigateToEntityRecord,
+        onNavigateToPreviousEntityRecord
+      ]
+    );
+    if (showIconLabels) {
+      document.body.classList.add("show-icon-labels");
+    } else {
+      document.body.classList.remove("show-icon-labels");
     }
-    return canInsert;
-  });
-
-  /*
-   * Prevent adding post content block (except in query block) in the post editor.
-   * Only add the filter when the post editor is initialized, not imported.
-   * Also only add the filter(s) after registerCoreBlocks()
-   * so that common filters in the block library are not overwritten.
-   */
-  (0,external_wp_hooks_namespaceObject.addFilter)('blockEditor.__unstableCanInsertBlockType', 'removePostContentFromInserter', (canInsert, blockType, rootClientId, {
-    getBlockParentsByBlockName
-  }) => {
-    if (blockType.name === 'core/post-content') {
-      return getBlockParentsByBlockName(rootClientId, 'core/query').length > 0;
+    const navigateRegionsProps = (0, import_components8.__unstableUseNavigateRegions)();
+    const className = clsx_default("edit-post-layout", "is-mode-" + mode, {
+      "has-metaboxes": hasActiveMetaboxes
+    });
+    function onPluginAreaError(name) {
+      createErrorNotice(
+        (0, import_i18n15.sprintf)(
+          /* translators: %s: plugin name */
+          (0, import_i18n15.__)(
+            'The "%s" plugin has encountered an error and cannot be rendered.'
+          ),
+          name
+        )
+      );
     }
-    return canInsert;
-  });
-
-  // Show a console log warning if the browser is not in Standards rendering mode.
-  const documentMode = document.compatMode === 'CSS1Compat' ? 'Standards' : 'Quirks';
-  if (documentMode !== 'Standards') {
-    // eslint-disable-next-line no-console
-    console.warn("Your browser is using Quirks Mode. \nThis can cause rendering issues such as blocks overlaying meta boxes in the editor. Quirks Mode can be triggered by PHP errors or HTML code appearing before the opening <!DOCTYPE html>. Try checking the raw page source or your site's PHP error log and resolving errors there, removing any HTML before the doctype, or disabling plugins.");
-  }
-
-  // This is a temporary fix for a couple of issues specific to Webkit on iOS.
-  // Without this hack the browser scrolls the mobile toolbar off-screen.
-  // Once supported in Safari we can replace this in favor of preventScroll.
-  // For details see issue #18632 and PR #18686
-  // Specifically, we scroll `interface-interface-skeleton__body` to enable a fixed top toolbar.
-  // But Mobile Safari forces the `html` element to scroll upwards, hiding the toolbar.
-
-  const isIphone = window.navigator.userAgent.indexOf('iPhone') !== -1;
-  if (isIphone) {
-    window.addEventListener('scroll', event => {
-      const editorScrollContainer = document.getElementsByClassName('interface-interface-skeleton__body')[0];
-      if (event.target === document) {
-        // Scroll element into view by scrolling the editor container by the same amount
-        // that Mobile Safari tried to scroll the html element upwards.
-        if (window.scrollY > 100) {
-          editorScrollContainer.scrollTop = editorScrollContainer.scrollTop + window.scrollY;
+    const { createSuccessNotice } = (0, import_data26.useDispatch)(import_notices3.store);
+    const onActionPerformed = (0, import_element29.useCallback)(
+      (actionId, items) => {
+        switch (actionId) {
+          case "move-to-trash":
+            {
+              document.location.href = (0, import_url6.addQueryArgs)("edit.php", {
+                trashed: 1,
+                post_type: items[0].type,
+                ids: items[0].id
+              });
+            }
+            break;
+          case "permanently-delete":
+            {
+              document.location.href = (0, import_url6.addQueryArgs)("edit.php", {
+                deleted: 1,
+                post_type: items[0].type
+              });
+            }
+            break;
+          case "duplicate-post":
+            {
+              const newItem = items[0];
+              const title = typeof newItem.title === "string" ? newItem.title : newItem.title?.rendered;
+              createSuccessNotice(
+                (0, import_i18n15.sprintf)(
+                  // translators: %s: Title of the created post or template, e.g: "Hello world".
+                  (0, import_i18n15.__)('"%s" successfully created.'),
+                  (0, import_html_entities.decodeEntities)(title) || (0, import_i18n15.__)("(no title)")
+                ),
+                {
+                  type: "snackbar",
+                  id: "duplicate-post-action",
+                  actions: [
+                    {
+                      label: (0, import_i18n15.__)("Edit"),
+                      onClick: () => {
+                        const postId = newItem.id;
+                        document.location.href = (0, import_url6.addQueryArgs)("post.php", {
+                          post: postId,
+                          action: "edit"
+                        });
+                      }
+                    }
+                  ]
+                }
+              );
+            }
+            break;
         }
-        // Undo unwanted scroll on html element, but only in the visual editor.
-        if (document.getElementsByClassName('is-mode-visual')[0]) {
-          window.scrollTo(0, 0);
+      },
+      [createSuccessNotice]
+    );
+    const initialPost = (0, import_element29.useMemo)(() => {
+      return {
+        type: initialPostType,
+        id: initialPostId
+      };
+    }, [initialPostType, initialPostId]);
+    const backButton = (0, import_compose2.useViewportMatch)("medium") && isFullscreenActive ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(back_button_default, { initialPost }) : null;
+    const adminPrimary = (0, import_element29.useMemo)(() => getAdminThemeColors().primary, []);
+    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_components8.SlotFillProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(tooltip_exports.Provider, { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_theme.ThemeProvider, { isRoot: true, color: { primary: adminPrimary }, children: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_editor19.ErrorBoundary, { canCopyContent: true, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(WelcomeGuide, { postType: currentPostType }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { ...navigateRegionsProps, children: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(
+        Editor,
+        {
+          settings: editorSettings,
+          initialEdits: currentPostId === initialPostId && currentPostType === initialPostType ? initialEdits : void 0,
+          postType: currentPostType,
+          postId: currentPostId,
+          templateId,
+          className,
+          forceIsDirty: hasActiveMetaboxes,
+          autoFocus: !isWelcomeGuideVisible,
+          onActionPerformed,
+          extraSidebarPanels: showMetaBoxes && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(MetaBoxes, { location: "side" }),
+          extraContent: !isDistractionFree && showMetaBoxes && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(MetaBoxesMain, {}),
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_editor19.PostLockedModal, {}),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(EditorInitialization, {}),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
+              FullscreenMode,
+              {
+                isActive: isFullscreenActive
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(BrowserURL, {}),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_editor19.UnsavedChangesWarning, {}),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_editor19.AutosaveMonitor, {}),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_editor19.LocalAutosaveMonitor, {}),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(keyboard_shortcuts_default, {}),
+            currentPostType === "wp_block" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(InitPatternModal, {}),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_plugins.PluginArea, { onError: onPluginAreaError }),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(more_menu_default, {}),
+            backButton,
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(import_notices3.SnackbarNotices, { className: "edit-post-layout__snackbar" }),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(UploadProgressSnackbar, {})
+          ]
+        }
+      ) })
+    ] }) }) }) });
+  }
+  var layout_default = Layout;
+
+  // packages/edit-post/build-module/deprecated.mjs
+  var import_editor20 = __toESM(require_editor(), 1);
+  var import_url7 = __toESM(require_url(), 1);
+  var import_deprecated3 = __toESM(require_deprecated(), 1);
+  var import_jsx_runtime42 = __toESM(require_jsx_runtime(), 1);
+  var { PluginPostExcerpt } = unlock2(import_editor20.privateApis);
+  var isSiteEditor = (0, import_url7.getPath)(window.location.href)?.includes(
+    "site-editor.php"
+  );
+  var deprecateSlot = (name) => {
+    (0, import_deprecated3.default)(`wp.editPost.${name}`, {
+      since: "6.6",
+      alternative: `wp.editor.${name}`
+    });
+  };
+  function PluginBlockSettingsMenuItem(props) {
+    if (isSiteEditor) {
+      return null;
+    }
+    deprecateSlot("PluginBlockSettingsMenuItem");
+    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_editor20.PluginBlockSettingsMenuItem, { ...props });
+  }
+  function PluginDocumentSettingPanel(props) {
+    if (isSiteEditor) {
+      return null;
+    }
+    deprecateSlot("PluginDocumentSettingPanel");
+    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_editor20.PluginDocumentSettingPanel, { ...props });
+  }
+  function PluginMoreMenuItem(props) {
+    if (isSiteEditor) {
+      return null;
+    }
+    deprecateSlot("PluginMoreMenuItem");
+    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_editor20.PluginMoreMenuItem, { ...props });
+  }
+  function PluginPrePublishPanel(props) {
+    if (isSiteEditor) {
+      return null;
+    }
+    deprecateSlot("PluginPrePublishPanel");
+    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_editor20.PluginPrePublishPanel, { ...props });
+  }
+  function PluginPostPublishPanel(props) {
+    if (isSiteEditor) {
+      return null;
+    }
+    deprecateSlot("PluginPostPublishPanel");
+    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_editor20.PluginPostPublishPanel, { ...props });
+  }
+  function PluginPostStatusInfo(props) {
+    if (isSiteEditor) {
+      return null;
+    }
+    deprecateSlot("PluginPostStatusInfo");
+    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_editor20.PluginPostStatusInfo, { ...props });
+  }
+  function PluginSidebar(props) {
+    if (isSiteEditor) {
+      return null;
+    }
+    deprecateSlot("PluginSidebar");
+    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_editor20.PluginSidebar, { ...props });
+  }
+  function PluginSidebarMoreMenuItem(props) {
+    if (isSiteEditor) {
+      return null;
+    }
+    deprecateSlot("PluginSidebarMoreMenuItem");
+    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_editor20.PluginSidebarMoreMenuItem, { ...props });
+  }
+  function __experimentalPluginPostExcerpt() {
+    if (isSiteEditor) {
+      return null;
+    }
+    (0, import_deprecated3.default)("wp.editPost.__experimentalPluginPostExcerpt", {
+      since: "6.6",
+      hint: "Core and custom panels can be access programmatically using their panel name.",
+      link: "https://developer.wordpress.org/block-editor/reference-guides/slotfills/plugin-document-setting-panel/#accessing-a-panel-programmatically"
+    });
+    return PluginPostExcerpt;
+  }
+
+  // packages/edit-post/build-module/index.mjs
+  var import_jsx_runtime43 = __toESM(require_jsx_runtime(), 1);
+  var {
+    BackButton: __experimentalMainDashboardButton,
+    registerCoreBlockBindingsSources
+  } = unlock2(import_editor21.privateApis);
+  var { enablePreloadMultiUse, clearPreloadedData } = unlock2(
+    import_api_fetch2.default.privateApis
+  );
+  function initializeEditor(id, postType, postId, settings, initialEdits) {
+    const target = document.getElementById(id);
+    const root = (0, import_element30.createRoot)(target);
+    (0, import_data27.dispatch)(import_preferences11.store).setDefaults("core/edit-post", {
+      fullscreenMode: true,
+      themeStyles: true,
+      welcomeGuide: true,
+      welcomeGuideTemplate: true
+    });
+    (0, import_data27.dispatch)(import_preferences11.store).setDefaults("core", {
+      allowRightClickOverrides: true,
+      editorMode: "visual",
+      fixedToolbar: false,
+      hiddenBlockTypes: [],
+      inactivePanels: [],
+      openPanels: ["post-status"],
+      showBlockBreadcrumbs: true,
+      showIconLabels: false,
+      showListViewByDefault: false,
+      enableChoosePatternModal: true,
+      isPublishSidebarEnabled: true,
+      showCollaborationCursor: false,
+      showCollaborationJoinNotifications: true,
+      showCollaborationLeaveNotifications: true,
+      showCollaborationPostSaveNotifications: true
+    });
+    if (window.__clientSideMediaProcessing) {
+      (0, import_data27.dispatch)(import_preferences11.store).setDefaults("core/media", {
+        requireApproval: true,
+        optimizeOnUpload: true
+      });
+    }
+    (0, import_data27.dispatch)(import_blocks2.store).reapplyBlockTypeFilters();
+    (0, import_block_library.registerCoreBlocks)();
+    registerCoreBlockBindingsSources();
+    (0, import_widgets.registerLegacyWidgetBlock)({ inserter: false });
+    (0, import_widgets.registerWidgetGroupBlock)({ inserter: false });
+    if (false) {
+      (0, import_block_library.__experimentalRegisterExperimentalCoreBlocks)({
+        enableFSEBlocks: settings.__unstableEnableFullSiteEditingBlocks
+      });
+    }
+    const documentMode = document.compatMode === "CSS1Compat" ? "Standards" : "Quirks";
+    if (documentMode !== "Standards") {
+      console.warn(
+        "Your browser is using Quirks Mode. \nThis can cause rendering issues such as blocks overlaying meta boxes in the editor. Quirks Mode can be triggered by PHP errors or HTML code appearing before the opening <!DOCTYPE html>. Try checking the raw page source or your site's PHP error log and resolving errors there, removing any HTML before the doctype, or disabling plugins."
+      );
+    }
+    window.addEventListener("dragover", (e) => e.preventDefault(), false);
+    window.addEventListener("drop", (e) => e.preventDefault(), false);
+    enablePreloadMultiUse();
+    const preloadedResolutions = preloadResolutions(postType, postId);
+    preloadedResolutions.finally(() => {
+      clearPreloadedData();
+      if (postType && postId) {
+        const post = (0, import_data27.select)(import_core_data10.store).getEntityRecord(
+          "postType",
+          postType,
+          postId
+        );
+        if (post) {
+          (0, import_data27.dispatch)(import_editor21.store).setupEditor(
+            post,
+            initialEdits,
+            settings.template
+          );
         }
       }
+      root.render(
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_element30.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
+          layout_default,
+          {
+            settings,
+            postId,
+            postType,
+            initialEdits
+          }
+        ) })
+      );
+    });
+    return root;
+  }
+  async function preloadResolutions(postType, postId) {
+    const core = (0, import_data27.resolveSelect)(import_core_data10.store);
+    const coreSelect = (0, import_data27.select)(import_core_data10.store);
+    try {
+      await Promise.all([
+        core.getCurrentUser(),
+        core.getEntitiesConfig("postType"),
+        core.getEntitiesConfig("taxonomy"),
+        core.getEntitiesConfig("root"),
+        core.getEntityRecords("root", "taxonomy"),
+        core.getCurrentTheme(),
+        // Forward-resolver alias of `getCurrentTheme` with its own
+        // resolution metadata, so it needs a separate kick.
+        core.getThemeSupports(),
+        core.getBlockPatternCategories(),
+        core.__experimentalGetCurrentGlobalStylesId(),
+        core.__experimentalGetCurrentThemeBaseGlobalStyles(),
+        core.__experimentalGetCurrentThemeGlobalStylesVariations(),
+        core.getEntityRecord("root", "__unstableBase"),
+        core.canUser("read", { kind: "root", name: "site" }),
+        core.canUser("create", { kind: "postType", name: "attachment" }),
+        core.canUser("create", { kind: "postType", name: "page" }),
+        core.canUser("create", { kind: "postType", name: "wp_block" }),
+        core.canUser("create", {
+          kind: "postType",
+          name: "wp_template"
+        }),
+        // The inspector requests the entity form config when the document
+        // sidebar mounts. The args must match the `useViewConfig` call in
+        // `@wordpress/views` exactly for the resolution (and its preload
+        // entry) to be shared.
+        ...postType ? [
+          unlock2(core).getViewConfig("postType", postType, {
+            fields: "form"
+          }),
+          // The fields of the post type, which the DataForm post
+          // summary reads with `useFields`. The summary reports a
+          // failure of its own, so this must not cut the rest of
+          // the kickoff short.
+          unlock2(core).getFieldsConfig("postType", postType).catch(() => {
+          })
+        ] : [],
+        // The actions of the post type, which the actions menu of the
+        // document sidebar reads with `useEntityActions`. It reports a failure
+        // of its own, so this must not cut the rest of the kickoff short.
+        ...postType ? [
+          unlock2(core).getEntityActionsConfig("postType", postType).catch(() => {
+          })
+        ] : [],
+        // Per-post resolvers. `getPostType` and `getEditedEntityRecord`
+        // are shorthand/forward-resolver aliases with their own
+        // resolution metadata, so they need separate kicks.
+        ...postType && postId ? [
+          core.getPostType(postType),
+          core.getEntityRecord("postType", postType, postId),
+          core.getEditedEntityRecord(
+            "postType",
+            postType,
+            postId
+          ),
+          core.getAutosaves(postType, postId),
+          core.getDefaultTemplateId({ slug: "front-page" }),
+          core.canUser("create", {
+            kind: "postType",
+            name: postType
+          })
+        ] : []
+      ]);
+      const tasks = [];
+      if (coreSelect.canUser("read", { kind: "root", name: "site" })) {
+        tasks.push(core.getEntityRecord("root", "site"));
+      }
+      const globalStylesId = coreSelect.__experimentalGetCurrentGlobalStylesId();
+      if (globalStylesId) {
+        tasks.push(
+          core.canUser("update", {
+            kind: "root",
+            name: "globalStyles",
+            id: globalStylesId
+          })
+        );
+      }
+      if (postType && postId) {
+        const post = coreSelect.getEntityRecord(
+          "postType",
+          postType,
+          postId
+        );
+        if (post) {
+          let slug = "page" === postType ? "page" : "single-" + postType;
+          if (post.slug) {
+            slug += "-" + post.slug;
+          }
+          tasks.push(core.getDefaultTemplateId({ slug }));
+        }
+      }
+      if (tasks.length) {
+        await Promise.all(tasks);
+      }
+      if (globalStylesId) {
+        if (coreSelect.canUser("update", {
+          kind: "root",
+          name: "globalStyles",
+          id: globalStylesId
+        })) {
+          await core.getEntityRecord(
+            "root",
+            "globalStyles",
+            globalStylesId
+          );
+        } else {
+          await core.getEntityRecord(
+            "root",
+            "globalStyles",
+            globalStylesId,
+            { context: "view" }
+          );
+        }
+      }
+    } catch {
+    }
+  }
+  function reinitializeEditor() {
+    (0, import_deprecated4.default)("wp.editPost.reinitializeEditor", {
+      since: "6.2",
+      version: "6.3"
     });
   }
-
-  // Prevent the default browser action for files dropped outside of dropzones.
-  window.addEventListener('dragover', e => e.preventDefault(), false);
-  window.addEventListener('drop', e => e.preventDefault(), false);
-  root.render((0,external_React_namespaceObject.createElement)(editor, {
-    settings: settings,
-    postId: postId,
-    postType: postType,
-    initialEdits: initialEdits
-  }));
-  return root;
-}
-
-/**
- * Used to reinitialize the editor after an error. Now it's a deprecated noop function.
- */
-function reinitializeEditor() {
-  external_wp_deprecated_default()('wp.editPost.reinitializeEditor', {
-    since: '6.2',
-    version: '6.3'
-  });
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
+  return __toCommonJS(index_exports);
 })();
+/*! Bundled license information:
 
-(window.wp = window.wp || {}).editPost = __webpack_exports__;
-/******/ })()
-;
+use-sync-external-store/cjs/use-sync-external-store-shim.development.js:
+  (**
+   * @license React
+   * use-sync-external-store-shim.development.js
+   *
+   * Copyright (c) Meta Platforms, Inc. and affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+use-sync-external-store/cjs/use-sync-external-store-shim/with-selector.development.js:
+  (**
+   * @license React
+   * use-sync-external-store-shim/with-selector.development.js
+   *
+   * Copyright (c) Meta Platforms, Inc. and affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+*/
+(window.wp ||= {}).editPost = wp.editPost;
+})();

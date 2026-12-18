@@ -1,3407 +1,2221 @@
-/******/ (() => { // webpackBootstrap
-/******/ 	"use strict";
-/******/ 	// The require scope
-/******/ 	var __webpack_require__ = {};
-/******/ 	
-/************************************************************************/
-/******/ 	/* webpack/runtime/compat get default export */
-/******/ 	(() => {
-/******/ 		// getDefaultExport function for compatibility with non-harmony modules
-/******/ 		__webpack_require__.n = (module) => {
-/******/ 			var getter = module && module.__esModule ?
-/******/ 				() => (module['default']) :
-/******/ 				() => (module);
-/******/ 			__webpack_require__.d(getter, { a: getter });
-/******/ 			return getter;
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
-/******/ 		// define getter functions for harmony exports
-/******/ 		__webpack_require__.d = (exports, definition) => {
-/******/ 			for(var key in definition) {
-/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 				}
-/******/ 			}
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/make namespace object */
-/******/ 	(() => {
-/******/ 		// define __esModule on exports
-/******/ 		__webpack_require__.r = (exports) => {
-/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
-/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 			}
-/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/************************************************************************/
-var __webpack_exports__ = {};
-// ESM COMPAT FLAG
-__webpack_require__.r(__webpack_exports__);
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  RichTextData: () => (/* reexport */ RichTextData),
-  __experimentalRichText: () => (/* reexport */ __experimentalRichText),
-  __unstableCreateElement: () => (/* reexport */ createElement),
-  __unstableToDom: () => (/* reexport */ toDom),
-  __unstableUseRichText: () => (/* reexport */ useRichText),
-  applyFormat: () => (/* reexport */ applyFormat),
-  concat: () => (/* reexport */ concat),
-  create: () => (/* reexport */ create),
-  getActiveFormat: () => (/* reexport */ getActiveFormat),
-  getActiveFormats: () => (/* reexport */ getActiveFormats),
-  getActiveObject: () => (/* reexport */ getActiveObject),
-  getTextContent: () => (/* reexport */ getTextContent),
-  insert: () => (/* reexport */ insert),
-  insertObject: () => (/* reexport */ insertObject),
-  isCollapsed: () => (/* reexport */ isCollapsed),
-  isEmpty: () => (/* reexport */ isEmpty),
-  join: () => (/* reexport */ join),
-  registerFormatType: () => (/* reexport */ registerFormatType),
-  remove: () => (/* reexport */ remove_remove),
-  removeFormat: () => (/* reexport */ removeFormat),
-  replace: () => (/* reexport */ replace_replace),
-  slice: () => (/* reexport */ slice),
-  split: () => (/* reexport */ split),
-  store: () => (/* reexport */ store),
-  toHTMLString: () => (/* reexport */ toHTMLString),
-  toggleFormat: () => (/* reexport */ toggleFormat),
-  unregisterFormatType: () => (/* reexport */ unregisterFormatType),
-  useAnchor: () => (/* reexport */ useAnchor),
-  useAnchorRef: () => (/* reexport */ useAnchorRef)
-});
-
-// NAMESPACE OBJECT: ./node_modules/@wordpress/rich-text/build-module/store/selectors.js
-var selectors_namespaceObject = {};
-__webpack_require__.r(selectors_namespaceObject);
-__webpack_require__.d(selectors_namespaceObject, {
-  getFormatType: () => (getFormatType),
-  getFormatTypeForBareElement: () => (getFormatTypeForBareElement),
-  getFormatTypeForClassName: () => (getFormatTypeForClassName),
-  getFormatTypes: () => (getFormatTypes)
-});
-
-// NAMESPACE OBJECT: ./node_modules/@wordpress/rich-text/build-module/store/actions.js
-var actions_namespaceObject = {};
-__webpack_require__.r(actions_namespaceObject);
-__webpack_require__.d(actions_namespaceObject, {
-  addFormatTypes: () => (addFormatTypes),
-  removeFormatTypes: () => (removeFormatTypes)
-});
-
-;// CONCATENATED MODULE: external ["wp","data"]
-const external_wp_data_namespaceObject = window["wp"]["data"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/store/reducer.js
-/**
- * WordPress dependencies
- */
-
-
-/**
- * Reducer managing the format types
- *
- * @param {Object} state  Current state.
- * @param {Object} action Dispatched action.
- *
- * @return {Object} Updated state.
- */
-function formatTypes(state = {}, action) {
-  switch (action.type) {
-    case 'ADD_FORMAT_TYPES':
-      return {
-        ...state,
-        // Key format types by their name.
-        ...action.formatTypes.reduce((newFormatTypes, type) => ({
-          ...newFormatTypes,
-          [type.name]: type
-        }), {})
-      };
-    case 'REMOVE_FORMAT_TYPES':
-      return Object.fromEntries(Object.entries(state).filter(([key]) => !action.names.includes(key)));
-  }
-  return state;
-}
-/* harmony default export */ const reducer = ((0,external_wp_data_namespaceObject.combineReducers)({
-  formatTypes
-}));
-
-;// CONCATENATED MODULE: ./node_modules/rememo/rememo.js
-
-
-/** @typedef {(...args: any[]) => *[]} GetDependants */
-
-/** @typedef {() => void} Clear */
-
-/**
- * @typedef {{
- *   getDependants: GetDependants,
- *   clear: Clear
- * }} EnhancedSelector
- */
-
-/**
- * Internal cache entry.
- *
- * @typedef CacheNode
- *
- * @property {?CacheNode|undefined} [prev] Previous node.
- * @property {?CacheNode|undefined} [next] Next node.
- * @property {*[]} args Function arguments for cache entry.
- * @property {*} val Function result.
- */
-
-/**
- * @typedef Cache
- *
- * @property {Clear} clear Function to clear cache.
- * @property {boolean} [isUniqueByDependants] Whether dependants are valid in
- * considering cache uniqueness. A cache is unique if dependents are all arrays
- * or objects.
- * @property {CacheNode?} [head] Cache head.
- * @property {*[]} [lastDependants] Dependants from previous invocation.
- */
-
-/**
- * Arbitrary value used as key for referencing cache object in WeakMap tree.
- *
- * @type {{}}
- */
-var LEAF_KEY = {};
-
-/**
- * Returns the first argument as the sole entry in an array.
- *
- * @template T
- *
- * @param {T} value Value to return.
- *
- * @return {[T]} Value returned as entry in array.
- */
-function arrayOf(value) {
-	return [value];
-}
-
-/**
- * Returns true if the value passed is object-like, or false otherwise. A value
- * is object-like if it can support property assignment, e.g. object or array.
- *
- * @param {*} value Value to test.
- *
- * @return {boolean} Whether value is object-like.
- */
-function isObjectLike(value) {
-	return !!value && 'object' === typeof value;
-}
-
-/**
- * Creates and returns a new cache object.
- *
- * @return {Cache} Cache object.
- */
-function createCache() {
-	/** @type {Cache} */
-	var cache = {
-		clear: function () {
-			cache.head = null;
-		},
-	};
-
-	return cache;
-}
-
-/**
- * Returns true if entries within the two arrays are strictly equal by
- * reference from a starting index.
- *
- * @param {*[]} a First array.
- * @param {*[]} b Second array.
- * @param {number} fromIndex Index from which to start comparison.
- *
- * @return {boolean} Whether arrays are shallowly equal.
- */
-function isShallowEqual(a, b, fromIndex) {
-	var i;
-
-	if (a.length !== b.length) {
-		return false;
-	}
-
-	for (i = fromIndex; i < a.length; i++) {
-		if (a[i] !== b[i]) {
-			return false;
-		}
-	}
-
-	return true;
-}
-
-/**
- * Returns a memoized selector function. The getDependants function argument is
- * called before the memoized selector and is expected to return an immutable
- * reference or array of references on which the selector depends for computing
- * its own return value. The memoize cache is preserved only as long as those
- * dependant references remain the same. If getDependants returns a different
- * reference(s), the cache is cleared and the selector value regenerated.
- *
- * @template {(...args: *[]) => *} S
- *
- * @param {S} selector Selector function.
- * @param {GetDependants=} getDependants Dependant getter returning an array of
- * references used in cache bust consideration.
- */
-/* harmony default export */ function rememo(selector, getDependants) {
-	/** @type {WeakMap<*,*>} */
-	var rootCache;
-
-	/** @type {GetDependants} */
-	var normalizedGetDependants = getDependants ? getDependants : arrayOf;
-
-	/**
-	 * Returns the cache for a given dependants array. When possible, a WeakMap
-	 * will be used to create a unique cache for each set of dependants. This
-	 * is feasible due to the nature of WeakMap in allowing garbage collection
-	 * to occur on entries where the key object is no longer referenced. Since
-	 * WeakMap requires the key to be an object, this is only possible when the
-	 * dependant is object-like. The root cache is created as a hierarchy where
-	 * each top-level key is the first entry in a dependants set, the value a
-	 * WeakMap where each key is the next dependant, and so on. This continues
-	 * so long as the dependants are object-like. If no dependants are object-
-	 * like, then the cache is shared across all invocations.
-	 *
-	 * @see isObjectLike
-	 *
-	 * @param {*[]} dependants Selector dependants.
-	 *
-	 * @return {Cache} Cache object.
-	 */
-	function getCache(dependants) {
-		var caches = rootCache,
-			isUniqueByDependants = true,
-			i,
-			dependant,
-			map,
-			cache;
-
-		for (i = 0; i < dependants.length; i++) {
-			dependant = dependants[i];
-
-			// Can only compose WeakMap from object-like key.
-			if (!isObjectLike(dependant)) {
-				isUniqueByDependants = false;
-				break;
-			}
-
-			// Does current segment of cache already have a WeakMap?
-			if (caches.has(dependant)) {
-				// Traverse into nested WeakMap.
-				caches = caches.get(dependant);
-			} else {
-				// Create, set, and traverse into a new one.
-				map = new WeakMap();
-				caches.set(dependant, map);
-				caches = map;
-			}
-		}
-
-		// We use an arbitrary (but consistent) object as key for the last item
-		// in the WeakMap to serve as our running cache.
-		if (!caches.has(LEAF_KEY)) {
-			cache = createCache();
-			cache.isUniqueByDependants = isUniqueByDependants;
-			caches.set(LEAF_KEY, cache);
-		}
-
-		return caches.get(LEAF_KEY);
-	}
-
-	/**
-	 * Resets root memoization cache.
-	 */
-	function clear() {
-		rootCache = new WeakMap();
-	}
-
-	/* eslint-disable jsdoc/check-param-names */
-	/**
-	 * The augmented selector call, considering first whether dependants have
-	 * changed before passing it to underlying memoize function.
-	 *
-	 * @param {*}    source    Source object for derivation.
-	 * @param {...*} extraArgs Additional arguments to pass to selector.
-	 *
-	 * @return {*} Selector result.
-	 */
-	/* eslint-enable jsdoc/check-param-names */
-	function callSelector(/* source, ...extraArgs */) {
-		var len = arguments.length,
-			cache,
-			node,
-			i,
-			args,
-			dependants;
-
-		// Create copy of arguments (avoid leaking deoptimization).
-		args = new Array(len);
-		for (i = 0; i < len; i++) {
-			args[i] = arguments[i];
-		}
-
-		dependants = normalizedGetDependants.apply(null, args);
-		cache = getCache(dependants);
-
-		// If not guaranteed uniqueness by dependants (primitive type), shallow
-		// compare against last dependants and, if references have changed,
-		// destroy cache to recalculate result.
-		if (!cache.isUniqueByDependants) {
-			if (
-				cache.lastDependants &&
-				!isShallowEqual(dependants, cache.lastDependants, 0)
-			) {
-				cache.clear();
-			}
-
-			cache.lastDependants = dependants;
-		}
-
-		node = cache.head;
-		while (node) {
-			// Check whether node arguments match arguments
-			if (!isShallowEqual(node.args, args, 1)) {
-				node = node.next;
-				continue;
-			}
-
-			// At this point we can assume we've found a match
-
-			// Surface matched node to head if not already
-			if (node !== cache.head) {
-				// Adjust siblings to point to each other.
-				/** @type {CacheNode} */ (node.prev).next = node.next;
-				if (node.next) {
-					node.next.prev = node.prev;
-				}
-
-				node.next = cache.head;
-				node.prev = null;
-				/** @type {CacheNode} */ (cache.head).prev = node;
-				cache.head = node;
-			}
-
-			// Return immediately
-			return node.val;
-		}
-
-		// No cached value found. Continue to insertion phase:
-
-		node = /** @type {CacheNode} */ ({
-			// Generate the result from original function
-			val: selector.apply(null, args),
-		});
-
-		// Avoid including the source object in the cache.
-		args[0] = null;
-		node.args = args;
-
-		// Don't need to check whether node is already head, since it would
-		// have been returned above already if it was
-
-		// Shift existing head down list
-		if (cache.head) {
-			cache.head.prev = node;
-			node.next = cache.head;
-		}
-
-		cache.head = node;
-
-		return node.val;
-	}
-
-	callSelector.getDependants = normalizedGetDependants;
-	callSelector.clear = clear;
-	clear();
-
-	return /** @type {S & EnhancedSelector} */ (callSelector);
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/store/selectors.js
-/**
- * External dependencies
- */
-
-
-/**
- * Returns all the available format types.
- *
- * @param {Object} state Data state.
- *
- * @example
- * ```js
- * import { __, sprintf } from '@wordpress/i18n';
- * import { store as richTextStore } from '@wordpress/rich-text';
- * import { useSelect } from '@wordpress/data';
- *
- * const ExampleComponent = () => {
- *    const { getFormatTypes } = useSelect(
- *        ( select ) => select( richTextStore ),
- *        []
- *    );
- *
- *    const availableFormats = getFormatTypes();
- *
- *    return availableFormats ? (
- *        <ul>
- *            { availableFormats?.map( ( format ) => (
- *                <li>{ format.name }</li>
- *           ) ) }
- *        </ul>
- *    ) : (
- *        __( 'No Formats available' )
- *    );
- * };
- * ```
- *
- * @return {Array} Format types.
- */
-const getFormatTypes = rememo(state => Object.values(state.formatTypes), state => [state.formatTypes]);
-
-/**
- * Returns a format type by name.
- *
- * @param {Object} state Data state.
- * @param {string} name  Format type name.
- *
- * @example
- * ```js
- * import { __, sprintf } from '@wordpress/i18n';
- * import { store as richTextStore } from '@wordpress/rich-text';
- * import { useSelect } from '@wordpress/data';
- *
- * const ExampleComponent = () => {
- *    const { getFormatType } = useSelect(
- *        ( select ) => select( richTextStore ),
- *        []
- *    );
- *
- *    const boldFormat = getFormatType( 'core/bold' );
- *
- *    return boldFormat ? (
- *        <ul>
- *            { Object.entries( boldFormat )?.map( ( [ key, value ] ) => (
- *                <li>
- *                    { key } : { value }
- *                </li>
- *           ) ) }
- *       </ul>
- *    ) : (
- *        __( 'Not Found' )
- *    ;
- * };
- * ```
- *
- * @return {Object?} Format type.
- */
-function getFormatType(state, name) {
-  return state.formatTypes[name];
-}
-
-/**
- * Gets the format type, if any, that can handle a bare element (without a
- * data-format-type attribute), given the tag name of this element.
- *
- * @param {Object} state              Data state.
- * @param {string} bareElementTagName The tag name of the element to find a
- *                                    format type for.
- *
- * @example
- * ```js
- * import { __, sprintf } from '@wordpress/i18n';
- * import { store as richTextStore } from '@wordpress/rich-text';
- * import { useSelect } from '@wordpress/data';
- *
- * const ExampleComponent = () => {
- *    const { getFormatTypeForBareElement } = useSelect(
- *        ( select ) => select( richTextStore ),
- *        []
- *    );
- *
- *    const format = getFormatTypeForBareElement( 'strong' );
- *
- *    return format && <p>{ sprintf( __( 'Format name: %s' ), format.name ) }</p>;
- * }
- * ```
- *
- * @return {?Object} Format type.
- */
-function getFormatTypeForBareElement(state, bareElementTagName) {
-  const formatTypes = getFormatTypes(state);
-  return formatTypes.find(({
-    className,
-    tagName
-  }) => {
-    return className === null && bareElementTagName === tagName;
-  }) || formatTypes.find(({
-    className,
-    tagName
-  }) => {
-    return className === null && '*' === tagName;
-  });
-}
-
-/**
- * Gets the format type, if any, that can handle an element, given its classes.
- *
- * @param {Object} state            Data state.
- * @param {string} elementClassName The classes of the element to find a format
- *                                  type for.
- *
- * @example
- * ```js
- * import { __, sprintf } from '@wordpress/i18n';
- * import { store as richTextStore } from '@wordpress/rich-text';
- * import { useSelect } from '@wordpress/data';
- *
- * const ExampleComponent = () => {
- *    const { getFormatTypeForClassName } = useSelect(
- *        ( select ) => select( richTextStore ),
- *        []
- *    );
- *
- *    const format = getFormatTypeForClassName( 'has-inline-color' );
- *
- *    return format && <p>{ sprintf( __( 'Format name: %s' ), format.name ) }</p>;
- * };
- * ```
- *
- * @return {?Object} Format type.
- */
-function getFormatTypeForClassName(state, elementClassName) {
-  return getFormatTypes(state).find(({
-    className
-  }) => {
-    if (className === null) {
-      return false;
-    }
-    return ` ${elementClassName} `.indexOf(` ${className} `) >= 0;
-  });
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/store/actions.js
-/**
- * Returns an action object used in signalling that format types have been
- * added.
- * Ignored from documentation as registerFormatType should be used instead from @wordpress/rich-text
- *
- * @ignore
- *
- * @param {Array|Object} formatTypes Format types received.
- *
- * @return {Object} Action object.
- */
-function addFormatTypes(formatTypes) {
-  return {
-    type: 'ADD_FORMAT_TYPES',
-    formatTypes: Array.isArray(formatTypes) ? formatTypes : [formatTypes]
+(function() {
+"use strict";
+var wp;
+(wp ||= {}).richText = (() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
   };
-}
-
-/**
- * Returns an action object used to remove a registered format type.
- *
- * Ignored from documentation as unregisterFormatType should be used instead from @wordpress/rich-text
- *
- * @ignore
- *
- * @param {string|Array} names Format name.
- *
- * @return {Object} Action object.
- */
-function removeFormatTypes(names) {
-  return {
-    type: 'REMOVE_FORMAT_TYPES',
-    names: Array.isArray(names) ? names : [names]
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
   };
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/store/index.js
-/**
- * WordPress dependencies
- */
-
-
-/**
- * Internal dependencies
- */
-
-
-
-const STORE_NAME = 'core/rich-text';
-
-/**
- * Store definition for the rich-text namespace.
- *
- * @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
- *
- * @type {Object}
- */
-const store = (0,external_wp_data_namespaceObject.createReduxStore)(STORE_NAME, {
-  reducer: reducer,
-  selectors: selectors_namespaceObject,
-  actions: actions_namespaceObject
-});
-(0,external_wp_data_namespaceObject.register)(store);
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/is-format-equal.js
-/** @typedef {import('./types').RichTextFormat} RichTextFormat */
-
-/**
- * Optimised equality check for format objects.
- *
- * @param {?RichTextFormat} format1 Format to compare.
- * @param {?RichTextFormat} format2 Format to compare.
- *
- * @return {boolean} True if formats are equal, false if not.
- */
-function isFormatEqual(format1, format2) {
-  // Both not defined.
-  if (format1 === format2) {
-    return true;
-  }
-
-  // Either not defined.
-  if (!format1 || !format2) {
-    return false;
-  }
-  if (format1.type !== format2.type) {
-    return false;
-  }
-  const attributes1 = format1.attributes;
-  const attributes2 = format2.attributes;
-
-  // Both not defined.
-  if (attributes1 === attributes2) {
-    return true;
-  }
-
-  // Either not defined.
-  if (!attributes1 || !attributes2) {
-    return false;
-  }
-  const keys1 = Object.keys(attributes1);
-  const keys2 = Object.keys(attributes2);
-  if (keys1.length !== keys2.length) {
-    return false;
-  }
-  const length = keys1.length;
-
-  // Optimise for speed.
-  for (let i = 0; i < length; i++) {
-    const name = keys1[i];
-    if (attributes1[name] !== attributes2[name]) {
-      return false;
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
     }
-  }
-  return true;
-}
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/normalise-formats.js
-/**
- * Internal dependencies
- */
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Normalises formats: ensures subsequent adjacent equal formats have the same
- * reference.
- *
- * @param {RichTextValue} value Value to normalise formats of.
- *
- * @return {RichTextValue} New value with normalised formats.
- */
-function normaliseFormats(value) {
-  const newFormats = value.formats.slice();
-  newFormats.forEach((formatsAtIndex, index) => {
-    const formatsAtPreviousIndex = newFormats[index - 1];
-    if (formatsAtPreviousIndex) {
-      const newFormatsAtIndex = formatsAtIndex.slice();
-      newFormatsAtIndex.forEach((format, formatIndex) => {
-        const previousFormat = formatsAtPreviousIndex[formatIndex];
-        if (isFormatEqual(format, previousFormat)) {
-          newFormatsAtIndex[formatIndex] = previousFormat;
-        }
-      });
-      newFormats[index] = newFormatsAtIndex;
+  // package-external:@wordpress/data
+  var require_data = __commonJS({
+    "package-external:@wordpress/data"(exports, module) {
+      module.exports = window.wp.data;
     }
   });
-  return {
-    ...value,
-    formats: newFormats
-  };
-}
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/apply-format.js
-/**
- * Internal dependencies
- */
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-/** @typedef {import('./types').RichTextFormat} RichTextFormat */
-
-function replace(array, index, value) {
-  array = array.slice();
-  array[index] = value;
-  return array;
-}
-
-/**
- * Apply a format object to a Rich Text value from the given `startIndex` to the
- * given `endIndex`. Indices are retrieved from the selection if none are
- * provided.
- *
- * @param {RichTextValue}  value        Value to modify.
- * @param {RichTextFormat} format       Format to apply.
- * @param {number}         [startIndex] Start index.
- * @param {number}         [endIndex]   End index.
- *
- * @return {RichTextValue} A new value with the format applied.
- */
-function applyFormat(value, format, startIndex = value.start, endIndex = value.end) {
-  const {
-    formats,
-    activeFormats
-  } = value;
-  const newFormats = formats.slice();
-
-  // The selection is collapsed.
-  if (startIndex === endIndex) {
-    const startFormat = newFormats[startIndex]?.find(({
-      type
-    }) => type === format.type);
-
-    // If the caret is at a format of the same type, expand start and end to
-    // the edges of the format. This is useful to apply new attributes.
-    if (startFormat) {
-      const index = newFormats[startIndex].indexOf(startFormat);
-      while (newFormats[startIndex] && newFormats[startIndex][index] === startFormat) {
-        newFormats[startIndex] = replace(newFormats[startIndex], index, format);
-        startIndex--;
-      }
-      endIndex++;
-      while (newFormats[endIndex] && newFormats[endIndex][index] === startFormat) {
-        newFormats[endIndex] = replace(newFormats[endIndex], index, format);
-        endIndex++;
-      }
+  // package-external:@wordpress/escape-html
+  var require_escape_html = __commonJS({
+    "package-external:@wordpress/escape-html"(exports, module) {
+      module.exports = window.wp.escapeHtml;
     }
-  } else {
-    // Determine the highest position the new format can be inserted at.
-    let position = +Infinity;
-    for (let index = startIndex; index < endIndex; index++) {
-      if (newFormats[index]) {
-        newFormats[index] = newFormats[index].filter(({
-          type
-        }) => type !== format.type);
-        const length = newFormats[index].length;
-        if (length < position) {
-          position = length;
-        }
-      } else {
-        newFormats[index] = [];
-        position = 0;
-      }
-    }
-    for (let index = startIndex; index < endIndex; index++) {
-      newFormats[index].splice(position, 0, format);
-    }
-  }
-  return normaliseFormats({
-    ...value,
-    formats: newFormats,
-    // Always revise active formats. This serves as a placeholder for new
-    // inputs with the format so new input appears with the format applied,
-    // and ensures a format of the same type uses the latest values.
-    activeFormats: [...(activeFormats?.filter(({
-      type
-    }) => type !== format.type) || []), format]
   });
-}
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/create-element.js
-/**
- * Parse the given HTML into a body element.
- *
- * Note: The current implementation will return a shared reference, reset on
- * each call to `createElement`. Therefore, you should not hold a reference to
- * the value to operate upon asynchronously, as it may have unexpected results.
- *
- * @param {HTMLDocument} document The HTML document to use to parse.
- * @param {string}       html     The HTML to parse.
- *
- * @return {HTMLBodyElement} Body element with parsed HTML.
- */
-function createElement({
-  implementation
-}, html) {
-  // Because `createHTMLDocument` is an expensive operation, and with this
-  // function being internal to `rich-text` (full control in avoiding a risk
-  // of asynchronous operations on the shared reference), a single document
-  // is reused and reset for each call to the function.
-  if (!createElement.body) {
-    createElement.body = implementation.createHTMLDocument('').body;
-  }
-  createElement.body.innerHTML = html;
-  return createElement.body;
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/special-characters.js
-/**
- * Object replacement character, used as a placeholder for objects.
- */
-const OBJECT_REPLACEMENT_CHARACTER = '\ufffc';
-
-/**
- * Zero width non-breaking space, used as padding in the editable DOM tree when
- * it is empty otherwise.
- */
-const ZWNBSP = '\ufeff';
-
-;// CONCATENATED MODULE: external ["wp","escapeHtml"]
-const external_wp_escapeHtml_namespaceObject = window["wp"]["escapeHtml"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/get-active-formats.js
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-/** @typedef {import('./types').RichTextFormatList} RichTextFormatList */
-
-/**
- * Internal dependencies
- */
-
-
-/**
- * Gets the all format objects at the start of the selection.
- *
- * @param {RichTextValue} value                Value to inspect.
- * @param {Array}         EMPTY_ACTIVE_FORMATS Array to return if there are no
- *                                             active formats.
- *
- * @return {RichTextFormatList} Active format objects.
- */
-function getActiveFormats(value, EMPTY_ACTIVE_FORMATS = []) {
-  const {
-    formats,
-    start,
-    end,
-    activeFormats
-  } = value;
-  if (start === undefined) {
-    return EMPTY_ACTIVE_FORMATS;
-  }
-  if (start === end) {
-    // For a collapsed caret, it is possible to override the active formats.
-    if (activeFormats) {
-      return activeFormats;
+  // package-external:@wordpress/a11y
+  var require_a11y = __commonJS({
+    "package-external:@wordpress/a11y"(exports, module) {
+      module.exports = window.wp.a11y;
     }
-    const formatsBefore = formats[start - 1] || EMPTY_ACTIVE_FORMATS;
-    const formatsAfter = formats[start] || EMPTY_ACTIVE_FORMATS;
+  });
 
-    // By default, select the lowest amount of formats possible (which means
-    // the caret is positioned outside the format boundary). The user can
-    // then use arrow keys to define `activeFormats`.
-    if (formatsBefore.length < formatsAfter.length) {
-      return formatsBefore;
+  // package-external:@wordpress/i18n
+  var require_i18n = __commonJS({
+    "package-external:@wordpress/i18n"(exports, module) {
+      module.exports = window.wp.i18n;
     }
-    return formatsAfter;
-  }
+  });
 
-  // If there's no formats at the start index, there are not active formats.
-  if (!formats[start]) {
-    return EMPTY_ACTIVE_FORMATS;
-  }
-  const selectedFormats = formats.slice(start, end);
-
-  // Clone the formats so we're not mutating the live value.
-  const _activeFormats = [...selectedFormats[0]];
-  let i = selectedFormats.length;
-
-  // For performance reasons, start from the end where it's much quicker to
-  // realise that there are no active formats.
-  while (i--) {
-    const formatsAtIndex = selectedFormats[i];
-
-    // If we run into any index without formats, we're sure that there's no
-    // active formats.
-    if (!formatsAtIndex) {
-      return EMPTY_ACTIVE_FORMATS;
+  // package-external:@wordpress/private-apis
+  var require_private_apis = __commonJS({
+    "package-external:@wordpress/private-apis"(exports, module) {
+      module.exports = window.wp.privateApis;
     }
-    let ii = _activeFormats.length;
+  });
 
-    // Loop over the active formats and remove any that are not present at
-    // the current index.
-    while (ii--) {
-      const format = _activeFormats[ii];
-      if (!formatsAtIndex.find(_format => isFormatEqual(format, _format))) {
-        _activeFormats.splice(ii, 1);
+  // package-external:@wordpress/element
+  var require_element = __commonJS({
+    "package-external:@wordpress/element"(exports, module) {
+      module.exports = window.wp.element;
+    }
+  });
+
+  // package-external:@wordpress/compose
+  var require_compose = __commonJS({
+    "package-external:@wordpress/compose"(exports, module) {
+      module.exports = window.wp.compose;
+    }
+  });
+
+  // package-external:@wordpress/deprecated
+  var require_deprecated = __commonJS({
+    "package-external:@wordpress/deprecated"(exports, module) {
+      module.exports = window.wp.deprecated;
+    }
+  });
+
+  // package-external:@wordpress/keycodes
+  var require_keycodes = __commonJS({
+    "package-external:@wordpress/keycodes"(exports, module) {
+      module.exports = window.wp.keycodes;
+    }
+  });
+
+  // package-external:@wordpress/dom
+  var require_dom = __commonJS({
+    "package-external:@wordpress/dom"(exports, module) {
+      module.exports = window.wp.dom;
+    }
+  });
+
+  // packages/rich-text/build-module/index.mjs
+  var index_exports = {};
+  __export(index_exports, {
+    RichTextData: () => RichTextData,
+    __experimentalRichText: () => __experimentalRichText,
+    __unstableCreateElement: () => createElement,
+    __unstableToDom: () => toDom,
+    __unstableUseRichText: () => useDeprecatedRichText,
+    applyFormat: () => applyFormat,
+    concat: () => concat,
+    create: () => create,
+    getActiveFormat: () => getActiveFormat,
+    getActiveFormats: () => getActiveFormats,
+    getActiveObject: () => getActiveObject,
+    getTextContent: () => getTextContent,
+    insert: () => insert,
+    insertObject: () => insertObject,
+    isCollapsed: () => isCollapsed,
+    isEmpty: () => isEmpty,
+    join: () => join,
+    privateApis: () => privateApis,
+    registerFormatType: () => registerFormatType,
+    remove: () => remove2,
+    removeFormat: () => removeFormat,
+    replace: () => replace2,
+    slice: () => slice,
+    split: () => split,
+    store: () => store,
+    toHTMLString: () => toHTMLString,
+    toggleFormat: () => toggleFormat,
+    unregisterFormatType: () => unregisterFormatType,
+    useAnchor: () => useAnchor,
+    useAnchorRef: () => useAnchorRef
+  });
+
+  // packages/rich-text/build-module/store/index.mjs
+  var import_data3 = __toESM(require_data(), 1);
+
+  // packages/rich-text/build-module/store/reducer.mjs
+  var import_data = __toESM(require_data(), 1);
+  function formatTypes(state = {}, action) {
+    switch (action.type) {
+      case "ADD_FORMAT_TYPES":
+        return {
+          ...state,
+          // Key format types by their name.
+          ...action.formatTypes.reduce(
+            (newFormatTypes, type) => ({
+              ...newFormatTypes,
+              [type.name]: type
+            }),
+            {}
+          )
+        };
+      case "REMOVE_FORMAT_TYPES":
+        return Object.fromEntries(
+          Object.entries(state).filter(
+            ([key]) => !action.names.includes(key)
+          )
+        );
+    }
+    return state;
+  }
+  var reducer_default = (0, import_data.combineReducers)({ formatTypes });
+
+  // packages/rich-text/build-module/store/selectors.mjs
+  var selectors_exports = {};
+  __export(selectors_exports, {
+    getFormatType: () => getFormatType,
+    getFormatTypeForBareElement: () => getFormatTypeForBareElement,
+    getFormatTypeForClassName: () => getFormatTypeForClassName,
+    getFormatTypes: () => getFormatTypes
+  });
+  var import_data2 = __toESM(require_data(), 1);
+  var getFormatTypes = (0, import_data2.createSelector)(
+    (state) => Object.values(state.formatTypes),
+    (state) => [state.formatTypes]
+  );
+  function getFormatType(state, name) {
+    return state.formatTypes[name];
+  }
+  function getFormatTypeForBareElement(state, bareElementTagName) {
+    const formatTypes2 = getFormatTypes(state);
+    return formatTypes2.find(({ className, tagName }) => {
+      return className === null && bareElementTagName === tagName;
+    }) || formatTypes2.find(({ className, tagName }) => {
+      return className === null && "*" === tagName;
+    });
+  }
+  function getFormatTypeForClassName(state, elementClassName) {
+    return getFormatTypes(state).find(({ className }) => {
+      if (className === null) {
+        return false;
       }
-    }
-
-    // If there are no active formats, we can stop.
-    if (_activeFormats.length === 0) {
-      return EMPTY_ACTIVE_FORMATS;
-    }
+      return ` ${elementClassName} `.indexOf(` ${className} `) >= 0;
+    });
   }
-  return _activeFormats || EMPTY_ACTIVE_FORMATS;
-}
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/get-format-type.js
-/**
- * WordPress dependencies
- */
-
-/**
- * Internal dependencies
- */
-
-
-/** @typedef {import('./register-format-type').RichTextFormatType} RichTextFormatType */
-
-/**
- * Returns a registered format type.
- *
- * @param {string} name Format name.
- *
- * @return {RichTextFormatType|undefined} Format type.
- */
-function get_format_type_getFormatType(name) {
-  return (0,external_wp_data_namespaceObject.select)(store).getFormatType(name);
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/to-tree.js
-/**
- * Internal dependencies
- */
-
-
-
-
-function restoreOnAttributes(attributes, isEditableTree) {
-  if (isEditableTree) {
-    return attributes;
-  }
-  const newAttributes = {};
-  for (const key in attributes) {
-    let newKey = key;
-    if (key.startsWith('data-disable-rich-text-')) {
-      newKey = key.slice('data-disable-rich-text-'.length);
-    }
-    newAttributes[newKey] = attributes[key];
-  }
-  return newAttributes;
-}
-
-/**
- * Converts a format object to information that can be used to create an element
- * from (type, attributes and object).
- *
- * @param {Object}  $1                        Named parameters.
- * @param {string}  $1.type                   The format type.
- * @param {string}  $1.tagName                The tag name.
- * @param {Object}  $1.attributes             The format attributes.
- * @param {Object}  $1.unregisteredAttributes The unregistered format
- *                                            attributes.
- * @param {boolean} $1.object                 Whether or not it is an object
- *                                            format.
- * @param {boolean} $1.boundaryClass          Whether or not to apply a boundary
- *                                            class.
- * @param {boolean} $1.isEditableTree
- *
- * @return {Object} Information to be used for element creation.
- */
-function fromFormat({
-  type,
-  tagName,
-  attributes,
-  unregisteredAttributes,
-  object,
-  boundaryClass,
-  isEditableTree
-}) {
-  const formatType = get_format_type_getFormatType(type);
-  let elementAttributes = {};
-  if (boundaryClass && isEditableTree) {
-    elementAttributes['data-rich-text-format-boundary'] = 'true';
-  }
-  if (!formatType) {
-    if (attributes) {
-      elementAttributes = {
-        ...attributes,
-        ...elementAttributes
-      };
-    }
+  // packages/rich-text/build-module/store/actions.mjs
+  var actions_exports = {};
+  __export(actions_exports, {
+    addFormatTypes: () => addFormatTypes,
+    removeFormatTypes: () => removeFormatTypes
+  });
+  function addFormatTypes(formatTypes2) {
     return {
-      type,
-      attributes: restoreOnAttributes(elementAttributes, isEditableTree),
-      object
+      type: "ADD_FORMAT_TYPES",
+      formatTypes: Array.isArray(formatTypes2) ? formatTypes2 : [formatTypes2]
     };
   }
-  elementAttributes = {
-    ...unregisteredAttributes,
-    ...elementAttributes
-  };
-  for (const name in attributes) {
-    const key = formatType.attributes ? formatType.attributes[name] : false;
-    if (key) {
-      elementAttributes[key] = attributes[name];
-    } else {
-      elementAttributes[name] = attributes[name];
-    }
-  }
-  if (formatType.className) {
-    if (elementAttributes.class) {
-      elementAttributes.class = `${formatType.className} ${elementAttributes.class}`;
-    } else {
-      elementAttributes.class = formatType.className;
-    }
+  function removeFormatTypes(names) {
+    return {
+      type: "REMOVE_FORMAT_TYPES",
+      names: Array.isArray(names) ? names : [names]
+    };
   }
 
-  // When a format is declared as non editable, make it non editable in the
-  // editor.
-  if (isEditableTree && formatType.contentEditable === false) {
-    elementAttributes.contenteditable = 'false';
-  }
-  return {
-    type: tagName || formatType.tagName,
-    object: formatType.object,
-    attributes: restoreOnAttributes(elementAttributes, isEditableTree)
-  };
-}
+  // packages/rich-text/build-module/store/index.mjs
+  var STORE_NAME = "core/rich-text";
+  var store = (0, import_data3.createReduxStore)(STORE_NAME, {
+    reducer: reducer_default,
+    selectors: selectors_exports,
+    actions: actions_exports
+  });
+  (0, import_data3.register)(store);
 
-/**
- * Checks if both arrays of formats up until a certain index are equal.
- *
- * @param {Array}  a     Array of formats to compare.
- * @param {Array}  b     Array of formats to compare.
- * @param {number} index Index to check until.
- */
-function isEqualUntil(a, b, index) {
-  do {
-    if (a[index] !== b[index]) {
+  // packages/rich-text/build-module/is-format-equal.mjs
+  function isFormatEqual(format1, format2) {
+    if (format1 === format2) {
+      return true;
+    }
+    if (!format1 || !format2) {
       return false;
     }
-  } while (index--);
-  return true;
-}
-function toTree({
-  value,
-  preserveWhiteSpace,
-  createEmpty,
-  append,
-  getLastChild,
-  getParent,
-  isText,
-  getText,
-  remove,
-  appendText,
-  onStartIndex,
-  onEndIndex,
-  isEditableTree,
-  placeholder
-}) {
-  const {
-    formats,
-    replacements,
-    text,
-    start,
-    end
-  } = value;
-  const formatsLength = formats.length + 1;
-  const tree = createEmpty();
-  const activeFormats = getActiveFormats(value);
-  const deepestActiveFormat = activeFormats[activeFormats.length - 1];
-  let lastCharacterFormats;
-  let lastCharacter;
-  append(tree, '');
-  for (let i = 0; i < formatsLength; i++) {
-    const character = text.charAt(i);
-    const shouldInsertPadding = isEditableTree && (
-    // Pad the line if the line is empty.
-    !lastCharacter ||
-    // Pad the line if the previous character is a line break, otherwise
-    // the line break won't be visible.
-    lastCharacter === '\n');
-    const characterFormats = formats[i];
-    let pointer = getLastChild(tree);
-    if (characterFormats) {
-      characterFormats.forEach((format, formatIndex) => {
-        if (pointer && lastCharacterFormats &&
-        // Reuse the last element if all formats remain the same.
-        isEqualUntil(characterFormats, lastCharacterFormats, formatIndex)) {
-          pointer = getLastChild(pointer);
-          return;
-        }
-        const {
-          type,
-          tagName,
-          attributes,
-          unregisteredAttributes
-        } = format;
-        const boundaryClass = isEditableTree && format === deepestActiveFormat;
-        const parent = getParent(pointer);
-        const newNode = append(parent, fromFormat({
-          type,
-          tagName,
-          attributes,
-          unregisteredAttributes,
-          boundaryClass,
-          isEditableTree
-        }));
-        if (isText(pointer) && getText(pointer).length === 0) {
-          remove(pointer);
-        }
-        pointer = append(newNode, '');
-      });
+    if (format1.type !== format2.type) {
+      return false;
     }
+    let attributes1 = format1.attributes;
+    let attributes2 = format2.attributes;
+    if (format1.unregisteredAttributes || format2.unregisteredAttributes) {
+      attributes1 = { ...attributes1, ...format1.unregisteredAttributes };
+      attributes2 = { ...attributes2, ...format2.unregisteredAttributes };
+    }
+    if (attributes1 === attributes2) {
+      return true;
+    }
+    if (!attributes1 || !attributes2) {
+      return false;
+    }
+    const keys1 = Object.keys(attributes1);
+    const keys2 = Object.keys(attributes2);
+    if (keys1.length !== keys2.length) {
+      return false;
+    }
+    const length = keys1.length;
+    for (let i = 0; i < length; i++) {
+      const name = keys1[i];
+      if (attributes1[name] !== attributes2[name]) {
+        return false;
+      }
+    }
+    return true;
+  }
 
-    // If there is selection at 0, handle it before characters are inserted.
-    if (i === 0) {
-      if (onStartIndex && start === 0) {
-        onStartIndex(tree, pointer);
-      }
-      if (onEndIndex && end === 0) {
-        onEndIndex(tree, pointer);
-      }
-    }
-    if (character === OBJECT_REPLACEMENT_CHARACTER) {
-      const replacement = replacements[i];
-      if (!replacement) continue;
-      const {
-        type,
-        attributes,
-        innerHTML
-      } = replacement;
-      const formatType = get_format_type_getFormatType(type);
-      if (!isEditableTree && type === 'script') {
-        pointer = append(getParent(pointer), fromFormat({
-          type: 'script',
-          isEditableTree
-        }));
-        append(pointer, {
-          html: decodeURIComponent(attributes['data-rich-text-script'])
-        });
-      } else if (formatType?.contentEditable === false) {
-        // For non editable formats, render the stored inner HTML.
-        pointer = append(getParent(pointer), fromFormat({
-          ...replacement,
-          isEditableTree,
-          boundaryClass: start === i && end === i + 1
-        }));
-        if (innerHTML) {
-          append(pointer, {
-            html: innerHTML
-          });
-        }
-      } else {
-        pointer = append(getParent(pointer), fromFormat({
-          ...replacement,
-          object: true,
-          isEditableTree
-        }));
-      }
-      // Ensure pointer is text node.
-      pointer = append(getParent(pointer), '');
-    } else if (!preserveWhiteSpace && character === '\n') {
-      pointer = append(getParent(pointer), {
-        type: 'br',
-        attributes: isEditableTree ? {
-          'data-rich-text-line-break': 'true'
-        } : undefined,
-        object: true
-      });
-      // Ensure pointer is text node.
-      pointer = append(getParent(pointer), '');
-    } else if (!isText(pointer)) {
-      pointer = append(getParent(pointer), character);
-    } else {
-      appendText(pointer, character);
-    }
-    if (onStartIndex && start === i + 1) {
-      onStartIndex(tree, pointer);
-    }
-    if (onEndIndex && end === i + 1) {
-      onEndIndex(tree, pointer);
-    }
-    if (shouldInsertPadding && i === text.length) {
-      append(getParent(pointer), ZWNBSP);
-      if (placeholder && text.length === 0) {
-        append(getParent(pointer), {
-          type: 'span',
-          attributes: {
-            'data-rich-text-placeholder': placeholder,
-            // Necessary to prevent the placeholder from catching
-            // selection and being editable.
-            style: 'pointer-events:none;user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;'
+  // packages/rich-text/build-module/normalise-formats.mjs
+  function normaliseFormats(value) {
+    const newFormats = value.formats.slice();
+    newFormats.forEach((formatsAtIndex, index) => {
+      const formatsAtPreviousIndex = newFormats[index - 1];
+      if (formatsAtPreviousIndex) {
+        const newFormatsAtIndex = formatsAtIndex.slice();
+        newFormatsAtIndex.forEach((format, formatIndex) => {
+          const previousFormat = formatsAtPreviousIndex[formatIndex];
+          if (isFormatEqual(format, previousFormat)) {
+            newFormatsAtIndex[formatIndex] = previousFormat;
           }
         });
+        newFormats[index] = newFormatsAtIndex;
+      }
+    });
+    return {
+      ...value,
+      formats: newFormats
+    };
+  }
+
+  // packages/rich-text/build-module/apply-format.mjs
+  function replace(array, index, value) {
+    array = array.slice();
+    array[index] = value;
+    return array;
+  }
+  function applyFormat(value, format, startIndex = value.start, endIndex = value.end) {
+    const { formats, activeFormats } = value;
+    const newFormats = formats.slice();
+    const newActiveFormats = [
+      ...activeFormats?.filter(({ type }) => type !== format.type) || [],
+      format
+    ];
+    if (startIndex === void 0 || endIndex === void 0) {
+      return normaliseFormats({
+        ...value,
+        formats: newFormats,
+        activeFormats: newActiveFormats
+      });
+    }
+    if (startIndex === endIndex) {
+      const startFormat = newFormats[startIndex]?.find(
+        ({ type }) => type === format.type
+      );
+      if (startFormat) {
+        const index = newFormats[startIndex].indexOf(startFormat);
+        while (newFormats[startIndex] && newFormats[startIndex][index] === startFormat) {
+          newFormats[startIndex] = replace(
+            newFormats[startIndex],
+            index,
+            format
+          );
+          startIndex--;
+        }
+        endIndex++;
+        while (newFormats[endIndex] && newFormats[endIndex][index] === startFormat) {
+          newFormats[endIndex] = replace(
+            newFormats[endIndex],
+            index,
+            format
+          );
+          endIndex++;
+        }
+      }
+    } else {
+      let position = Infinity;
+      for (let index = startIndex; index < endIndex; index++) {
+        if (newFormats[index]) {
+          newFormats[index] = newFormats[index].filter(
+            ({ type }) => type !== format.type
+          );
+          const length = newFormats[index].length;
+          if (length < position) {
+            position = length;
+          }
+        } else {
+          newFormats[index] = [];
+          position = 0;
+        }
+      }
+      for (let index = startIndex; index < endIndex; index++) {
+        newFormats[index].splice(position, 0, format);
       }
     }
-    lastCharacterFormats = characterFormats;
-    lastCharacter = character;
+    return normaliseFormats({
+      ...value,
+      formats: newFormats,
+      activeFormats: newActiveFormats
+    });
   }
-  return tree;
-}
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/to-html-string.js
-/**
- * WordPress dependencies
- */
+  // packages/rich-text/build-module/create.mjs
+  var import_data5 = __toESM(require_data(), 1);
 
+  // packages/rich-text/build-module/create-element.mjs
+  var body;
+  function createElement({ implementation }, html) {
+    if (!body) {
+      body = implementation.createHTMLDocument("").body;
+    }
+    body.innerHTML = html;
+    return body;
+  }
 
+  // packages/rich-text/build-module/special-characters.mjs
+  var OBJECT_REPLACEMENT_CHARACTER = "\uFFFC";
+  var ZWNBSP = "\uFEFF";
 
-/**
- * Internal dependencies
- */
+  // packages/rich-text/build-module/to-html-string.mjs
+  var import_escape_html = __toESM(require_escape_html(), 1);
 
+  // packages/rich-text/build-module/get-active-formats.mjs
+  function getActiveFormats(value, EMPTY_ACTIVE_FORMATS3 = []) {
+    const { formats, start, end, activeFormats } = value;
+    if (start === void 0 || end === void 0) {
+      return EMPTY_ACTIVE_FORMATS3;
+    }
+    if (start === end) {
+      if (activeFormats) {
+        return activeFormats;
+      }
+      const formatsBefore = formats[start - 1] || EMPTY_ACTIVE_FORMATS3;
+      const formatsAfter = formats[start] || EMPTY_ACTIVE_FORMATS3;
+      if (formatsBefore.length < formatsAfter.length) {
+        return formatsBefore;
+      }
+      return formatsAfter;
+    }
+    if (!formats[start]) {
+      return EMPTY_ACTIVE_FORMATS3;
+    }
+    const selectedFormats = formats.slice(start, end);
+    const _activeFormats = [...selectedFormats[0]];
+    let i = selectedFormats.length;
+    while (i--) {
+      const formatsAtIndex = selectedFormats[i];
+      if (!formatsAtIndex) {
+        return EMPTY_ACTIVE_FORMATS3;
+      }
+      let ii = _activeFormats.length;
+      while (ii--) {
+        const format = _activeFormats[ii];
+        if (!formatsAtIndex.find(
+          (_format) => isFormatEqual(format, _format)
+        )) {
+          _activeFormats.splice(ii, 1);
+        }
+      }
+      if (_activeFormats.length === 0) {
+        return EMPTY_ACTIVE_FORMATS3;
+      }
+    }
+    return _activeFormats || EMPTY_ACTIVE_FORMATS3;
+  }
 
+  // packages/rich-text/build-module/get-format-type.mjs
+  var import_data4 = __toESM(require_data(), 1);
+  function getFormatType2(name) {
+    return (0, import_data4.select)(store).getFormatType(name);
+  }
 
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Create an HTML string from a Rich Text value.
- *
- * @param {Object}        $1                      Named argements.
- * @param {RichTextValue} $1.value                Rich text value.
- * @param {boolean}       [$1.preserveWhiteSpace] Preserves newlines if true.
- *
- * @return {string} HTML string.
- */
-function toHTMLString({
-  value,
-  preserveWhiteSpace
-}) {
-  const tree = toTree({
+  // packages/rich-text/build-module/to-tree.mjs
+  function restoreOnAttributes(attributes, isEditableTree) {
+    if (isEditableTree) {
+      return attributes;
+    }
+    const newAttributes = {};
+    for (const key in attributes) {
+      let newKey = key;
+      if (key.startsWith("data-disable-rich-text-")) {
+        newKey = key.slice("data-disable-rich-text-".length);
+      }
+      newAttributes[newKey] = attributes[key];
+    }
+    return newAttributes;
+  }
+  function fromFormat({
+    type,
+    tagName,
+    attributes,
+    unregisteredAttributes,
+    object,
+    boundaryClass,
+    isEditableTree
+  }) {
+    const formatType = getFormatType2(type);
+    let elementAttributes = {};
+    if (boundaryClass && isEditableTree) {
+      elementAttributes["data-rich-text-format-boundary"] = "true";
+    }
+    if (!formatType) {
+      if (attributes) {
+        elementAttributes = { ...attributes, ...elementAttributes };
+      }
+      return {
+        type,
+        attributes: restoreOnAttributes(
+          elementAttributes,
+          isEditableTree
+        ),
+        object
+      };
+    }
+    elementAttributes = { ...unregisteredAttributes, ...elementAttributes };
+    for (const name in attributes) {
+      const key = formatType.attributes ? formatType.attributes[name] : false;
+      if (key) {
+        elementAttributes[key] = attributes[name];
+      } else {
+        elementAttributes[name] = attributes[name];
+      }
+    }
+    if (formatType.className) {
+      if (elementAttributes.class) {
+        elementAttributes.class = `${formatType.className} ${elementAttributes.class}`;
+      } else {
+        elementAttributes.class = formatType.className;
+      }
+    }
+    return {
+      type: tagName || formatType.tagName,
+      object: formatType.object,
+      attributes: restoreOnAttributes(elementAttributes, isEditableTree)
+    };
+  }
+  function isEqualUntil(a, b, index) {
+    do {
+      if (a[index] !== b[index]) {
+        return false;
+      }
+    } while (index--);
+    return true;
+  }
+  function toTree({
     value,
     preserveWhiteSpace,
-    createEmpty,
-    append,
-    getLastChild,
-    getParent,
-    isText,
-    getText,
-    remove,
-    appendText
-  });
-  return createChildrenHTML(tree.children);
-}
-function createEmpty() {
-  return {};
-}
-function getLastChild({
-  children
-}) {
-  return children && children[children.length - 1];
-}
-function append(parent, object) {
-  if (typeof object === 'string') {
-    object = {
-      text: object
+    createEmpty: createEmpty2,
+    append: append3,
+    getLastChild: getLastChild3,
+    getParent: getParent3,
+    isText: isText3,
+    getText: getText3,
+    remove: remove4,
+    appendText: appendText3,
+    onStartIndex,
+    onEndIndex,
+    isEditableTree,
+    placeholder
+  }) {
+    const { formats, replacements, text, start, end } = value;
+    const formatsLength = formats.length + 1;
+    const tree = createEmpty2();
+    const activeFormats = getActiveFormats(value);
+    const deepestActiveFormat = activeFormats[activeFormats.length - 1];
+    let lastCharacterFormats;
+    let lastCharacter;
+    append3(tree, "");
+    for (let i = 0; i < formatsLength; i++) {
+      const character = text.charAt(i);
+      const shouldInsertPadding = isEditableTree && // Pad the line if the line is empty.
+      (!lastCharacter || // Pad the line if the previous character is a line break, otherwise
+      // the line break won't be visible.
+      lastCharacter === "\n");
+      const characterFormats = formats[i];
+      let pointer = getLastChild3(tree);
+      if (characterFormats) {
+        characterFormats.forEach((format, formatIndex) => {
+          if (pointer && lastCharacterFormats && // Reuse the last element if all formats remain the same.
+          isEqualUntil(
+            characterFormats,
+            lastCharacterFormats,
+            formatIndex
+          )) {
+            pointer = getLastChild3(pointer);
+            return;
+          }
+          const { type, tagName, attributes, unregisteredAttributes } = format;
+          const boundaryClass = isEditableTree && format === deepestActiveFormat;
+          const parent = getParent3(pointer);
+          const newNode = append3(
+            parent,
+            fromFormat({
+              type,
+              tagName,
+              attributes,
+              unregisteredAttributes,
+              boundaryClass,
+              isEditableTree
+            })
+          );
+          if (isText3(pointer) && getText3(pointer).length === 0) {
+            remove4(pointer);
+          }
+          pointer = append3(newNode, "");
+        });
+      }
+      if (i === 0) {
+        if (onStartIndex && start === 0) {
+          onStartIndex(tree, pointer);
+        }
+        if (onEndIndex && end === 0) {
+          onEndIndex(tree, pointer);
+        }
+      }
+      if (character === OBJECT_REPLACEMENT_CHARACTER) {
+        const replacement = replacements[i];
+        if (!replacement) {
+          continue;
+        }
+        const { type, attributes, innerHTML } = replacement;
+        const formatType = getFormatType2(type);
+        if (isEditableTree && type === "#comment") {
+          pointer = append3(getParent3(pointer), {
+            type: "span",
+            attributes: {
+              contenteditable: "false",
+              "data-rich-text-comment": attributes["data-rich-text-comment"]
+            }
+          });
+          append3(
+            append3(pointer, { type: "span" }),
+            attributes["data-rich-text-comment"].trim()
+          );
+        } else if (!isEditableTree && type === "script") {
+          pointer = append3(
+            getParent3(pointer),
+            fromFormat({
+              type: "script",
+              isEditableTree
+            })
+          );
+          append3(pointer, {
+            html: decodeURIComponent(
+              attributes["data-rich-text-script"]
+            )
+          });
+        } else if (formatType?.contentEditable === false) {
+          if (innerHTML || isEditableTree) {
+            pointer = getParent3(pointer);
+            if (isEditableTree) {
+              const attrs = {
+                contenteditable: "false",
+                "data-rich-text-bogus": true
+              };
+              if (start === i && end === i + 1) {
+                attrs["data-rich-text-format-boundary"] = true;
+              }
+              pointer = append3(pointer, {
+                type: "span",
+                attributes: attrs
+              });
+              if (isEditableTree && i + 1 === text.length) {
+                append3(getParent3(pointer), ZWNBSP);
+              }
+            }
+            pointer = append3(
+              pointer,
+              fromFormat({
+                ...replacement,
+                isEditableTree
+              })
+            );
+            if (innerHTML) {
+              append3(pointer, {
+                html: innerHTML
+              });
+            }
+          }
+        } else {
+          pointer = append3(
+            getParent3(pointer),
+            fromFormat({
+              ...replacement,
+              object: true,
+              isEditableTree
+            })
+          );
+        }
+        pointer = append3(getParent3(pointer), "");
+      } else if (!preserveWhiteSpace && character === "\n") {
+        pointer = append3(getParent3(pointer), {
+          type: "br",
+          attributes: isEditableTree ? {
+            "data-rich-text-line-break": "true"
+          } : void 0,
+          object: true
+        });
+        pointer = append3(getParent3(pointer), "");
+      } else if (!isText3(pointer)) {
+        pointer = append3(getParent3(pointer), character);
+      } else {
+        appendText3(pointer, character);
+      }
+      if (onStartIndex && start === i + 1) {
+        onStartIndex(tree, pointer);
+      }
+      if (onEndIndex && end === i + 1) {
+        onEndIndex(tree, pointer);
+      }
+      if (shouldInsertPadding && i === text.length) {
+        appendText3(pointer, ZWNBSP);
+        if (placeholder && text.length === 0) {
+          append3(getParent3(pointer), {
+            type: "span",
+            attributes: {
+              "data-rich-text-placeholder": placeholder,
+              // Necessary to prevent the placeholder from catching
+              // selection and being editable.
+              style: "pointer-events:none;user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;"
+            }
+          });
+        }
+      }
+      lastCharacterFormats = characterFormats;
+      lastCharacter = character;
+    }
+    return tree;
+  }
+
+  // packages/rich-text/build-module/to-html-string.mjs
+  function toHTMLString({
+    value,
+    preserveWhiteSpace
+  }) {
+    const tree = toTree({
+      value,
+      preserveWhiteSpace,
+      createEmpty,
+      append,
+      getLastChild,
+      getParent,
+      isText,
+      getText,
+      remove,
+      appendText
+    });
+    return createChildrenHTML(tree.children);
+  }
+  function createEmpty() {
+    return {};
+  }
+  function getLastChild({ children }) {
+    return children && children[children.length - 1];
+  }
+  function append(parent, object) {
+    if (typeof object === "string") {
+      object = { text: object };
+    }
+    object.parent = parent;
+    parent.children = parent.children || [];
+    parent.children.push(object);
+    return object;
+  }
+  function appendText(object, text) {
+    object.text += text;
+  }
+  function getParent({ parent }) {
+    return parent;
+  }
+  function isText({ text }) {
+    return typeof text === "string";
+  }
+  function getText({ text }) {
+    return text;
+  }
+  function remove(object) {
+    const index = object.parent.children.indexOf(object);
+    if (index !== -1) {
+      object.parent.children.splice(index, 1);
+    }
+    return object;
+  }
+  function createElementHTML({
+    type,
+    attributes,
+    object,
+    children
+  }) {
+    if (type === "#comment") {
+      return `<!--${attributes["data-rich-text-comment"]}-->`;
+    }
+    let attributeString = "";
+    for (const key in attributes) {
+      if (!(0, import_escape_html.isValidAttributeName)(key)) {
+        continue;
+      }
+      attributeString += ` ${key}="${(0, import_escape_html.escapeAttribute)(
+        attributes[key]
+      )}"`;
+    }
+    if (object) {
+      return `<${type}${attributeString}>`;
+    }
+    return `<${type}${attributeString}>${createChildrenHTML(
+      children
+    )}</${type}>`;
+  }
+  function createChildrenHTML(children = []) {
+    return children.map((child) => {
+      if (child.html !== void 0) {
+        return child.html;
+      }
+      return child.text === void 0 ? createElementHTML(child) : (0, import_escape_html.escapeEditableHTML)(child.text);
+    }).join("");
+  }
+
+  // packages/rich-text/build-module/get-text-content.mjs
+  function getTextContent({ text }) {
+    return text.replaceAll(OBJECT_REPLACEMENT_CHARACTER, "");
+  }
+
+  // packages/rich-text/build-module/create.mjs
+  function createEmptyValue() {
+    return {
+      formats: [],
+      replacements: [],
+      text: ""
     };
   }
-  object.parent = parent;
-  parent.children = parent.children || [];
-  parent.children.push(object);
-  return object;
-}
-function appendText(object, text) {
-  object.text += text;
-}
-function getParent({
-  parent
-}) {
-  return parent;
-}
-function isText({
-  text
-}) {
-  return typeof text === 'string';
-}
-function getText({
-  text
-}) {
-  return text;
-}
-function remove(object) {
-  const index = object.parent.children.indexOf(object);
-  if (index !== -1) {
-    object.parent.children.splice(index, 1);
-  }
-  return object;
-}
-function createElementHTML({
-  type,
-  attributes,
-  object,
-  children
-}) {
-  let attributeString = '';
-  for (const key in attributes) {
-    if (!(0,external_wp_escapeHtml_namespaceObject.isValidAttributeName)(key)) {
-      continue;
-    }
-    attributeString += ` ${key}="${(0,external_wp_escapeHtml_namespaceObject.escapeAttribute)(attributes[key])}"`;
-  }
-  if (object) {
-    return `<${type}${attributeString}>`;
-  }
-  return `<${type}${attributeString}>${createChildrenHTML(children)}</${type}>`;
-}
-function createChildrenHTML(children = []) {
-  return children.map(child => {
-    if (child.html !== undefined) {
-      return child.html;
-    }
-    return child.text === undefined ? createElementHTML(child) : (0,external_wp_escapeHtml_namespaceObject.escapeEditableHTML)(child.text);
-  }).join('');
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/get-text-content.js
-/**
- * Internal dependencies
- */
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Get the textual content of a Rich Text value. This is similar to
- * `Element.textContent`.
- *
- * @param {RichTextValue} value Value to use.
- *
- * @return {string} The text content.
- */
-function getTextContent({
-  text
-}) {
-  return text.replace(OBJECT_REPLACEMENT_CHARACTER, '');
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/create.js
-/**
- * WordPress dependencies
- */
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-function createEmptyValue() {
-  return {
-    formats: [],
-    replacements: [],
-    text: ''
-  };
-}
-function toFormat({
-  tagName,
-  attributes
-}) {
-  let formatType;
-  if (attributes && attributes.class) {
-    formatType = (0,external_wp_data_namespaceObject.select)(store).getFormatTypeForClassName(attributes.class);
-    if (formatType) {
-      // Preserve any additional classes.
-      attributes.class = ` ${attributes.class} `.replace(` ${formatType.className} `, ' ').trim();
-      if (!attributes.class) {
-        delete attributes.class;
+  function toFormat({
+    tagName,
+    attributes
+  }) {
+    let formatType;
+    if (attributes && attributes.class) {
+      formatType = (0, import_data5.select)(store).getFormatTypeForClassName(
+        attributes.class
+      );
+      if (formatType) {
+        attributes.class = ` ${attributes.class} `.replace(` ${formatType.className} `, " ").trim();
+        if (!attributes.class) {
+          delete attributes.class;
+        }
       }
     }
-  }
-  if (!formatType) {
-    formatType = (0,external_wp_data_namespaceObject.select)(store).getFormatTypeForBareElement(tagName);
-  }
-  if (!formatType) {
-    return attributes ? {
-      type: tagName,
-      attributes
-    } : {
-      type: tagName
-    };
-  }
-  if (formatType.__experimentalCreatePrepareEditableTree && !formatType.__experimentalCreateOnChangeEditableValue) {
-    return null;
-  }
-  if (!attributes) {
-    return {
+    if (!formatType) {
+      formatType = (0, import_data5.select)(store).getFormatTypeForBareElement(tagName);
+    }
+    if (!formatType) {
+      return attributes ? { type: tagName, attributes } : { type: tagName };
+    }
+    if (formatType.__experimentalCreatePrepareEditableTree && !formatType.__experimentalCreateOnChangeEditableValue) {
+      return null;
+    }
+    if (!attributes) {
+      return { formatType, type: formatType.name, tagName };
+    }
+    const registeredAttributes = {};
+    const unregisteredAttributes = {};
+    const _attributes = { ...attributes };
+    for (const key in formatType.attributes) {
+      const name = formatType.attributes[key];
+      registeredAttributes[key] = _attributes[name];
+      delete _attributes[name];
+      if (typeof registeredAttributes[key] === "undefined") {
+        delete registeredAttributes[key];
+      }
+    }
+    for (const name in _attributes) {
+      unregisteredAttributes[name] = attributes[name];
+    }
+    if (formatType.contentEditable === false) {
+      delete unregisteredAttributes.contenteditable;
+    }
+    const format = {
       formatType,
       type: formatType.name,
       tagName
     };
-  }
-  const registeredAttributes = {};
-  const unregisteredAttributes = {};
-  const _attributes = {
-    ...attributes
-  };
-  for (const key in formatType.attributes) {
-    const name = formatType.attributes[key];
-    registeredAttributes[key] = _attributes[name];
-
-    // delete the attribute and what's left is considered
-    // to be unregistered.
-    delete _attributes[name];
-    if (typeof registeredAttributes[key] === 'undefined') {
-      delete registeredAttributes[key];
+    if (Object.keys(registeredAttributes).length) {
+      format.attributes = registeredAttributes;
     }
+    if (Object.keys(unregisteredAttributes).length) {
+      format.unregisteredAttributes = unregisteredAttributes;
+    }
+    return format;
   }
-  for (const name in _attributes) {
-    unregisteredAttributes[name] = attributes[name];
-  }
-  if (formatType.contentEditable === false) {
-    delete unregisteredAttributes.contenteditable;
-  }
-  return {
-    formatType,
-    type: formatType.name,
-    tagName,
-    attributes: registeredAttributes,
-    unregisteredAttributes
-  };
-}
-
-/**
- * The RichTextData class is used to instantiate a wrapper around rich text
- * values, with methods that can be used to transform or manipulate the data.
- *
- * - Create an empty instance: `new RichTextData()`.
- * - Create one from an HTML string: `RichTextData.fromHTMLString(
- *   '<em>hello</em>' )`.
- * - Create one from a wrapper HTMLElement: `RichTextData.fromHTMLElement(
- *   document.querySelector( 'p' ) )`.
- * - Create one from plain text: `RichTextData.fromPlainText( '1\n2' )`.
- * - Create one from a rich text value: `new RichTextData( { text: '...',
- *   formats: [ ... ] } )`.
- *
- * @todo Add methods to manipulate the data, such as applyFormat, slice etc.
- */
-class RichTextData {
-  #value;
-  static empty() {
-    return new RichTextData();
-  }
-  static fromPlainText(text) {
-    return new RichTextData(create({
-      text
-    }));
-  }
-  static fromHTMLString(html) {
-    return new RichTextData(create({
-      html
-    }));
-  }
-  static fromHTMLElement(htmlElement, options = {}) {
-    const {
-      preserveWhiteSpace = false
-    } = options;
-    const element = preserveWhiteSpace ? htmlElement : collapseWhiteSpace(htmlElement);
-    const richTextData = new RichTextData(create({
-      element
-    }));
-    Object.defineProperty(richTextData, 'originalHTML', {
-      value: htmlElement.innerHTML
-    });
-    return richTextData;
-  }
-  constructor(init = createEmptyValue()) {
-    this.#value = init;
-  }
-  toPlainText() {
-    return getTextContent(this.#value);
-  }
-  // We could expose `toHTMLElement` at some point as well, but we'd only use
-  // it internally.
-  toHTMLString({
-    preserveWhiteSpace
-  } = {}) {
-    return this.originalHTML || toHTMLString({
-      value: this.#value,
+  var RichTextData = class _RichTextData {
+    #value;
+    static empty() {
+      return new _RichTextData();
+    }
+    static fromPlainText(text) {
+      return new _RichTextData(create({ text }));
+    }
+    static fromHTMLString(html) {
+      return new _RichTextData(create({ html }));
+    }
+    /**
+     * Create a RichTextData instance from an HTML element.
+     *
+     * @param htmlElement                The HTML element to create the instance from.
+     * @param options                    Options.
+     * @param options.preserveWhiteSpace Whether to preserve white space.
+     * @return The RichTextData instance.
+     */
+    static fromHTMLElement(htmlElement, options = {}) {
+      const { preserveWhiteSpace = false } = options;
+      const element = preserveWhiteSpace ? htmlElement : collapseWhiteSpace(htmlElement);
+      const richTextData = new _RichTextData(create({ element }));
+      Object.defineProperty(richTextData, "originalHTML", {
+        value: htmlElement.innerHTML
+      });
+      return richTextData;
+    }
+    constructor(init = createEmptyValue()) {
+      this.#value = init;
+    }
+    toPlainText() {
+      return getTextContent(this.#value);
+    }
+    // We could expose `toHTMLElement` at some point as well, but we'd only use
+    // it internally.
+    /**
+     * Convert the rich text value to an HTML string.
+     *
+     * @param options                    Options.
+     * @param options.preserveWhiteSpace Whether to preserve white space.
+     * @return The HTML string.
+     */
+    toHTMLString({
       preserveWhiteSpace
-    });
-  }
-  valueOf() {
-    return this.toHTMLString();
-  }
-  toString() {
-    return this.toHTMLString();
-  }
-  toJSON() {
-    return this.toHTMLString();
-  }
-  get length() {
-    return this.text.length;
-  }
-  get formats() {
-    return this.#value.formats;
-  }
-  get replacements() {
-    return this.#value.replacements;
-  }
-  get text() {
-    return this.#value.text;
-  }
-}
-for (const name of Object.getOwnPropertyNames(String.prototype)) {
-  if (RichTextData.prototype.hasOwnProperty(name)) {
-    continue;
-  }
-  Object.defineProperty(RichTextData.prototype, name, {
-    value(...args) {
-      // Should we convert back to RichTextData?
-      return this.toHTMLString()[name](...args);
+    } = {}) {
+      return this.originalHTML || toHTMLString({
+        value: this.#value,
+        preserveWhiteSpace
+      });
     }
-  });
-}
-
-/**
- * Create a RichText value from an `Element` tree (DOM), an HTML string or a
- * plain text string, with optionally a `Range` object to set the selection. If
- * called without any input, an empty value will be created. The optional
- * functions can be used to filter out content.
- *
- * A value will have the following shape, which you are strongly encouraged not
- * to modify without the use of helper functions:
- *
- * ```js
- * {
- *   text: string,
- *   formats: Array,
- *   replacements: Array,
- *   ?start: number,
- *   ?end: number,
- * }
- * ```
- *
- * As you can see, text and formatting are separated. `text` holds the text,
- * including any replacement characters for objects and lines. `formats`,
- * `objects` and `lines` are all sparse arrays of the same length as `text`. It
- * holds information about the formatting at the relevant text indices. Finally
- * `start` and `end` state which text indices are selected. They are only
- * provided if a `Range` was given.
- *
- * @param {Object}  [$1]                          Optional named arguments.
- * @param {Element} [$1.element]                  Element to create value from.
- * @param {string}  [$1.text]                     Text to create value from.
- * @param {string}  [$1.html]                     HTML to create value from.
- * @param {Range}   [$1.range]                    Range to create value from.
- * @param {boolean} [$1.__unstableIsEditableTree]
- * @return {RichTextValue} A rich text value.
- */
-function create({
-  element,
-  text,
-  html,
-  range,
-  __unstableIsEditableTree: isEditableTree
-} = {}) {
-  if (html instanceof RichTextData) {
-    return {
-      text: html.text,
-      formats: html.formats,
-      replacements: html.replacements
-    };
-  }
-  if (typeof text === 'string' && text.length > 0) {
-    return {
-      formats: Array(text.length),
-      replacements: Array(text.length),
-      text
-    };
-  }
-  if (typeof html === 'string' && html.length > 0) {
-    // It does not matter which document this is, we're just using it to
-    // parse.
-    element = createElement(document, html);
-  }
-  if (typeof element !== 'object') {
-    return createEmptyValue();
-  }
-  return createFromElement({
-    element,
-    range,
-    isEditableTree
-  });
-}
-
-/**
- * Helper to accumulate the value's selection start and end from the current
- * node and range.
- *
- * @param {Object} accumulator Object to accumulate into.
- * @param {Node}   node        Node to create value with.
- * @param {Range}  range       Range to create value with.
- * @param {Object} value       Value that is being accumulated.
- */
-function accumulateSelection(accumulator, node, range, value) {
-  if (!range) {
-    return;
-  }
-  const {
-    parentNode
-  } = node;
-  const {
-    startContainer,
-    startOffset,
-    endContainer,
-    endOffset
-  } = range;
-  const currentLength = accumulator.text.length;
-
-  // Selection can be extracted from value.
-  if (value.start !== undefined) {
-    accumulator.start = currentLength + value.start;
-    // Range indicates that the current node has selection.
-  } else if (node === startContainer && node.nodeType === node.TEXT_NODE) {
-    accumulator.start = currentLength + startOffset;
-    // Range indicates that the current node is selected.
-  } else if (parentNode === startContainer && node === startContainer.childNodes[startOffset]) {
-    accumulator.start = currentLength;
-    // Range indicates that the selection is after the current node.
-  } else if (parentNode === startContainer && node === startContainer.childNodes[startOffset - 1]) {
-    accumulator.start = currentLength + value.text.length;
-    // Fallback if no child inside handled the selection.
-  } else if (node === startContainer) {
-    accumulator.start = currentLength;
-  }
-
-  // Selection can be extracted from value.
-  if (value.end !== undefined) {
-    accumulator.end = currentLength + value.end;
-    // Range indicates that the current node has selection.
-  } else if (node === endContainer && node.nodeType === node.TEXT_NODE) {
-    accumulator.end = currentLength + endOffset;
-    // Range indicates that the current node is selected.
-  } else if (parentNode === endContainer && node === endContainer.childNodes[endOffset - 1]) {
-    accumulator.end = currentLength + value.text.length;
-    // Range indicates that the selection is before the current node.
-  } else if (parentNode === endContainer && node === endContainer.childNodes[endOffset]) {
-    accumulator.end = currentLength;
-    // Fallback if no child inside handled the selection.
-  } else if (node === endContainer) {
-    accumulator.end = currentLength + endOffset;
-  }
-}
-
-/**
- * Adjusts the start and end offsets from a range based on a text filter.
- *
- * @param {Node}     node   Node of which the text should be filtered.
- * @param {Range}    range  The range to filter.
- * @param {Function} filter Function to use to filter the text.
- *
- * @return {Object|void} Object containing range properties.
- */
-function filterRange(node, range, filter) {
-  if (!range) {
-    return;
-  }
-  const {
-    startContainer,
-    endContainer
-  } = range;
-  let {
-    startOffset,
-    endOffset
-  } = range;
-  if (node === startContainer) {
-    startOffset = filter(node.nodeValue.slice(0, startOffset)).length;
-  }
-  if (node === endContainer) {
-    endOffset = filter(node.nodeValue.slice(0, endOffset)).length;
-  }
-  return {
-    startContainer,
-    startOffset,
-    endContainer,
-    endOffset
+    valueOf() {
+      return this.toHTMLString();
+    }
+    toString() {
+      return this.toHTMLString();
+    }
+    toJSON() {
+      return this.toHTMLString();
+    }
+    get length() {
+      return this.text.length;
+    }
+    get formats() {
+      return this.#value.formats;
+    }
+    get replacements() {
+      return this.#value.replacements;
+    }
+    get text() {
+      return this.#value.text;
+    }
   };
-}
-
-/**
- * Collapse any whitespace used for HTML formatting to one space character,
- * because it will also be displayed as such by the browser.
- *
- * We need to strip it from the content because we use white-space: pre-wrap for
- * displaying editable rich text. Without using white-space: pre-wrap, the
- * browser will litter the content with non breaking spaces, among other issues.
- * See packages/rich-text/src/component/use-default-style.js.
- *
- * @see
- * https://developer.mozilla.org/en-US/docs/Web/CSS/white-space-collapse#collapsing_of_white_space
- *
- * @param {HTMLElement} element
- * @param {boolean}     isRoot
- *
- * @return {HTMLElement} New element with collapsed whitespace.
- */
-function collapseWhiteSpace(element, isRoot = true) {
-  const clone = element.cloneNode(true);
-  clone.normalize();
-  Array.from(clone.childNodes).forEach((node, i, nodes) => {
-    if (node.nodeType === node.TEXT_NODE) {
-      let newNodeValue = node.nodeValue;
-      if (/[\n\t\r\f]/.test(newNodeValue)) {
-        newNodeValue = newNodeValue.replace(/[\n\t\r\f]+/g, ' ');
+  for (const name of Object.getOwnPropertyNames(String.prototype)) {
+    if (RichTextData.prototype.hasOwnProperty(name)) {
+      continue;
+    }
+    Object.defineProperty(RichTextData.prototype, name, {
+      value(...args) {
+        return this.toHTMLString()[name](...args);
       }
-      if (newNodeValue.indexOf('  ') !== -1) {
-        newNodeValue = newNodeValue.replace(/ {2,}/g, ' ');
-      }
-      if (i === 0 && newNodeValue.startsWith(' ')) {
-        newNodeValue = newNodeValue.slice(1);
-      } else if (isRoot && i === nodes.length - 1 && newNodeValue.endsWith(' ')) {
-        newNodeValue = newNodeValue.slice(0, -1);
-      }
-      node.nodeValue = newNodeValue;
-    } else if (node.nodeType === node.ELEMENT_NODE) {
-      collapseWhiteSpace(node, false);
-    }
-  });
-  return clone;
-}
-
-/**
- * We need to normalise line breaks to `\n` so they are consistent across
- * platforms and serialised properly. Not removing \r would cause it to
- * linger and result in double line breaks when whitespace is preserved.
- */
-const CARRIAGE_RETURN = '\r';
-
-/**
- * Removes reserved characters used by rich-text (zero width non breaking spaces
- * added by `toTree` and object replacement characters).
- *
- * @param {string} string
- */
-function removeReservedCharacters(string) {
-  // with the global flag, note that we should create a new regex each time OR
-  // reset lastIndex state.
-  return string.replace(new RegExp(`[${ZWNBSP}${OBJECT_REPLACEMENT_CHARACTER}${CARRIAGE_RETURN}]`, 'gu'), '');
-}
-
-/**
- * Creates a Rich Text value from a DOM element and range.
- *
- * @param {Object}  $1                  Named argements.
- * @param {Element} [$1.element]        Element to create value from.
- * @param {Range}   [$1.range]          Range to create value from.
- * @param {boolean} [$1.isEditableTree]
- *
- * @return {RichTextValue} A rich text value.
- */
-function createFromElement({
-  element,
-  range,
-  isEditableTree
-}) {
-  const accumulator = createEmptyValue();
-  if (!element) {
-    return accumulator;
-  }
-  if (!element.hasChildNodes()) {
-    accumulateSelection(accumulator, element, range, createEmptyValue());
-    return accumulator;
-  }
-  const length = element.childNodes.length;
-
-  // Optimise for speed.
-  for (let index = 0; index < length; index++) {
-    const node = element.childNodes[index];
-    const tagName = node.nodeName.toLowerCase();
-    if (node.nodeType === node.TEXT_NODE) {
-      const text = removeReservedCharacters(node.nodeValue);
-      range = filterRange(node, range, removeReservedCharacters);
-      accumulateSelection(accumulator, node, range, {
-        text
-      });
-      // Create a sparse array of the same length as `text`, in which
-      // formats can be added.
-      accumulator.formats.length += text.length;
-      accumulator.replacements.length += text.length;
-      accumulator.text += text;
-      continue;
-    }
-    if (node.nodeType !== node.ELEMENT_NODE) {
-      continue;
-    }
-    if (isEditableTree &&
-    // Ignore any line breaks that are not inserted by us.
-    tagName === 'br' && !node.getAttribute('data-rich-text-line-break')) {
-      accumulateSelection(accumulator, node, range, createEmptyValue());
-      continue;
-    }
-    if (tagName === 'script') {
-      const value = {
-        formats: [,],
-        replacements: [{
-          type: tagName,
-          attributes: {
-            'data-rich-text-script': node.getAttribute('data-rich-text-script') || encodeURIComponent(node.innerHTML)
-          }
-        }],
-        text: OBJECT_REPLACEMENT_CHARACTER
-      };
-      accumulateSelection(accumulator, node, range, value);
-      mergePair(accumulator, value);
-      continue;
-    }
-    if (tagName === 'br') {
-      accumulateSelection(accumulator, node, range, createEmptyValue());
-      mergePair(accumulator, create({
-        text: '\n'
-      }));
-      continue;
-    }
-    const format = toFormat({
-      tagName,
-      attributes: getAttributes({
-        element: node
-      })
     });
-
-    // When a format type is declared as not editable, replace it with an
-    // object replacement character and preserve the inner HTML.
-    if (format?.formatType?.contentEditable === false) {
-      delete format.formatType;
-      accumulateSelection(accumulator, node, range, createEmptyValue());
-      mergePair(accumulator, {
-        formats: [,],
-        replacements: [{
-          ...format,
-          innerHTML: node.innerHTML
-        }],
-        text: OBJECT_REPLACEMENT_CHARACTER
-      });
-      continue;
+  }
+  function create({
+    element,
+    text,
+    html,
+    range,
+    __unstableIsEditableTree: isEditableTree
+  } = {}) {
+    if (html instanceof RichTextData) {
+      return {
+        text: html.text,
+        formats: html.formats,
+        replacements: html.replacements
+      };
     }
-    if (format) delete format.formatType;
-    const value = createFromElement({
-      element: node,
+    if (typeof text === "string" && text.length > 0) {
+      return {
+        formats: Array(text.length),
+        replacements: Array(text.length),
+        text
+      };
+    }
+    if (typeof html === "string" && html.length > 0) {
+      element = createElement(document, html);
+    }
+    if (typeof element !== "object") {
+      return createEmptyValue();
+    }
+    return createFromElement({
+      element,
       range,
       isEditableTree
     });
-    accumulateSelection(accumulator, node, range, value);
-
-    // Ignore any placeholders, but keep their content since the browser
-    // might insert text inside them when the editable element is flex.
-    if (!format || node.getAttribute('data-rich-text-placeholder')) {
-      mergePair(accumulator, value);
-    } else if (value.text.length === 0) {
-      if (format.attributes) {
+  }
+  function accumulateSelection(accumulator, node, range, value) {
+    if (!range) {
+      return;
+    }
+    const { parentNode } = node;
+    const { startContainer, startOffset, endContainer, endOffset } = range;
+    const currentLength = accumulator.text.length;
+    if (value.start !== void 0) {
+      accumulator.start = currentLength + value.start;
+    } else if (node === startContainer && node.nodeType === node.TEXT_NODE) {
+      accumulator.start = currentLength + startOffset;
+    } else if (parentNode === startContainer && node === startContainer.childNodes[startOffset]) {
+      accumulator.start = currentLength;
+    } else if (parentNode === startContainer && node === startContainer.childNodes[startOffset - 1]) {
+      accumulator.start = currentLength + value.text.length;
+    } else if (node === startContainer) {
+      accumulator.start = currentLength;
+    }
+    if (value.end !== void 0) {
+      accumulator.end = currentLength + value.end;
+    } else if (node === endContainer && node.nodeType === node.TEXT_NODE) {
+      accumulator.end = currentLength + endOffset;
+    } else if (parentNode === endContainer && node === endContainer.childNodes[endOffset - 1]) {
+      accumulator.end = currentLength + value.text.length;
+    } else if (parentNode === endContainer && node === endContainer.childNodes[endOffset]) {
+      accumulator.end = currentLength;
+    } else if (node === endContainer) {
+      accumulator.end = currentLength + endOffset;
+    }
+  }
+  function filterRange(node, range, filter) {
+    if (!range) {
+      return;
+    }
+    const { startContainer, endContainer } = range;
+    let { startOffset, endOffset } = range;
+    if (node === startContainer) {
+      startOffset = filter(node.nodeValue.slice(0, startOffset)).length;
+    }
+    if (node === endContainer) {
+      endOffset = filter(node.nodeValue.slice(0, endOffset)).length;
+    }
+    return { startContainer, startOffset, endContainer, endOffset };
+  }
+  function collapseWhiteSpace(element, isRoot = true, hasPrecedingSpace = false, hasTrailingSpace = false) {
+    const clone = element.cloneNode(true);
+    clone.normalize();
+    Array.from(clone.childNodes).forEach((node, i, nodes) => {
+      if (node.nodeType === node.TEXT_NODE) {
+        let newNodeValue = node.nodeValue;
+        if (/[\n\t\r\f]/.test(newNodeValue)) {
+          newNodeValue = newNodeValue.replace(/[\n\t\r\f]+/g, " ");
+        }
+        if (newNodeValue.indexOf("  ") !== -1) {
+          newNodeValue = newNodeValue.replace(/ {2,}/g, " ");
+        }
+        if (i === 0 && newNodeValue.startsWith(" ") && (isRoot || hasPrecedingSpace)) {
+          newNodeValue = newNodeValue.slice(1);
+        }
+        if (i === nodes.length - 1 && newNodeValue.endsWith(" ") && (isRoot || hasTrailingSpace)) {
+          newNodeValue = newNodeValue.slice(0, -1);
+        }
+        node.nodeValue = newNodeValue;
+      } else if (node.nodeType === node.ELEMENT_NODE) {
+        const { previousSibling, nextSibling } = node;
+        const prevHasSpace = previousSibling?.textContent.endsWith(" ");
+        const nextHasSpace = nextSibling?.textContent.startsWith(" ");
+        node.replaceWith(
+          collapseWhiteSpace(
+            node,
+            false,
+            previousSibling ? prevHasSpace : isRoot || hasPrecedingSpace,
+            nextSibling ? nextHasSpace : isRoot || hasTrailingSpace
+          )
+        );
+      }
+    });
+    return clone;
+  }
+  var CARRIAGE_RETURN = "\r";
+  function removeReservedCharacters(string) {
+    return string.replace(
+      new RegExp(
+        `[${ZWNBSP}${OBJECT_REPLACEMENT_CHARACTER}${CARRIAGE_RETURN}]`,
+        "gu"
+      ),
+      ""
+    );
+  }
+  function createFromElement({
+    element,
+    range,
+    isEditableTree
+  }) {
+    const accumulator = createEmptyValue();
+    if (!element) {
+      return accumulator;
+    }
+    if (!element.hasChildNodes()) {
+      accumulateSelection(accumulator, element, range, createEmptyValue());
+      return accumulator;
+    }
+    const length = element.childNodes.length;
+    for (let index = 0; index < length; index++) {
+      const node = element.childNodes[index];
+      const tagName = node.nodeName.toLowerCase();
+      if (node.nodeType === node.TEXT_NODE) {
+        const text = removeReservedCharacters(node.nodeValue);
+        range = filterRange(node, range, removeReservedCharacters);
+        accumulateSelection(accumulator, node, range, { text });
+        accumulator.formats.length += text.length;
+        accumulator.replacements.length += text.length;
+        accumulator.text += text;
+        continue;
+      }
+      if (node.nodeType === node.COMMENT_NODE || node.nodeType === node.ELEMENT_NODE && node.tagName === "SPAN" && node.hasAttribute("data-rich-text-comment")) {
+        const value2 = {
+          formats: Array(1),
+          replacements: [
+            {
+              type: "#comment",
+              attributes: {
+                "data-rich-text-comment": node.nodeType === node.COMMENT_NODE ? node.nodeValue : node.getAttribute(
+                  "data-rich-text-comment"
+                )
+              }
+            }
+          ],
+          text: OBJECT_REPLACEMENT_CHARACTER
+        };
+        accumulateSelection(accumulator, node, range, value2);
+        mergePair(accumulator, value2);
+        continue;
+      }
+      if (node.nodeType !== node.ELEMENT_NODE) {
+        continue;
+      }
+      if (isEditableTree && // Ignore any line breaks that are not inserted by us.
+      tagName === "br" && !node.getAttribute("data-rich-text-line-break")) {
+        accumulateSelection(accumulator, node, range, createEmptyValue());
+        continue;
+      }
+      if (tagName === "script") {
+        const value2 = {
+          formats: Array(1),
+          replacements: [
+            {
+              type: tagName,
+              attributes: {
+                "data-rich-text-script": node.getAttribute(
+                  "data-rich-text-script"
+                ) || encodeURIComponent(
+                  node.innerHTML
+                )
+              }
+            }
+          ],
+          text: OBJECT_REPLACEMENT_CHARACTER
+        };
+        accumulateSelection(accumulator, node, range, value2);
+        mergePair(accumulator, value2);
+        continue;
+      }
+      if (tagName === "br") {
+        accumulateSelection(accumulator, node, range, createEmptyValue());
+        mergePair(accumulator, create({ text: "\n" }));
+        continue;
+      }
+      const format = toFormat({
+        tagName,
+        attributes: getAttributes({ element: node })
+      });
+      if (format?.formatType?.contentEditable === false) {
+        delete format.formatType;
+        accumulateSelection(accumulator, node, range, createEmptyValue());
         mergePair(accumulator, {
-          formats: [,],
-          replacements: [format],
+          formats: Array(1),
+          replacements: [
+            {
+              ...format,
+              innerHTML: node.innerHTML
+            }
+          ],
           text: OBJECT_REPLACEMENT_CHARACTER
         });
+        continue;
       }
-    } else {
-      // Indices should share a reference to the same formats array.
-      // Only create a new reference if `formats` changes.
-      function mergeFormats(formats) {
-        if (mergeFormats.formats === formats) {
-          return mergeFormats.newFormats;
-        }
-        const newFormats = formats ? [format, ...formats] : [format];
-        mergeFormats.formats = formats;
-        mergeFormats.newFormats = newFormats;
-        return newFormats;
+      if (format) {
+        delete format.formatType;
       }
-
-      // Since the formats parameter can be `undefined`, preset
-      // `mergeFormats` with a new reference.
-      mergeFormats.newFormats = [format];
-      mergePair(accumulator, {
-        ...value,
-        formats: Array.from(value.formats, mergeFormats)
+      const value = createFromElement({
+        element: node,
+        range,
+        isEditableTree
       });
+      accumulateSelection(accumulator, node, range, value);
+      if (!format || node.getAttribute("data-rich-text-placeholder") || node.getAttribute("data-rich-text-bogus")) {
+        mergePair(accumulator, value);
+      } else if (value.text.length === 0) {
+        if (format.attributes) {
+          mergePair(accumulator, {
+            formats: Array(1),
+            replacements: [format],
+            text: OBJECT_REPLACEMENT_CHARACTER
+          });
+        }
+      } else {
+        let mergeFormats2 = function(formats) {
+          if (mergeFormats2.formats === formats) {
+            return mergeFormats2.newFormats;
+          }
+          const newFormats = formats ? [format, ...formats] : [format];
+          mergeFormats2.formats = formats;
+          mergeFormats2.newFormats = newFormats;
+          return newFormats;
+        };
+        var mergeFormats = mergeFormats2;
+        mergeFormats2.newFormats = [format];
+        mergePair(accumulator, {
+          ...value,
+          formats: Array.from(value.formats, mergeFormats2)
+        });
+      }
     }
+    return accumulator;
   }
-  return accumulator;
-}
-
-/**
- * Gets the attributes of an element in object shape.
- *
- * @param {Object}  $1         Named argements.
- * @param {Element} $1.element Element to get attributes from.
- *
- * @return {Object|void} Attribute object or `undefined` if the element has no
- *                       attributes.
- */
-function getAttributes({
-  element
-}) {
-  if (!element.hasAttributes()) {
-    return;
-  }
-  const length = element.attributes.length;
-  let accumulator;
-
-  // Optimise for speed.
-  for (let i = 0; i < length; i++) {
-    const {
-      name,
-      value
-    } = element.attributes[i];
-    if (name.indexOf('data-rich-text-') === 0) {
-      continue;
-    }
-    const safeName = /^on/i.test(name) ? 'data-disable-rich-text-' + name : name;
-    accumulator = accumulator || {};
-    accumulator[safeName] = value;
-  }
-  return accumulator;
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/concat.js
-/**
- * Internal dependencies
- */
-
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Concats a pair of rich text values. Not that this mutates `a` and does NOT
- * normalise formats!
- *
- * @param {Object} a Value to mutate.
- * @param {Object} b Value to add read from.
- *
- * @return {Object} `a`, mutated.
- */
-function mergePair(a, b) {
-  a.formats = a.formats.concat(b.formats);
-  a.replacements = a.replacements.concat(b.replacements);
-  a.text += b.text;
-  return a;
-}
-
-/**
- * Combine all Rich Text values into one. This is similar to
- * `String.prototype.concat`.
- *
- * @param {...RichTextValue} values Objects to combine.
- *
- * @return {RichTextValue} A new value combining all given records.
- */
-function concat(...values) {
-  return normaliseFormats(values.reduce(mergePair, create()));
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/get-active-format.js
-/**
- * Internal dependencies
- */
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-/** @typedef {import('./types').RichTextFormat} RichTextFormat */
-
-/**
- * Gets the format object by type at the start of the selection. This can be
- * used to get e.g. the URL of a link format at the current selection, but also
- * to check if a format is active at the selection. Returns undefined if there
- * is no format at the selection.
- *
- * @param {RichTextValue} value      Value to inspect.
- * @param {string}        formatType Format type to look for.
- *
- * @return {RichTextFormat|undefined} Active format object of the specified
- *                                    type, or undefined.
- */
-function getActiveFormat(value, formatType) {
-  return getActiveFormats(value).find(({
-    type
-  }) => type === formatType);
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/get-active-object.js
-/**
- * Internal dependencies
- */
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-/** @typedef {import('./types').RichTextFormat} RichTextFormat */
-
-/**
- * Gets the active object, if there is any.
- *
- * @param {RichTextValue} value Value to inspect.
- *
- * @return {RichTextFormat|void} Active object, or undefined.
- */
-function getActiveObject({
-  start,
-  end,
-  replacements,
-  text
-}) {
-  if (start + 1 !== end || text[start] !== OBJECT_REPLACEMENT_CHARACTER) {
-    return;
-  }
-  return replacements[start];
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/is-collapsed.js
-/**
- * Internal dependencies
- */
-
-/**
- * Check if the selection of a Rich Text value is collapsed or not. Collapsed
- * means that no characters are selected, but there is a caret present. If there
- * is no selection, `undefined` will be returned. This is similar to
- * `window.getSelection().isCollapsed()`.
- *
- * @param props       The rich text value to check.
- * @param props.start
- * @param props.end
- * @return True if the selection is collapsed, false if not, undefined if there is no selection.
- */
-function isCollapsed({
-  start,
-  end
-}) {
-  if (start === undefined || end === undefined) {
-    return;
-  }
-  return start === end;
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/is-empty.js
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Check if a Rich Text value is Empty, meaning it contains no text or any
- * objects (such as images).
- *
- * @param {RichTextValue} value Value to use.
- *
- * @return {boolean} True if the value is empty, false if not.
- */
-function isEmpty({
-  text
-}) {
-  return text.length === 0;
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/join.js
-/**
- * Internal dependencies
- */
-
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Combine an array of Rich Text values into one, optionally separated by
- * `separator`, which can be a Rich Text value, HTML string, or plain text
- * string. This is similar to `Array.prototype.join`.
- *
- * @param {Array<RichTextValue>} values      An array of values to join.
- * @param {string|RichTextValue} [separator] Separator string or value.
- *
- * @return {RichTextValue} A new combined value.
- */
-function join(values, separator = '') {
-  if (typeof separator === 'string') {
-    separator = create({
-      text: separator
-    });
-  }
-  return normaliseFormats(values.reduce((accumlator, {
-    formats,
-    replacements,
-    text
-  }) => ({
-    formats: accumlator.formats.concat(separator.formats, formats),
-    replacements: accumlator.replacements.concat(separator.replacements, replacements),
-    text: accumlator.text + separator.text + text
-  })));
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/register-format-type.js
-/**
- * WordPress dependencies
- */
-
-/**
- * Internal dependencies
- */
-
-/**
- * @typedef {Object} WPFormat
- *
- * @property {string}        name        A string identifying the format. Must be
- *                                       unique across all registered formats.
- * @property {string}        tagName     The HTML tag this format will wrap the
- *                                       selection with.
- * @property {boolean}       interactive Whether format makes content interactive or not.
- * @property {string | null} [className] A class to match the format.
- * @property {string}        title       Name of the format.
- * @property {Function}      edit        Should return a component for the user to
- *                                       interact with the new registered format.
- */
-
-/**
- * Registers a new format provided a unique name and an object defining its
- * behavior.
- *
- * @param {string}   name     Format name.
- * @param {WPFormat} settings Format settings.
- *
- * @return {WPFormat|undefined} The format, if it has been successfully
- *                              registered; otherwise `undefined`.
- */
-function registerFormatType(name, settings) {
-  settings = {
-    name,
-    ...settings
-  };
-  if (typeof settings.name !== 'string') {
-    window.console.error('Format names must be strings.');
-    return;
-  }
-  if (!/^[a-z][a-z0-9-]*\/[a-z][a-z0-9-]*$/.test(settings.name)) {
-    window.console.error('Format names must contain a namespace prefix, include only lowercase alphanumeric characters or dashes, and start with a letter. Example: my-plugin/my-custom-format');
-    return;
-  }
-  if ((0,external_wp_data_namespaceObject.select)(store).getFormatType(settings.name)) {
-    window.console.error('Format "' + settings.name + '" is already registered.');
-    return;
-  }
-  if (typeof settings.tagName !== 'string' || settings.tagName === '') {
-    window.console.error('Format tag names must be a string.');
-    return;
-  }
-  if ((typeof settings.className !== 'string' || settings.className === '') && settings.className !== null) {
-    window.console.error('Format class names must be a string, or null to handle bare elements.');
-    return;
-  }
-  if (!/^[_a-zA-Z]+[a-zA-Z0-9_-]*$/.test(settings.className)) {
-    window.console.error('A class name must begin with a letter, followed by any number of hyphens, underscores, letters, or numbers.');
-    return;
-  }
-  if (settings.className === null) {
-    const formatTypeForBareElement = (0,external_wp_data_namespaceObject.select)(store).getFormatTypeForBareElement(settings.tagName);
-    if (formatTypeForBareElement && formatTypeForBareElement.name !== 'core/unknown') {
-      window.console.error(`Format "${formatTypeForBareElement.name}" is already registered to handle bare tag name "${settings.tagName}".`);
+  function getAttributes({ element }) {
+    if (!element.hasAttributes()) {
       return;
     }
-  } else {
-    const formatTypeForClassName = (0,external_wp_data_namespaceObject.select)(store).getFormatTypeForClassName(settings.className);
-    if (formatTypeForClassName) {
-      window.console.error(`Format "${formatTypeForClassName.name}" is already registered to handle class name "${settings.className}".`);
-      return;
-    }
-  }
-  if (!('title' in settings) || settings.title === '') {
-    window.console.error('The format "' + settings.name + '" must have a title.');
-    return;
-  }
-  if ('keywords' in settings && settings.keywords.length > 3) {
-    window.console.error('The format "' + settings.name + '" can have a maximum of 3 keywords.');
-    return;
-  }
-  if (typeof settings.title !== 'string') {
-    window.console.error('Format titles must be strings.');
-    return;
-  }
-  (0,external_wp_data_namespaceObject.dispatch)(store).addFormatTypes(settings);
-  return settings;
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/remove-format.js
-/**
- * Internal dependencies
- */
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Remove any format object from a Rich Text value by type from the given
- * `startIndex` to the given `endIndex`. Indices are retrieved from the
- * selection if none are provided.
- *
- * @param {RichTextValue} value        Value to modify.
- * @param {string}        formatType   Format type to remove.
- * @param {number}        [startIndex] Start index.
- * @param {number}        [endIndex]   End index.
- *
- * @return {RichTextValue} A new value with the format applied.
- */
-function removeFormat(value, formatType, startIndex = value.start, endIndex = value.end) {
-  const {
-    formats,
-    activeFormats
-  } = value;
-  const newFormats = formats.slice();
-
-  // If the selection is collapsed, expand start and end to the edges of the
-  // format.
-  if (startIndex === endIndex) {
-    const format = newFormats[startIndex]?.find(({
-      type
-    }) => type === formatType);
-    if (format) {
-      while (newFormats[startIndex]?.find(newFormat => newFormat === format)) {
-        filterFormats(newFormats, startIndex, formatType);
-        startIndex--;
+    const length = element.attributes.length;
+    let accumulator;
+    for (let i = 0; i < length; i++) {
+      const { name, value } = element.attributes[i];
+      if (name.indexOf("data-rich-text-") === 0) {
+        continue;
       }
-      endIndex++;
-      while (newFormats[endIndex]?.find(newFormat => newFormat === format)) {
-        filterFormats(newFormats, endIndex, formatType);
-        endIndex++;
-      }
+      const safeName = /^on/i.test(name) ? "data-disable-rich-text-" + name : name;
+      accumulator = accumulator || {};
+      accumulator[safeName] = value;
     }
-  } else {
-    for (let i = startIndex; i < endIndex; i++) {
-      if (newFormats[i]) {
-        filterFormats(newFormats, i, formatType);
-      }
-    }
+    return accumulator;
   }
-  return normaliseFormats({
-    ...value,
-    formats: newFormats,
-    activeFormats: activeFormats?.filter(({
-      type
-    }) => type !== formatType) || []
-  });
-}
-function filterFormats(formats, index, formatType) {
-  const newFormats = formats[index].filter(({
-    type
-  }) => type !== formatType);
-  if (newFormats.length) {
-    formats[index] = newFormats;
-  } else {
-    delete formats[index];
+
+  // packages/rich-text/build-module/concat.mjs
+  function mergePair(a, b) {
+    a.formats = a.formats.concat(b.formats);
+    a.replacements = a.replacements.concat(b.replacements);
+    a.text += b.text;
+    return a;
   }
-}
+  function concat(...values) {
+    return normaliseFormats(
+      values.reduce(mergePair, create())
+    );
+  }
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/insert.js
-/**
- * Internal dependencies
- */
+  // packages/rich-text/build-module/get-active-format.mjs
+  function getActiveFormat(value, formatType) {
+    return getActiveFormats(value).find(
+      ({ type }) => type === formatType
+    );
+  }
 
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Insert a Rich Text value, an HTML string, or a plain text string, into a
- * Rich Text value at the given `startIndex`. Any content between `startIndex`
- * and `endIndex` will be removed. Indices are retrieved from the selection if
- * none are provided.
- *
- * @param {RichTextValue}        value         Value to modify.
- * @param {RichTextValue|string} valueToInsert Value to insert.
- * @param {number}               [startIndex]  Start index.
- * @param {number}               [endIndex]    End index.
- *
- * @return {RichTextValue} A new value with the value inserted.
- */
-function insert(value, valueToInsert, startIndex = value.start, endIndex = value.end) {
-  const {
-    formats,
+  // packages/rich-text/build-module/get-active-object.mjs
+  function getActiveObject({
+    start,
+    end,
     replacements,
     text
-  } = value;
-  if (typeof valueToInsert === 'string') {
-    valueToInsert = create({
-      text: valueToInsert
-    });
+  }) {
+    if (start === void 0 || start + 1 !== end || text[start] !== OBJECT_REPLACEMENT_CHARACTER) {
+      return;
+    }
+    return replacements[start];
   }
-  const index = startIndex + valueToInsert.text.length;
-  return normaliseFormats({
-    formats: formats.slice(0, startIndex).concat(valueToInsert.formats, formats.slice(endIndex)),
-    replacements: replacements.slice(0, startIndex).concat(valueToInsert.replacements, replacements.slice(endIndex)),
-    text: text.slice(0, startIndex) + valueToInsert.text + text.slice(endIndex),
-    start: index,
-    end: index
-  });
-}
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/remove.js
-/**
- * Internal dependencies
- */
-
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Remove content from a Rich Text value between the given `startIndex` and
- * `endIndex`. Indices are retrieved from the selection if none are provided.
- *
- * @param {RichTextValue} value        Value to modify.
- * @param {number}        [startIndex] Start index.
- * @param {number}        [endIndex]   End index.
- *
- * @return {RichTextValue} A new value with the content removed.
- */
-function remove_remove(value, startIndex, endIndex) {
-  return insert(value, create(), startIndex, endIndex);
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/replace.js
-/**
- * Internal dependencies
- */
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Search a Rich Text value and replace the match(es) with `replacement`. This
- * is similar to `String.prototype.replace`.
- *
- * @param {RichTextValue}   value       The value to modify.
- * @param {RegExp|string}   pattern     A RegExp object or literal. Can also be
- *                                      a string. It is treated as a verbatim
- *                                      string and is not interpreted as a
- *                                      regular expression. Only the first
- *                                      occurrence will be replaced.
- * @param {Function|string} replacement The match or matches are replaced with
- *                                      the specified or the value returned by
- *                                      the specified function.
- *
- * @return {RichTextValue} A new value with replacements applied.
- */
-function replace_replace({
-  formats,
-  replacements,
-  text,
-  start,
-  end
-}, pattern, replacement) {
-  text = text.replace(pattern, (match, ...rest) => {
-    const offset = rest[rest.length - 2];
-    let newText = replacement;
-    let newFormats;
-    let newReplacements;
-    if (typeof newText === 'function') {
-      newText = replacement(match, ...rest);
-    }
-    if (typeof newText === 'object') {
-      newFormats = newText.formats;
-      newReplacements = newText.replacements;
-      newText = newText.text;
-    } else {
-      newFormats = Array(newText.length);
-      newReplacements = Array(newText.length);
-      if (formats[offset]) {
-        newFormats = newFormats.fill(formats[offset]);
-      }
-    }
-    formats = formats.slice(0, offset).concat(newFormats, formats.slice(offset + match.length));
-    replacements = replacements.slice(0, offset).concat(newReplacements, replacements.slice(offset + match.length));
-    if (start) {
-      start = end = offset + newText.length;
-    }
-    return newText;
-  });
-  return normaliseFormats({
-    formats,
-    replacements,
-    text,
+  // packages/rich-text/build-module/is-collapsed.mjs
+  function isCollapsed({
     start,
     end
-  });
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/insert-object.js
-/**
- * Internal dependencies
- */
-
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-/** @typedef {import('./types').RichTextFormat} RichTextFormat */
-
-/**
- * Insert a format as an object into a Rich Text value at the given
- * `startIndex`. Any content between `startIndex` and `endIndex` will be
- * removed. Indices are retrieved from the selection if none are provided.
- *
- * @param {RichTextValue}  value          Value to modify.
- * @param {RichTextFormat} formatToInsert Format to insert as object.
- * @param {number}         [startIndex]   Start index.
- * @param {number}         [endIndex]     End index.
- *
- * @return {RichTextValue} A new value with the object inserted.
- */
-function insertObject(value, formatToInsert, startIndex, endIndex) {
-  const valueToInsert = {
-    formats: [,],
-    replacements: [formatToInsert],
-    text: OBJECT_REPLACEMENT_CHARACTER
-  };
-  return insert(value, valueToInsert, startIndex, endIndex);
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/slice.js
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Slice a Rich Text value from `startIndex` to `endIndex`. Indices are
- * retrieved from the selection if none are provided. This is similar to
- * `String.prototype.slice`.
- *
- * @param {RichTextValue} value        Value to modify.
- * @param {number}        [startIndex] Start index.
- * @param {number}        [endIndex]   End index.
- *
- * @return {RichTextValue} A new extracted value.
- */
-function slice(value, startIndex = value.start, endIndex = value.end) {
-  const {
-    formats,
-    replacements,
-    text
-  } = value;
-  if (startIndex === undefined || endIndex === undefined) {
-    return {
-      ...value
-    };
-  }
-  return {
-    formats: formats.slice(startIndex, endIndex),
-    replacements: replacements.slice(startIndex, endIndex),
-    text: text.slice(startIndex, endIndex)
-  };
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/split.js
-/**
- * Internal dependencies
- */
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Split a Rich Text value in two at the given `startIndex` and `endIndex`, or
- * split at the given separator. This is similar to `String.prototype.split`.
- * Indices are retrieved from the selection if none are provided.
- *
- * @param {RichTextValue} value
- * @param {number|string} [string] Start index, or string at which to split.
- *
- * @return {Array<RichTextValue>|undefined} An array of new values.
- */
-function split({
-  formats,
-  replacements,
-  text,
-  start,
-  end
-}, string) {
-  if (typeof string !== 'string') {
-    return splitAtSelection(...arguments);
-  }
-  let nextStart = 0;
-  return text.split(string).map(substring => {
-    const startIndex = nextStart;
-    const value = {
-      formats: formats.slice(startIndex, startIndex + substring.length),
-      replacements: replacements.slice(startIndex, startIndex + substring.length),
-      text: substring
-    };
-    nextStart += string.length + substring.length;
-    if (start !== undefined && end !== undefined) {
-      if (start >= startIndex && start < nextStart) {
-        value.start = start - startIndex;
-      } else if (start < startIndex && end > startIndex) {
-        value.start = 0;
-      }
-      if (end >= startIndex && end < nextStart) {
-        value.end = end - startIndex;
-      } else if (start < nextStart && end > nextStart) {
-        value.end = substring.length;
-      }
+  }) {
+    if (start === void 0 || end === void 0) {
+      return;
     }
-    return value;
-  });
-}
-function splitAtSelection({
-  formats,
-  replacements,
-  text,
-  start,
-  end
-}, startIndex = start, endIndex = end) {
-  if (start === undefined || end === undefined) {
-    return;
+    return start === end;
   }
-  const before = {
-    formats: formats.slice(0, startIndex),
-    replacements: replacements.slice(0, startIndex),
-    text: text.slice(0, startIndex)
-  };
-  const after = {
-    formats: formats.slice(endIndex),
-    replacements: replacements.slice(endIndex),
-    text: text.slice(endIndex),
-    start: 0,
-    end: 0
-  };
-  return [before, after];
-}
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/is-range-equal.js
-/**
- * Returns true if two ranges are equal, or false otherwise. Ranges are
- * considered equal if their start and end occur in the same container and
- * offset.
- *
- * @param {Range|null} a First range object to test.
- * @param {Range|null} b First range object to test.
- *
- * @return {boolean} Whether the two ranges are equal.
- */
-function isRangeEqual(a, b) {
-  return a === b || a && b && a.startContainer === b.startContainer && a.startOffset === b.startOffset && a.endContainer === b.endContainer && a.endOffset === b.endOffset;
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/to-dom.js
-/**
- * Internal dependencies
- */
-
-
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Creates a path as an array of indices from the given root node to the given
- * node.
- *
- * @param {Node}        node     Node to find the path of.
- * @param {HTMLElement} rootNode Root node to find the path from.
- * @param {Array}       path     Initial path to build on.
- *
- * @return {Array} The path from the root node to the node.
- */
-function createPathToNode(node, rootNode, path) {
-  const parentNode = node.parentNode;
-  let i = 0;
-  while (node = node.previousSibling) {
-    i++;
+  // packages/rich-text/build-module/is-empty.mjs
+  function isEmpty({ text }) {
+    return text.length === 0;
   }
-  path = [i, ...path];
-  if (parentNode !== rootNode) {
-    path = createPathToNode(parentNode, rootNode, path);
-  }
-  return path;
-}
 
-/**
- * Gets a node given a path (array of indices) from the given node.
- *
- * @param {HTMLElement} node Root node to find the wanted node in.
- * @param {Array}       path Path (indices) to the wanted node.
- *
- * @return {Object} Object with the found node and the remaining offset (if any).
- */
-function getNodeByPath(node, path) {
-  path = [...path];
-  while (node && path.length > 1) {
-    node = node.childNodes[path.shift()];
-  }
-  return {
-    node,
-    offset: path[0]
-  };
-}
-function to_dom_append(element, child) {
-  if (child.html !== undefined) {
-    return element.innerHTML += child.html;
-  }
-  if (typeof child === 'string') {
-    child = element.ownerDocument.createTextNode(child);
-  }
-  const {
-    type,
-    attributes
-  } = child;
-  if (type) {
-    child = element.ownerDocument.createElement(type);
-    for (const key in attributes) {
-      child.setAttribute(key, attributes[key]);
+  // packages/rich-text/build-module/join.mjs
+  function join(values, separator = "") {
+    if (typeof separator === "string") {
+      separator = create({ text: separator });
     }
+    return normaliseFormats(
+      values.reduce((accumulator, { formats, replacements, text }) => ({
+        formats: accumulator.formats.concat(separator.formats, formats),
+        replacements: accumulator.replacements.concat(
+          separator.replacements,
+          replacements
+        ),
+        text: accumulator.text + separator.text + text
+      }))
+    );
   }
-  return element.appendChild(child);
-}
-function to_dom_appendText(node, text) {
-  node.appendData(text);
-}
-function to_dom_getLastChild({
-  lastChild
-}) {
-  return lastChild;
-}
-function to_dom_getParent({
-  parentNode
-}) {
-  return parentNode;
-}
-function to_dom_isText(node) {
-  return node.nodeType === node.TEXT_NODE;
-}
-function to_dom_getText({
-  nodeValue
-}) {
-  return nodeValue;
-}
-function to_dom_remove(node) {
-  return node.parentNode.removeChild(node);
-}
-function toDom({
-  value,
-  prepareEditableTree,
-  isEditableTree = true,
-  placeholder,
-  doc = document
-}) {
-  let startPath = [];
-  let endPath = [];
-  if (prepareEditableTree) {
-    value = {
-      ...value,
-      formats: prepareEditableTree(value)
+
+  // packages/rich-text/build-module/register-format-type.mjs
+  var import_data6 = __toESM(require_data(), 1);
+  function registerFormatType(name, settings) {
+    const formatType = {
+      name,
+      ...settings
     };
-  }
-
-  /**
-   * Returns a new instance of a DOM tree upon which RichText operations can be
-   * applied.
-   *
-   * Note: The current implementation will return a shared reference, reset on
-   * each call to `createEmpty`. Therefore, you should not hold a reference to
-   * the value to operate upon asynchronously, as it may have unexpected results.
-   *
-   * @return {Object} RichText tree.
-   */
-  const createEmpty = () => createElement(doc, '');
-  const tree = toTree({
-    value,
-    createEmpty,
-    append: to_dom_append,
-    getLastChild: to_dom_getLastChild,
-    getParent: to_dom_getParent,
-    isText: to_dom_isText,
-    getText: to_dom_getText,
-    remove: to_dom_remove,
-    appendText: to_dom_appendText,
-    onStartIndex(body, pointer) {
-      startPath = createPathToNode(pointer, body, [pointer.nodeValue.length]);
-    },
-    onEndIndex(body, pointer) {
-      endPath = createPathToNode(pointer, body, [pointer.nodeValue.length]);
-    },
-    isEditableTree,
-    placeholder
-  });
-  return {
-    body: tree,
-    selection: {
-      startPath,
-      endPath
+    if (typeof formatType.name !== "string") {
+      window.console.error("Format names must be strings.");
+      return;
     }
-  };
-}
-
-/**
- * Create an `Element` tree from a Rich Text value and applies the difference to
- * the `Element` tree contained by `current`.
- *
- * @param {Object}        $1                       Named arguments.
- * @param {RichTextValue} $1.value                 Value to apply.
- * @param {HTMLElement}   $1.current               The live root node to apply the element tree to.
- * @param {Function}      [$1.prepareEditableTree] Function to filter editorable formats.
- * @param {boolean}       [$1.__unstableDomOnly]   Only apply elements, no selection.
- * @param {string}        [$1.placeholder]         Placeholder text.
- */
-function apply({
-  value,
-  current,
-  prepareEditableTree,
-  __unstableDomOnly,
-  placeholder
-}) {
-  // Construct a new element tree in memory.
-  const {
-    body,
-    selection
-  } = toDom({
-    value,
-    prepareEditableTree,
-    placeholder,
-    doc: current.ownerDocument
-  });
-  applyValue(body, current);
-  if (value.start !== undefined && !__unstableDomOnly) {
-    applySelection(selection, current);
-  }
-}
-function applyValue(future, current) {
-  let i = 0;
-  let futureChild;
-  while (futureChild = future.firstChild) {
-    const currentChild = current.childNodes[i];
-    if (!currentChild) {
-      current.appendChild(futureChild);
-    } else if (!currentChild.isEqualNode(futureChild)) {
-      if (currentChild.nodeName !== futureChild.nodeName || currentChild.nodeType === currentChild.TEXT_NODE && currentChild.data !== futureChild.data) {
-        current.replaceChild(futureChild, currentChild);
-      } else {
-        const currentAttributes = currentChild.attributes;
-        const futureAttributes = futureChild.attributes;
-        if (currentAttributes) {
-          let ii = currentAttributes.length;
-
-          // Reverse loop because `removeAttribute` on `currentChild`
-          // changes `currentAttributes`.
-          while (ii--) {
-            const {
-              name
-            } = currentAttributes[ii];
-            if (!futureChild.getAttribute(name)) {
-              currentChild.removeAttribute(name);
-            }
-          }
-        }
-        if (futureAttributes) {
-          for (let ii = 0; ii < futureAttributes.length; ii++) {
-            const {
-              name,
-              value
-            } = futureAttributes[ii];
-            if (currentChild.getAttribute(name) !== value) {
-              currentChild.setAttribute(name, value);
-            }
-          }
-        }
-        applyValue(futureChild, currentChild);
-        future.removeChild(futureChild);
+    if (!/^[a-z][a-z0-9-]*\/[a-z][a-z0-9-]*$/.test(formatType.name)) {
+      window.console.error(
+        "Format names must contain a namespace prefix, include only lowercase alphanumeric characters or dashes, and start with a letter. Example: my-plugin/my-custom-format"
+      );
+      return;
+    }
+    if ((0, import_data6.select)(store).getFormatType(formatType.name)) {
+      window.console.error(
+        'Format "' + formatType.name + '" is already registered.'
+      );
+      return;
+    }
+    if (typeof formatType.tagName !== "string" || formatType.tagName === "") {
+      window.console.error("Format tag names must be a string.");
+      return;
+    }
+    if ((typeof formatType.className !== "string" || formatType.className === "") && formatType.className !== null) {
+      window.console.error(
+        "Format class names must be a string, or null to handle bare elements."
+      );
+      return;
+    }
+    if (formatType.className !== null && !/^[_a-zA-Z]+[a-zA-Z0-9_-]*$/.test(formatType.className)) {
+      window.console.error(
+        "A class name must begin with a letter, followed by any number of hyphens, underscores, letters, or numbers."
+      );
+      return;
+    }
+    if (formatType.className === null) {
+      const formatTypeForBareElement = (0, import_data6.select)(
+        store
+      ).getFormatTypeForBareElement(formatType.tagName);
+      if (formatTypeForBareElement && formatTypeForBareElement.name !== "core/unknown") {
+        window.console.error(
+          `Format "${formatTypeForBareElement.name}" is already registered to handle bare tag name "${formatType.tagName}".`
+        );
+        return;
       }
     } else {
-      future.removeChild(futureChild);
-    }
-    i++;
-  }
-  while (current.childNodes[i]) {
-    current.removeChild(current.childNodes[i]);
-  }
-}
-function applySelection({
-  startPath,
-  endPath
-}, current) {
-  const {
-    node: startContainer,
-    offset: startOffset
-  } = getNodeByPath(current, startPath);
-  const {
-    node: endContainer,
-    offset: endOffset
-  } = getNodeByPath(current, endPath);
-  const {
-    ownerDocument
-  } = current;
-  const {
-    defaultView
-  } = ownerDocument;
-  const selection = defaultView.getSelection();
-  const range = ownerDocument.createRange();
-  range.setStart(startContainer, startOffset);
-  range.setEnd(endContainer, endOffset);
-  const {
-    activeElement
-  } = ownerDocument;
-  if (selection.rangeCount > 0) {
-    // If the to be added range and the live range are the same, there's no
-    // need to remove the live range and add the equivalent range.
-    if (isRangeEqual(range, selection.getRangeAt(0))) {
-      return;
-    }
-    selection.removeAllRanges();
-  }
-  selection.addRange(range);
-
-  // This function is not intended to cause a shift in focus. Since the above
-  // selection manipulations may shift focus, ensure that focus is restored to
-  // its previous state.
-  if (activeElement !== ownerDocument.activeElement) {
-    // The `instanceof` checks protect against edge cases where the focused
-    // element is not of the interface HTMLElement (does not have a `focus`
-    // or `blur` property).
-    //
-    // See: https://github.com/Microsoft/TypeScript/issues/5901#issuecomment-431649653
-    if (activeElement instanceof defaultView.HTMLElement) {
-      activeElement.focus();
-    }
-  }
-}
-
-;// CONCATENATED MODULE: external ["wp","a11y"]
-const external_wp_a11y_namespaceObject = window["wp"]["a11y"];
-;// CONCATENATED MODULE: external ["wp","i18n"]
-const external_wp_i18n_namespaceObject = window["wp"]["i18n"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/toggle-format.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-/** @typedef {import('./types').RichTextFormat} RichTextFormat */
-
-/**
- * Toggles a format object to a Rich Text value at the current selection.
- *
- * @param {RichTextValue}  value  Value to modify.
- * @param {RichTextFormat} format Format to apply or remove.
- *
- * @return {RichTextValue} A new value with the format applied or removed.
- */
-function toggleFormat(value, format) {
-  if (getActiveFormat(value, format.type)) {
-    // For screen readers, will announce if formatting control is disabled.
-    if (format.title) {
-      // translators: %s: title of the formatting control
-      (0,external_wp_a11y_namespaceObject.speak)((0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s removed.'), format.title), 'assertive');
-    }
-    return removeFormat(value, format.type);
-  }
-  // For screen readers, will announce if formatting control is enabled.
-  if (format.title) {
-    // translators: %s: title of the formatting control
-    (0,external_wp_a11y_namespaceObject.speak)((0,external_wp_i18n_namespaceObject.sprintf)((0,external_wp_i18n_namespaceObject.__)('%s applied.'), format.title), 'assertive');
-  }
-  return applyFormat(value, format);
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/unregister-format-type.js
-/**
- * WordPress dependencies
- */
-
-
-/**
- * Internal dependencies
- */
-
-
-/** @typedef {import('./register-format-type').WPFormat} WPFormat */
-
-/**
- * Unregisters a format.
- *
- * @param {string} name Format name.
- *
- * @return {WPFormat|undefined} The previous format value, if it has
- *                                        been successfully unregistered;
- *                                        otherwise `undefined`.
- */
-function unregisterFormatType(name) {
-  const oldFormat = (0,external_wp_data_namespaceObject.select)(store).getFormatType(name);
-  if (!oldFormat) {
-    window.console.error(`Format ${name} is not registered.`);
-    return;
-  }
-  (0,external_wp_data_namespaceObject.dispatch)(store).removeFormatTypes(name);
-  return oldFormat;
-}
-
-;// CONCATENATED MODULE: external ["wp","element"]
-const external_wp_element_namespaceObject = window["wp"]["element"];
-;// CONCATENATED MODULE: external ["wp","deprecated"]
-const external_wp_deprecated_namespaceObject = window["wp"]["deprecated"];
-var external_wp_deprecated_default = /*#__PURE__*/__webpack_require__.n(external_wp_deprecated_namespaceObject);
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/component/use-anchor-ref.js
-/**
- * WordPress dependencies
- */
-
-
-
-/**
- * Internal dependencies
- */
-
-
-/**
- * @template T
- * @typedef {import('@wordpress/element').RefObject<T>} RefObject<T>
- */
-/** @typedef {import('../register-format-type').WPFormat} WPFormat */
-/** @typedef {import('../types').RichTextValue} RichTextValue */
-
-/**
- * This hook, to be used in a format type's Edit component, returns the active
- * element that is formatted, or the selection range if no format is active.
- * The returned value is meant to be used for positioning UI, e.g. by passing it
- * to the `Popover` component.
- *
- * @param {Object}                 $1          Named parameters.
- * @param {RefObject<HTMLElement>} $1.ref      React ref of the element
- *                                             containing  the editable content.
- * @param {RichTextValue}          $1.value    Value to check for selection.
- * @param {WPFormat}               $1.settings The format type's settings.
- *
- * @return {Element|Range} The active element or selection range.
- */
-function useAnchorRef({
-  ref,
-  value,
-  settings = {}
-}) {
-  external_wp_deprecated_default()('`useAnchorRef` hook', {
-    since: '6.1',
-    alternative: '`useAnchor` hook'
-  });
-  const {
-    tagName,
-    className,
-    name
-  } = settings;
-  const activeFormat = name ? getActiveFormat(value, name) : undefined;
-  return (0,external_wp_element_namespaceObject.useMemo)(() => {
-    if (!ref.current) return;
-    const {
-      ownerDocument: {
-        defaultView
+      const formatTypeForClassName = (0, import_data6.select)(
+        store
+      ).getFormatTypeForClassName(formatType.className);
+      if (formatTypeForClassName) {
+        window.console.error(
+          `Format "${formatTypeForClassName.name}" is already registered to handle class name "${formatType.className}".`
+        );
+        return;
       }
-    } = ref.current;
-    const selection = defaultView.getSelection();
-    if (!selection.rangeCount) {
+    }
+    if (!("title" in formatType) || formatType.title === "") {
+      window.console.error(
+        'The format "' + formatType.name + '" must have a title.'
+      );
       return;
     }
-    const range = selection.getRangeAt(0);
-    if (!activeFormat) {
-      return range;
+    if ((formatType.keywords?.length ?? 0) > 3) {
+      window.console.error(
+        'The format "' + formatType.name + '" can have a maximum of 3 keywords.'
+      );
+      return;
     }
-    let element = range.startContainer;
-
-    // If the caret is right before the element, select the next element.
-    element = element.nextElementSibling || element;
-    while (element.nodeType !== element.ELEMENT_NODE) {
-      element = element.parentNode;
+    if (typeof formatType.title !== "string") {
+      window.console.error("Format titles must be strings.");
+      return;
     }
-    return element.closest(tagName + (className ? '.' + className : ''));
-  }, [activeFormat, value.start, value.end, tagName, className]);
-}
+    (0, import_data6.dispatch)(store).addFormatTypes(formatType);
+    return formatType;
+  }
 
-;// CONCATENATED MODULE: external ["wp","compose"]
-const external_wp_compose_namespaceObject = window["wp"]["compose"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/component/use-anchor.js
-/**
- * WordPress dependencies
- */
-
-
-
-/** @typedef {import('../register-format-type').WPFormat} WPFormat */
-/** @typedef {import('../types').RichTextValue} RichTextValue */
-
-/**
- * Given a range and a format tag name and class name, returns the closest
- * format element.
- *
- * @param {Range}       range                  The Range to check.
- * @param {HTMLElement} editableContentElement The editable wrapper.
- * @param {string}      tagName                The tag name of the format element.
- * @param {string}      className              The class name of the format element.
- *
- * @return {HTMLElement|undefined} The format element, if found.
- */
-function getFormatElement(range, editableContentElement, tagName, className) {
-  let element = range.startContainer;
-
-  // Even if the active format is defined, the actualy DOM range's start
-  // container may be outside of the format's DOM element:
-  // `a‸<strong>b</strong>` (DOM) while visually it's `a<strong>‸b</strong>`.
-  // So at a given selection index, start with the deepest format DOM element.
-  if (element.nodeType === element.TEXT_NODE && range.startOffset === element.length && element.nextSibling) {
-    element = element.nextSibling;
-    while (element.firstChild) {
-      element = element.firstChild;
+  // packages/rich-text/build-module/remove-format.mjs
+  function removeFormat(value, formatType, startIndex = value.start, endIndex = value.end) {
+    const { formats, activeFormats } = value;
+    const newFormats = formats.slice();
+    const newActiveFormats = activeFormats?.filter(({ type }) => type !== formatType) || [];
+    if (startIndex === void 0 || endIndex === void 0) {
+      return normaliseFormats({
+        ...value,
+        formats: newFormats,
+        activeFormats: newActiveFormats
+      });
+    }
+    if (startIndex === endIndex) {
+      const format = newFormats[startIndex]?.find(
+        ({ type }) => type === formatType
+      );
+      if (format) {
+        while (newFormats[startIndex]?.find(
+          (newFormat) => newFormat === format
+        )) {
+          filterFormats(newFormats, startIndex, formatType);
+          startIndex--;
+        }
+        endIndex++;
+        while (newFormats[endIndex]?.find(
+          (newFormat) => newFormat === format
+        )) {
+          filterFormats(newFormats, endIndex, formatType);
+          endIndex++;
+        }
+      }
+    } else {
+      for (let i = startIndex; i < endIndex; i++) {
+        if (newFormats[i]) {
+          filterFormats(newFormats, i, formatType);
+        }
+      }
+    }
+    return normaliseFormats({
+      ...value,
+      formats: newFormats,
+      activeFormats: newActiveFormats
+    });
+  }
+  function filterFormats(formats, index, formatType) {
+    const newFormats = formats[index].filter(
+      ({ type }) => type !== formatType
+    );
+    if (newFormats.length) {
+      formats[index] = newFormats;
+    } else {
+      delete formats[index];
     }
   }
-  if (element.nodeType !== element.ELEMENT_NODE) {
-    element = element.parentElement;
+
+  // packages/rich-text/build-module/insert.mjs
+  function insert(value, valueToInsert, startIndex = value.start ?? value.text.length, endIndex = value.end ?? startIndex) {
+    const { formats, replacements, text } = value;
+    if (typeof valueToInsert === "string") {
+      valueToInsert = create({ text: valueToInsert });
+    }
+    const index = startIndex + valueToInsert.text.length;
+    return normaliseFormats({
+      formats: formats.slice(0, startIndex).concat(valueToInsert.formats, formats.slice(endIndex)),
+      replacements: replacements.slice(0, startIndex).concat(
+        valueToInsert.replacements,
+        replacements.slice(endIndex)
+      ),
+      text: text.slice(0, startIndex) + valueToInsert.text + text.slice(endIndex),
+      start: index,
+      end: index
+    });
   }
-  if (!element) return;
-  if (element === editableContentElement) return;
-  if (!editableContentElement.contains(element)) return;
-  const selector = tagName + (className ? '.' + className : '');
 
-  // .closest( selector ), but with a boundary. Check if the element matches
-  // the selector. If it doesn't match, try the parent element if it's not the
-  // editable wrapper. We don't want to try to match ancestors of the editable
-  // wrapper, which is what .closest( selector ) would do. When the element is
-  // the editable wrapper (which is most likely the case because most text is
-  // unformatted), this never runs.
-  while (element !== editableContentElement) {
-    if (element.matches(selector)) {
-      return element;
-    }
-    element = element.parentElement;
+  // packages/rich-text/build-module/remove.mjs
+  function remove2(value, startIndex, endIndex) {
+    return insert(value, create(), startIndex, endIndex);
   }
-}
 
-/**
- * @typedef {Object} VirtualAnchorElement
- * @property {() => DOMRect} getBoundingClientRect A function returning a DOMRect
- * @property {HTMLElement}   contextElement        The actual DOM element
- */
+  // packages/rich-text/build-module/replace.mjs
+  function replace2({ formats, replacements, text, start, end }, pattern, replacement) {
+    text = text.replace(pattern, (match, ...rest) => {
+      const hasGroups = typeof rest[rest.length - 1] === "object";
+      const offset = rest[rest.length - (hasGroups ? 3 : 2)];
+      let newText = replacement;
+      let newFormats;
+      let newReplacements;
+      if (typeof newText === "function") {
+        newText = newText(match, ...rest);
+      }
+      if (typeof newText === "object") {
+        newFormats = newText.formats;
+        newReplacements = newText.replacements;
+        newText = newText.text;
+      } else {
+        newFormats = Array(newText.length);
+        newReplacements = Array(newText.length);
+        if (formats[offset]) {
+          newFormats = newFormats.fill(formats[offset]);
+        }
+      }
+      formats = formats.slice(0, offset).concat(newFormats, formats.slice(offset + match.length));
+      replacements = replacements.slice(0, offset).concat(
+        newReplacements,
+        replacements.slice(offset + match.length)
+      );
+      if (start !== void 0) {
+        start = end = offset + newText.length;
+      }
+      return newText;
+    });
+    return normaliseFormats({ formats, replacements, text, start, end });
+  }
 
-/**
- * Creates a virtual anchor element for a range.
- *
- * @param {Range}       range                  The range to create a virtual anchor element for.
- * @param {HTMLElement} editableContentElement The editable wrapper.
- *
- * @return {VirtualAnchorElement} The virtual anchor element.
- */
-function createVirtualAnchorElement(range, editableContentElement) {
-  return {
-    contextElement: editableContentElement,
-    getBoundingClientRect() {
-      return editableContentElement.contains(range.startContainer) ? range.getBoundingClientRect() : editableContentElement.getBoundingClientRect();
-    }
-  };
-}
-
-/**
- * Get the anchor: a format element if there is a matching one based on the
- * tagName and className or a range otherwise.
- *
- * @param {HTMLElement} editableContentElement The editable wrapper.
- * @param {string}      tagName                The tag name of the format
- *                                             element.
- * @param {string}      className              The class name of the format
- *                                             element.
- *
- * @return {HTMLElement|VirtualAnchorElement|undefined} The anchor.
- */
-function getAnchor(editableContentElement, tagName, className) {
-  if (!editableContentElement) return;
-  const {
-    ownerDocument
-  } = editableContentElement;
-  const {
-    defaultView
-  } = ownerDocument;
-  const selection = defaultView.getSelection();
-  if (!selection) return;
-  if (!selection.rangeCount) return;
-  const range = selection.getRangeAt(0);
-  if (!range || !range.startContainer) return;
-  const formatElement = getFormatElement(range, editableContentElement, tagName, className);
-  if (formatElement) return formatElement;
-  return createVirtualAnchorElement(range, editableContentElement);
-}
-
-/**
- * This hook, to be used in a format type's Edit component, returns the active
- * element that is formatted, or a virtual element for the selection range if
- * no format is active. The returned value is meant to be used for positioning
- * UI, e.g. by passing it to the `Popover` component via the `anchor` prop.
- *
- * @param {Object}           $1                        Named parameters.
- * @param {HTMLElement|null} $1.editableContentElement The element containing
- *                                                     the editable content.
- * @param {WPFormat=}        $1.settings               The format type's settings.
- * @return {Element|VirtualAnchorElement|undefined|null} The active element or selection range.
- */
-function useAnchor({
-  editableContentElement,
-  settings = {}
-}) {
-  const {
-    tagName,
-    className,
-    isActive
-  } = settings;
-  const [anchor, setAnchor] = (0,external_wp_element_namespaceObject.useState)(() => getAnchor(editableContentElement, tagName, className));
-  const wasActive = (0,external_wp_compose_namespaceObject.usePrevious)(isActive);
-  (0,external_wp_element_namespaceObject.useLayoutEffect)(() => {
-    if (!editableContentElement) return;
-    function callback() {
-      setAnchor(getAnchor(editableContentElement, tagName, className));
-    }
-    function attach() {
-      ownerDocument.addEventListener('selectionchange', callback);
-    }
-    function detach() {
-      ownerDocument.removeEventListener('selectionchange', callback);
-    }
-    const {
-      ownerDocument
-    } = editableContentElement;
-    if (editableContentElement === ownerDocument.activeElement ||
-    // When a link is created, we need to attach the popover to the newly created anchor.
-    !wasActive && isActive ||
-    // Sometimes we're _removing_ an active anchor, such as the inline color popover.
-    // When we add the color, it switches from a virtual anchor to a `<mark>` element.
-    // When we _remove_ the color, it switches from a `<mark>` element to a virtual anchor.
-    wasActive && !isActive) {
-      setAnchor(getAnchor(editableContentElement, tagName, className));
-      attach();
-    }
-    editableContentElement.addEventListener('focusin', attach);
-    editableContentElement.addEventListener('focusout', detach);
-    return () => {
-      detach();
-      editableContentElement.removeEventListener('focusin', attach);
-      editableContentElement.removeEventListener('focusout', detach);
+  // packages/rich-text/build-module/insert-object.mjs
+  function insertObject(value, formatToInsert, startIndex, endIndex) {
+    const valueToInsert = {
+      formats: Array(1),
+      replacements: [formatToInsert],
+      text: OBJECT_REPLACEMENT_CHARACTER
     };
-  }, [editableContentElement, tagName, className, isActive, wasActive]);
-  return anchor;
-}
+    return insert(value, valueToInsert, startIndex, endIndex);
+  }
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/component/use-default-style.js
-/**
- * WordPress dependencies
- */
+  // packages/rich-text/build-module/slice.mjs
+  function slice(value, startIndex = value.start, endIndex = value.end) {
+    const { formats, replacements, text } = value;
+    if (startIndex === void 0 || endIndex === void 0) {
+      return { ...value };
+    }
+    return {
+      formats: formats.slice(startIndex, endIndex),
+      replacements: replacements.slice(startIndex, endIndex),
+      text: text.slice(startIndex, endIndex)
+    };
+  }
 
-
-/**
- * In HTML, leading and trailing spaces are not visible, and multiple spaces
- * elsewhere are visually reduced to one space. This rule prevents spaces from
- * collapsing so all space is visible in the editor and can be removed. It also
- * prevents some browsers from inserting non-breaking spaces at the end of a
- * line to prevent the space from visually disappearing. Sometimes these non
- * breaking spaces can linger in the editor causing unwanted non breaking spaces
- * in between words. If also prevent Firefox from inserting a trailing `br` node
- * to visualise any trailing space, causing the element to be saved.
- *
- * > Authors are encouraged to set the 'white-space' property on editing hosts
- * > and on markup that was originally created through these editing mechanisms
- * > to the value 'pre-wrap'. Default HTML whitespace handling is not well
- * > suited to WYSIWYG editing, and line wrapping will not work correctly in
- * > some corner cases if 'white-space' is left at its default value.
- *
- * https://html.spec.whatwg.org/multipage/interaction.html#best-practices-for-in-page-editors
- *
- * @type {string}
- */
-const whiteSpace = 'pre-wrap';
-
-/**
- * A minimum width of 1px will prevent the rich text container from collapsing
- * to 0 width and hiding the caret. This is useful for inline containers.
- */
-const minWidth = '1px';
-function useDefaultStyle() {
-  return (0,external_wp_element_namespaceObject.useCallback)(element => {
-    if (!element) return;
-    element.style.whiteSpace = whiteSpace;
-    element.style.minWidth = minWidth;
-  }, []);
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/component/use-boundary-style.js
-/**
- * WordPress dependencies
- */
-
-
-/*
- * Calculates and renders the format boundary style when the active formats
- * change.
- */
-function useBoundaryStyle({
-  record
-}) {
-  const ref = (0,external_wp_element_namespaceObject.useRef)();
-  const {
-    activeFormats = [],
-    replacements,
-    start
-  } = record.current;
-  const activeReplacement = replacements[start];
-  (0,external_wp_element_namespaceObject.useEffect)(() => {
-    // There's no need to recalculate the boundary styles if no formats are
-    // active, because no boundary styles will be visible.
-    if ((!activeFormats || !activeFormats.length) && !activeReplacement) {
+  // packages/rich-text/build-module/split.mjs
+  function split(richTextValue, string, endIndex) {
+    if (typeof string !== "string") {
+      return splitAtSelection(richTextValue, string, endIndex);
+    }
+    const { formats, replacements, text, start, end } = richTextValue;
+    let nextStart = 0;
+    return text.split(string).map((substring) => {
+      const startIndex = nextStart;
+      const value = {
+        formats: formats.slice(startIndex, startIndex + substring.length),
+        replacements: replacements.slice(
+          startIndex,
+          startIndex + substring.length
+        ),
+        text: substring
+      };
+      nextStart += string.length + substring.length;
+      if (start !== void 0 && end !== void 0) {
+        if (start >= startIndex && start < nextStart) {
+          value.start = start - startIndex;
+        } else if (start < startIndex && end > startIndex) {
+          value.start = 0;
+        }
+        if (end >= startIndex && end < nextStart) {
+          value.end = end - startIndex;
+        } else if (start < nextStart && end > nextStart) {
+          value.end = substring.length;
+        }
+      }
+      return value;
+    });
+  }
+  function splitAtSelection({ formats, replacements, text, start, end }, startIndex = start, endIndex = end) {
+    if (startIndex === void 0 || endIndex === void 0) {
       return;
     }
-    const boundarySelector = '*[data-rich-text-format-boundary]';
-    const element = ref.current.querySelector(boundarySelector);
-    if (!element) {
+    const before = {
+      formats: formats.slice(0, startIndex),
+      replacements: replacements.slice(0, startIndex),
+      text: text.slice(0, startIndex)
+    };
+    const after = {
+      formats: formats.slice(endIndex),
+      replacements: replacements.slice(endIndex),
+      text: text.slice(endIndex),
+      start: 0,
+      end: 0
+    };
+    return [before, after];
+  }
+
+  // packages/rich-text/build-module/is-range-equal.mjs
+  function isRangeEqual(a, b) {
+    return a === b || a && b && a.startContainer === b.startContainer && a.startOffset === b.startOffset && a.endContainer === b.endContainer && a.endOffset === b.endOffset;
+  }
+
+  // packages/rich-text/build-module/to-dom.mjs
+  var MATHML_NAMESPACE = "http://www.w3.org/1998/Math/MathML";
+  function createPathToNode(node, rootNode, path) {
+    const parentNode = node.parentNode;
+    let i = 0;
+    while (node = node.previousSibling) {
+      i++;
+    }
+    path = [i, ...path];
+    if (parentNode !== rootNode) {
+      path = createPathToNode(parentNode, rootNode, path);
+    }
+    return path;
+  }
+  function getNodeByPath(node, path) {
+    path = [...path];
+    while (node && path.length > 1) {
+      node = node.childNodes[path.shift()];
+    }
+    return {
+      node,
+      offset: path[0]
+    };
+  }
+  function append2(element, child) {
+    if (child.html !== void 0) {
+      return element.innerHTML += child.html;
+    }
+    if (typeof child === "string") {
+      child = element.ownerDocument.createTextNode(child);
+    }
+    const { type, attributes } = child;
+    if (type) {
+      if (type === "#comment") {
+        child = element.ownerDocument.createComment(
+          attributes["data-rich-text-comment"]
+        );
+      } else {
+        const parentNamespace = element.namespaceURI;
+        if (type === "math") {
+          child = element.ownerDocument.createElementNS(
+            MATHML_NAMESPACE,
+            type
+          );
+        } else if (parentNamespace === MATHML_NAMESPACE) {
+          if (element.tagName === "MTEXT") {
+            child = element.ownerDocument.createElement(type);
+          } else {
+            child = element.ownerDocument.createElementNS(
+              MATHML_NAMESPACE,
+              type
+            );
+          }
+        } else {
+          child = element.ownerDocument.createElement(type);
+        }
+        for (const key in attributes) {
+          child.setAttribute(
+            key,
+            attributes[key]
+          );
+        }
+      }
+    }
+    return element.appendChild(child);
+  }
+  function appendText2(node, text) {
+    node.appendData(text);
+  }
+  function getLastChild2({ lastChild }) {
+    return lastChild;
+  }
+  function getParent2({ parentNode }) {
+    return parentNode;
+  }
+  function isText2(node) {
+    return node.nodeType === node.TEXT_NODE;
+  }
+  function getText2({ nodeValue }) {
+    return nodeValue;
+  }
+  function remove3(node) {
+    return node.parentNode.removeChild(node);
+  }
+  function toDom({
+    value,
+    prepareEditableTree,
+    isEditableTree = true,
+    placeholder,
+    doc = document
+  }) {
+    let startPath = [];
+    let endPath = [];
+    if (prepareEditableTree) {
+      value = {
+        ...value,
+        formats: prepareEditableTree(value)
+      };
+    }
+    const createEmpty2 = () => createElement(doc, "");
+    const tree = toTree({
+      value,
+      createEmpty: createEmpty2,
+      // `toTree` only appends to elements, and appends text to text nodes.
+      append: append2,
+      getLastChild: getLastChild2,
+      getParent: getParent2,
+      isText: isText2,
+      getText: getText2,
+      remove: remove3,
+      appendText: appendText2,
+      onStartIndex(body2, pointer) {
+        startPath = createPathToNode(pointer, body2, [
+          pointer.nodeValue.length
+        ]);
+      },
+      onEndIndex(body2, pointer) {
+        endPath = createPathToNode(pointer, body2, [
+          pointer.nodeValue.length
+        ]);
+      },
+      isEditableTree,
+      placeholder
+    });
+    return {
+      body: tree,
+      selection: { startPath, endPath }
+    };
+  }
+  function getDomPosition({
+    value,
+    offset,
+    element,
+    prepareEditableTree,
+    placeholder
+  }) {
+    const { selection } = toDom({
+      value: { ...value, start: offset, end: offset },
+      prepareEditableTree,
+      placeholder,
+      doc: element.ownerDocument
+    });
+    return getNodeByPath(element, selection.startPath);
+  }
+  function apply({
+    value,
+    current,
+    prepareEditableTree,
+    __unstableDomOnly,
+    placeholder
+  }) {
+    const { body: body2, selection } = toDom({
+      value,
+      prepareEditableTree,
+      placeholder,
+      doc: current.ownerDocument
+    });
+    applyValue(body2, current);
+    if (value.start !== void 0 && !__unstableDomOnly) {
+      applySelection(selection, current);
+    }
+  }
+  function applyValue(future, current) {
+    let i = 0;
+    let futureChild;
+    while (futureChild = future.firstChild) {
+      const currentChild = current.childNodes[i];
+      if (!currentChild) {
+        current.appendChild(futureChild);
+      } else if (!currentChild.isEqualNode(futureChild)) {
+        if (currentChild.nodeName !== futureChild.nodeName || currentChild.nodeType === currentChild.TEXT_NODE && currentChild.data !== futureChild.data) {
+          current.replaceChild(futureChild, currentChild);
+        } else {
+          const currentAttributes = currentChild.attributes;
+          const futureAttributes = futureChild.attributes;
+          if (currentAttributes) {
+            let ii = currentAttributes.length;
+            while (ii--) {
+              const { name } = currentAttributes[ii];
+              if (!futureChild.getAttribute(name)) {
+                currentChild.removeAttribute(name);
+              }
+            }
+          }
+          if (futureAttributes) {
+            for (let ii = 0; ii < futureAttributes.length; ii++) {
+              const { name, value } = futureAttributes[ii];
+              if (currentChild.getAttribute(name) !== value) {
+                currentChild.setAttribute(
+                  name,
+                  value
+                );
+              }
+            }
+          }
+          applyValue(futureChild, currentChild);
+          future.removeChild(futureChild);
+        }
+      } else {
+        future.removeChild(futureChild);
+      }
+      i++;
+    }
+    while (current.childNodes[i]) {
+      current.removeChild(current.childNodes[i]);
+    }
+  }
+  function applySelection({ startPath, endPath }, current) {
+    const { node: startContainer, offset: startOffset } = getNodeByPath(
+      current,
+      startPath
+    );
+    const { node: endContainer, offset: endOffset } = getNodeByPath(
+      current,
+      endPath
+    );
+    const { ownerDocument } = current;
+    const { defaultView } = ownerDocument;
+    const selection = defaultView.getSelection();
+    const range = ownerDocument.createRange();
+    range.setStart(startContainer, startOffset);
+    range.setEnd(endContainer, endOffset);
+    const { activeElement } = ownerDocument;
+    if (selection.rangeCount > 0) {
+      if (isRangeEqual(range, selection.getRangeAt(0))) {
+        return;
+      }
+      selection.removeAllRanges();
+    }
+    selection.addRange(range);
+    if (activeElement !== ownerDocument.activeElement) {
+      if (activeElement instanceof defaultView.HTMLElement) {
+        activeElement.focus();
+      }
+    }
+  }
+
+  // packages/rich-text/build-module/toggle-format.mjs
+  var import_a11y = __toESM(require_a11y(), 1);
+  var import_i18n = __toESM(require_i18n(), 1);
+  function toggleFormat(value, format) {
+    if (getActiveFormat(value, format.type)) {
+      if (format.title) {
+        (0, import_a11y.speak)((0, import_i18n.sprintf)((0, import_i18n.__)("%s removed."), format.title), "assertive");
+      }
+      return removeFormat(value, format.type);
+    }
+    if (format.title) {
+      (0, import_a11y.speak)((0, import_i18n.sprintf)((0, import_i18n.__)("%s applied."), format.title), "assertive");
+    }
+    return applyFormat(value, format);
+  }
+
+  // packages/rich-text/build-module/unregister-format-type.mjs
+  var import_data7 = __toESM(require_data(), 1);
+  function unregisterFormatType(name) {
+    const oldFormat = (0, import_data7.select)(store).getFormatType(name);
+    if (!oldFormat) {
+      window.console.error(`Format ${name} is not registered.`);
       return;
     }
-    const {
-      ownerDocument
-    } = element;
-    const {
-      defaultView
-    } = ownerDocument;
-    const computedStyle = defaultView.getComputedStyle(element);
-    const newColor = computedStyle.color.replace(')', ', 0.2)').replace('rgb', 'rgba');
-    const selector = `.rich-text:focus ${boundarySelector}`;
-    const rule = `background-color: ${newColor}`;
-    const style = `${selector} {${rule}}`;
-    const globalStyleId = 'rich-text-boundary-style';
-    let globalStyle = ownerDocument.getElementById(globalStyleId);
-    if (!globalStyle) {
-      globalStyle = ownerDocument.createElement('style');
-      globalStyle.id = globalStyleId;
-      ownerDocument.head.appendChild(globalStyle);
+    (0, import_data7.dispatch)(store).removeFormatTypes(name);
+    return oldFormat;
+  }
+
+  // packages/rich-text/build-module/lock-unlock.mjs
+  var import_private_apis = __toESM(require_private_apis(), 1);
+  var { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)(
+    "I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.",
+    "@wordpress/rich-text"
+  );
+
+  // packages/rich-text/build-module/hook/index.mjs
+  var import_element5 = __toESM(require_element(), 1);
+  var import_compose8 = __toESM(require_compose(), 1);
+  var import_data9 = __toESM(require_data(), 1);
+  var import_deprecated = __toESM(require_deprecated(), 1);
+
+  // packages/rich-text/build-module/hook/use-default-style.mjs
+  var import_element = __toESM(require_element(), 1);
+  var whiteSpace = "pre-wrap";
+  function useDefaultStyle() {
+    return (0, import_element.useCallback)((element) => {
+      if (!element) {
+        return;
+      }
+      element.style.whiteSpace = element.style.whiteSpace || whiteSpace;
+    }, []);
+  }
+
+  // node_modules/.store/colord@2.10.0-Qx66Amv6c9C3nDPQDizV6Q/node_modules/colord/index.mjs
+  for (r = { grad: 0.9, turn: 360, rad: 360 / (2 * Math.PI) }, t = function(r2) {
+    return "string" == typeof r2 ? r2.length > 0 : "number" == typeof r2;
+  }, n = function(r2, t2, n2) {
+    return void 0 === t2 && (t2 = 0), void 0 === n2 && (n2 = Math.pow(10, t2)), Math.round(n2 * r2) / n2 + 0;
+  }, u = function(r2, t2, n2) {
+    return void 0 === t2 && (t2 = 0), void 0 === n2 && (n2 = 1), r2 > n2 ? n2 : r2 > t2 ? r2 : t2;
+  }, e = function(r2) {
+    return (r2 = isFinite(r2) ? r2 % 360 : 0) < 0 ? r2 + 360 : r2;
+  }, o = function(r2, t2) {
+    return void 0 === t2 && (t2 = 0), n(r2, t2) % 360;
+  }, a = function(r2) {
+    return { r: u(r2.r, 0, 255), g: u(r2.g, 0, 255), b: u(r2.b, 0, 255), a: u(r2.a) };
+  }, i = function(r2) {
+    return { r: n(r2.r), g: n(r2.g), b: n(r2.b), a: n(r2.a, 3) };
+  }, s = /^#([0-9a-f]{3,8})$/i, d = function(r2, t2) {
+    var n2 = r2.charCodeAt(t2);
+    return (15 & n2) + 9 * (n2 >> 6);
+  }, h = function(r2, t2) {
+    return d(r2, t2) << 4 | d(r2, t2 + 1);
+  }, b = [], f = 0; f < 256; f++) b.push((f < 16 ? "0" : "") + f.toString(16));
+  var r;
+  var t;
+  var n;
+  var u;
+  var e;
+  var o;
+  var a;
+  var i;
+  var s;
+  var d;
+  var h;
+  var b;
+  var f;
+  var g = function(r) {
+    return b[u(r, 0, 255)];
+  };
+  var c = function(r) {
+    var t = r.r, n = r.g, u = r.b, e = r.a, o = Math.max(t, n, u), a = o - Math.min(t, n, u), i = a ? o === t ? (n - u) / a : o === n ? 2 + (u - t) / a : 4 + (t - n) / a : 0;
+    return { h: 60 * (i < 0 ? i + 6 : i), s: o ? a / o * 100 : 0, v: o / 255 * 100, a: e };
+  };
+  var v = function(r) {
+    var t = r.h, n = r.s, u = r.v, e = r.a;
+    t = t / 360 * 6, n /= 100, u /= 100;
+    var o = Math.floor(t), a = u * (1 - n), i = u * (1 - (t - o) * n), s = u * (1 - (1 - t + o) * n), d = o % 6;
+    return { r: 255 * [u, i, a, a, s, u][d], g: 255 * [s, u, u, i, a, a][d], b: 255 * [a, a, s, u, u, i][d], a: e };
+  };
+  var l = function(r) {
+    return { h: e(r.h), s: u(r.s, 0, 100), l: u(r.l, 0, 100), a: u(r.a) };
+  };
+  var p = function(r) {
+    return { h: o(r.h), s: n(r.s), l: n(r.l), a: n(r.a, 3) };
+  };
+  var m = function(r) {
+    return v((n = (t = r).s, { h: t.h, s: (n *= ((u = t.l) < 50 ? u : 100 - u) / 100) > 0 ? 2 * n / (u + n) * 100 : 0, v: u + n, a: t.a }));
+    var t, n, u;
+  };
+  var y = function(r) {
+    return { h: (t = c(r)).h, s: (e = (200 - (n = t.s)) * (u = t.v) / 100) > 0 && e < 200 ? n * u / 100 / (e <= 100 ? e : 200 - e) * 100 : 0, l: e / 2, a: t.a };
+    var t, n, u, e;
+  };
+  var N = /^hsla?\(\s*([+-]?(?:\d*\.\d+|\d+))(deg|rad|grad|turn)?\s*,\s*([+-]?(?:\d*\.\d+|\d+))%\s*,\s*([+-]?(?:\d*\.\d+|\d+))%\s*(?:,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
+  var x = /^hsla?\(\s*([+-]?(?:\d*\.\d+|\d+))(deg|rad|grad|turn)?\s+([+-]?(?:\d*\.\d+|\d+))%\s+([+-]?(?:\d*\.\d+|\d+))%\s*(?:\/\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
+  var M = /^rgba?\(\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*(?:,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
+  var H = /^rgba?\(\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s+([+-]?(?:\d*\.\d+|\d+))(%)?\s+([+-]?(?:\d*\.\d+|\d+))(%)?\s*(?:\/\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
+  var $ = { string: [[function(r) {
+    if (!s.test(r)) return null;
+    var t = r.length;
+    return t <= 5 ? { r: 17 * d(r, 1), g: 17 * d(r, 2), b: 17 * d(r, 3), a: 5 === t ? n(17 * d(r, 4) / 255, 2) : 1 } : 7 === t || 9 === t ? { r: h(r, 1), g: h(r, 3), b: h(r, 5), a: 9 === t ? n(h(r, 7) / 255, 2) : 1 } : null;
+  }, "hex"], [function(r) {
+    var t = M.exec(r) || H.exec(r);
+    return t ? t[2] !== t[4] || t[4] !== t[6] ? null : a({ r: Number(t[1]) / (t[2] ? 100 / 255 : 1), g: Number(t[3]) / (t[4] ? 100 / 255 : 1), b: Number(t[5]) / (t[6] ? 100 / 255 : 1), a: void 0 === t[7] ? 1 : Number(t[7]) / (t[8] ? 100 : 1) }) : null;
+  }, "rgb"], [function(t) {
+    var n = N.exec(t) || x.exec(t);
+    if (!n) return null;
+    var u, e, o = l({ h: (u = n[1], e = n[2], void 0 === e && (e = "deg"), Number(u) * (r[e] || 1)), s: Number(n[3]), l: Number(n[4]), a: void 0 === n[5] ? 1 : Number(n[5]) / (n[6] ? 100 : 1) });
+    return m(o);
+  }, "hsl"]], object: [[function(r) {
+    var n = r.r, u = r.g, e = r.b, o = r.a, i = void 0 === o ? 1 : o;
+    return t(n) && t(u) && t(e) ? a({ r: Number(n), g: Number(u), b: Number(e), a: Number(i) }) : null;
+  }, "rgb"], [function(r) {
+    var n = r.h, u = r.s, e = r.l, o = r.a, a = void 0 === o ? 1 : o;
+    if (!t(n) || !t(u) || !t(e)) return null;
+    var i = l({ h: Number(n), s: Number(u), l: Number(e), a: Number(a) });
+    return m(i);
+  }, "hsl"], [function(r) {
+    var n = r.h, o = r.s, a = r.v, i = r.a, s = void 0 === i ? 1 : i;
+    if (!t(n) || !t(o) || !t(a)) return null;
+    var d = (function(r2) {
+      return { h: e(r2.h), s: u(r2.s, 0, 100), v: u(r2.v, 0, 100), a: u(r2.a) };
+    })({ h: Number(n), s: Number(o), v: Number(a), a: Number(s) });
+    return v(d);
+  }, "hsv"]] };
+  var j = function(r, t) {
+    for (var n = 0; n < t.length; n++) {
+      var u = t[n][0](r);
+      if (u) return [u, t[n][1]];
     }
-    if (globalStyle.innerHTML !== style) {
-      globalStyle.innerHTML = style;
+    return [null, void 0];
+  };
+  var w = function(r) {
+    return "string" == typeof r ? j(r.trim(), $.string) : "object" == typeof r && null !== r ? j(r, $.object) : [null, void 0];
+  };
+  var k = function(r, t) {
+    var n = y(r);
+    return { h: n.h, s: u(n.s + 100 * t, 0, 100), l: n.l, a: n.a };
+  };
+  var E = function(r) {
+    return (299 * r.r + 587 * r.g + 114 * r.b) / 1e3 / 255;
+  };
+  var R = function(r, t) {
+    var n = y(r);
+    return { h: n.h, s: n.s, l: u(n.l + 100 * t, 0, 100), a: n.a };
+  };
+  var q = (function() {
+    function r(r2) {
+      this.parsed = w(r2)[0], this.rgba = this.parsed || { r: 0, g: 0, b: 0, a: 1 };
     }
-  }, [activeFormats, activeReplacement]);
-  return ref;
-}
+    return r.prototype.isValid = function() {
+      return null !== this.parsed;
+    }, r.prototype.brightness = function() {
+      return n(E(this.rgba), 2);
+    }, r.prototype.isDark = function() {
+      return E(this.rgba) < 0.5;
+    }, r.prototype.isLight = function() {
+      return E(this.rgba) >= 0.5;
+    }, r.prototype.toHex = function() {
+      return r2 = i(this.rgba), t = r2.r, u = r2.g, e = r2.b, a = (o = r2.a) < 1 ? g(n(255 * o)) : "", "#" + g(t) + g(u) + g(e) + a;
+      var r2, t, u, e, o, a;
+    }, r.prototype.toRgb = function() {
+      return i(this.rgba);
+    }, r.prototype.toRgbString = function() {
+      return r2 = i(this.rgba), t = r2.r, n = r2.g, u = r2.b, (e = r2.a) < 1 ? "rgba(" + t + ", " + n + ", " + u + ", " + e + ")" : "rgb(" + t + ", " + n + ", " + u + ")";
+      var r2, t, n, u, e;
+    }, r.prototype.toHsl = function() {
+      return p(y(this.rgba));
+    }, r.prototype.toHslString = function() {
+      return r2 = p(y(this.rgba)), t = r2.h, n = r2.s, u = r2.l, (e = r2.a) < 1 ? "hsla(" + t + ", " + n + "%, " + u + "%, " + e + ")" : "hsl(" + t + ", " + n + "%, " + u + "%)";
+      var r2, t, n, u, e;
+    }, r.prototype.toHsv = function() {
+      return r2 = c(this.rgba), { h: o(r2.h), s: n(r2.s), v: n(r2.v), a: n(r2.a, 3) };
+      var r2;
+    }, r.prototype.invert = function() {
+      return A({ r: 255 - (r2 = this.rgba).r, g: 255 - r2.g, b: 255 - r2.b, a: r2.a });
+      var r2;
+    }, r.prototype.saturate = function(r2) {
+      return void 0 === r2 && (r2 = 0.1), A(k(this.rgba, r2));
+    }, r.prototype.desaturate = function(r2) {
+      return void 0 === r2 && (r2 = 0.1), A(k(this.rgba, -r2));
+    }, r.prototype.grayscale = function() {
+      return A(k(this.rgba, -1));
+    }, r.prototype.lighten = function(r2) {
+      return void 0 === r2 && (r2 = 0.1), A(R(this.rgba, r2));
+    }, r.prototype.darken = function(r2) {
+      return void 0 === r2 && (r2 = 0.1), A(R(this.rgba, -r2));
+    }, r.prototype.rotate = function(r2) {
+      return void 0 === r2 && (r2 = 15), this.hue(y(this.rgba).h + r2);
+    }, r.prototype.alpha = function(r2) {
+      return "number" == typeof r2 ? A({ r: (t = this.rgba).r, g: t.g, b: t.b, a: r2 }) : n(this.rgba.a, 3);
+      var t;
+    }, r.prototype.hue = function(r2) {
+      var t = y(this.rgba);
+      return "number" == typeof r2 ? A({ h: r2, s: t.s, l: t.l, a: t.a }) : o(t.h);
+    }, r.prototype.isEqual = function(r2) {
+      return this.toHex() === A(r2).toHex();
+    }, r;
+  })();
+  var A = function(r) {
+    return r instanceof q ? r : new q(r);
+  };
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/component/use-copy-handler.js
-/**
- * WordPress dependencies
- */
+  // packages/rich-text/build-module/hook/use-boundary-style.mjs
+  var import_element2 = __toESM(require_element(), 1);
+  function useBoundaryStyle({
+    record
+  }) {
+    const ref = (0, import_element2.useRef)(void 0);
+    const { activeFormats = [], replacements, start } = record.current;
+    const activeReplacement = start === void 0 ? void 0 : replacements[start];
+    (0, import_element2.useEffect)(() => {
+      if ((!activeFormats || !activeFormats.length) && !activeReplacement) {
+        return;
+      }
+      const boundarySelector = "*[data-rich-text-format-boundary]";
+      const element = ref.current.querySelector(boundarySelector);
+      if (!element) {
+        return;
+      }
+      const { ownerDocument } = element;
+      const { defaultView } = ownerDocument;
+      const computedStyle = defaultView.getComputedStyle(element);
+      const newColor = A(computedStyle.color).alpha(0.2).toRgbString();
+      const selector = `[contenteditable="true"]:focus ${boundarySelector}`;
+      const rule = `background-color: ${newColor}`;
+      const style = `${selector} {${rule}}`;
+      const globalStyleId = "rich-text-boundary-style";
+      let globalStyle = ownerDocument.getElementById(globalStyleId);
+      if (!globalStyle) {
+        globalStyle = ownerDocument.createElement("style");
+        globalStyle.id = globalStyleId;
+        ownerDocument.head.appendChild(globalStyle);
+      }
+      if (globalStyle.innerHTML !== style) {
+        globalStyle.innerHTML = style;
+      }
+    }, [activeFormats, activeReplacement]);
+    return ref;
+  }
 
+  // packages/rich-text/build-module/hook/event-listeners/index.mjs
+  var import_element3 = __toESM(require_element(), 1);
+  var import_compose7 = __toESM(require_compose(), 1);
 
+  // packages/rich-text/build-module/hook/event-listeners/copy-handler.mjs
+  var import_compose = __toESM(require_compose(), 1);
 
-/**
- * Internal dependencies
- */
+  // packages/rich-text/build-module/owns-selection.mjs
+  function ownsSelection(element) {
+    const { ownerDocument } = element;
+    const { activeElement } = ownerDocument;
+    if (activeElement === element) {
+      return true;
+    }
+    if (!activeElement || activeElement.contentEditable !== "true" || element.contentEditable !== "true" || !activeElement.contains(element)) {
+      return false;
+    }
+    const selection = ownerDocument.defaultView?.getSelection();
+    if (!selection) {
+      return false;
+    }
+    const { anchorNode, focusNode } = selection;
+    return !!anchorNode && !!focusNode && element.contains(anchorNode) && element.contains(focusNode);
+  }
 
-
-
-
-function useCopyHandler(props) {
-  const propsRef = (0,external_wp_element_namespaceObject.useRef)(props);
-  propsRef.current = props;
-  return (0,external_wp_compose_namespaceObject.useRefEffect)(element => {
+  // packages/rich-text/build-module/hook/event-listeners/copy-handler.mjs
+  var { subscribeDelegatedListener } = unlock(import_compose.privateApis);
+  var copyHandler = (props) => (element) => {
     function onCopy(event) {
-      const {
-        record
-      } = propsRef.current;
-      const {
-        ownerDocument
-      } = element;
-      if (isCollapsed(record.current) || !element.contains(ownerDocument.activeElement)) {
+      const { record, handleChange } = props.current;
+      const { ownerDocument } = element;
+      if (
+        // Another handler may have already claimed the clipboard, e.g.
+        // the block editor copying the whole block when its entire
+        // text is selected.
+        event.defaultPrevented || isCollapsed(record.current) || !element.contains(ownerDocument.activeElement) && !ownsSelection(element)
+      ) {
         return;
       }
       const selectedRecord = slice(record.current);
       const plainText = getTextContent(selectedRecord);
-      const html = toHTMLString({
-        value: selectedRecord
-      });
-      event.clipboardData.setData('text/plain', plainText);
-      event.clipboardData.setData('text/html', html);
-      event.clipboardData.setData('rich-text', 'true');
+      const html = toHTMLString({ value: selectedRecord });
+      event.clipboardData.setData("text/plain", plainText);
+      event.clipboardData.setData("text/html", html);
+      event.clipboardData.setData("rich-text", "true");
       event.preventDefault();
-      if (event.type === 'cut') {
-        ownerDocument.execCommand('delete');
+      if (event.type === "cut") {
+        handleChange(remove2(record.current));
       }
     }
-    element.addEventListener('copy', onCopy);
-    element.addEventListener('cut', onCopy);
+    const { defaultView } = element.ownerDocument;
+    const unsubscribeCopy = subscribeDelegatedListener(
+      defaultView,
+      "copy",
+      onCopy
+    );
+    const unsubscribeCut = subscribeDelegatedListener(
+      defaultView,
+      "cut",
+      onCopy
+    );
     return () => {
-      element.removeEventListener('copy', onCopy);
-      element.removeEventListener('cut', onCopy);
+      unsubscribeCopy();
+      unsubscribeCut();
     };
-  }, []);
-}
+  };
+  var copy_handler_default = copyHandler;
 
-;// CONCATENATED MODULE: external ["wp","keycodes"]
-const external_wp_keycodes_namespaceObject = window["wp"]["keycodes"];
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/component/use-format-boundaries.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-/**
- * Internal dependencies
- */
-
-const EMPTY_ACTIVE_FORMATS = [];
-function useFormatBoundaries(props) {
-  const [, forceRender] = (0,external_wp_element_namespaceObject.useReducer)(() => ({}));
-  const propsRef = (0,external_wp_element_namespaceObject.useRef)(props);
-  propsRef.current = props;
-  return (0,external_wp_compose_namespaceObject.useRefEffect)(element => {
-    function onKeyDown(event) {
-      const {
-        keyCode,
-        shiftKey,
-        altKey,
-        metaKey,
-        ctrlKey
-      } = event;
-      if (
-      // Only override left and right keys without modifiers pressed.
-      shiftKey || altKey || metaKey || ctrlKey || keyCode !== external_wp_keycodes_namespaceObject.LEFT && keyCode !== external_wp_keycodes_namespaceObject.RIGHT) {
+  // packages/rich-text/build-module/hook/event-listeners/select-object.mjs
+  var import_compose2 = __toESM(require_compose(), 1);
+  var { subscribeDelegatedListener: subscribeDelegatedListener2 } = unlock(import_compose2.privateApis);
+  var selectObject = () => (element) => {
+    function onClick(event) {
+      const target = event.target;
+      if (target === element || target.textContent && target.isContentEditable) {
         return;
       }
-      const {
-        record,
-        applyRecord
-      } = propsRef.current;
+      const { ownerDocument } = target;
+      const { defaultView } = ownerDocument;
+      const selection = defaultView.getSelection();
+      if (selection.containsNode(target)) {
+        return;
+      }
+      const range = ownerDocument.createRange();
+      const nodeToSelect = target.isContentEditable ? target : target.closest("[contenteditable]");
+      range.selectNode(nodeToSelect);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      event.preventDefault();
+    }
+    function onFocusIn(event) {
+      if (event.relatedTarget && !element.contains(event.relatedTarget)) {
+        onClick(event);
+      }
+    }
+    const unsubscribeClick = subscribeDelegatedListener2(
+      element,
+      "click",
+      onClick
+    );
+    const unsubscribeFocusIn = subscribeDelegatedListener2(
+      element,
+      "focusin",
+      onFocusIn
+    );
+    return () => {
+      unsubscribeClick();
+      unsubscribeFocusIn();
+    };
+  };
+  var select_object_default = selectObject;
+
+  // packages/rich-text/build-module/hook/event-listeners/format-boundaries.mjs
+  var import_keycodes = __toESM(require_keycodes(), 1);
+
+  // packages/rich-text/build-module/subscribe-owned-listener.mjs
+  var import_compose3 = __toESM(require_compose(), 1);
+  var { subscribeDelegatedListener: subscribeDelegatedListener3 } = unlock(import_compose3.privateApis);
+  var registries = /* @__PURE__ */ new WeakMap();
+  function subscribeOwnedListener(element, eventType, callback, capture = false) {
+    const { ownerDocument } = element;
+    let byEvent = registries.get(ownerDocument);
+    if (!byEvent) {
+      byEvent = /* @__PURE__ */ new Map();
+      registries.set(ownerDocument, byEvent);
+    }
+    const key = capture ? `${eventType}:capture` : eventType;
+    const elements = byEvent.get(key) ?? /* @__PURE__ */ new WeakMap();
+    if (!byEvent.has(key)) {
+      byEvent.set(key, elements);
+      subscribeDelegatedListener3(
+        ownerDocument,
+        eventType,
+        (event) => {
+          const { defaultView, activeElement } = ownerDocument;
+          const anchorNode = defaultView?.getSelection()?.anchorNode;
+          for (let node = anchorNode ?? activeElement; node; node = node.parentNode) {
+            const callbacks = elements.get(node);
+            if (callbacks && ownsSelection(node)) {
+              for (const cb of callbacks) {
+                cb(event);
+              }
+            }
+          }
+        },
+        capture
+      );
+    }
+    let set = elements.get(element);
+    if (!set) {
+      set = /* @__PURE__ */ new Set();
+      elements.set(element, set);
+    }
+    set.add(callback);
+    return () => {
+      set.delete(callback);
+    };
+  }
+
+  // packages/rich-text/build-module/hook/event-listeners/format-boundaries.mjs
+  var EMPTY_ACTIVE_FORMATS = [];
+  var formatBoundaries = (props) => (element) => {
+    function onKeyDown(event) {
+      const { keyCode, shiftKey, altKey, metaKey, ctrlKey } = event;
+      if (
+        // Only override left and right keys without modifiers pressed.
+        shiftKey || altKey || metaKey || ctrlKey || keyCode !== import_keycodes.LEFT && keyCode !== import_keycodes.RIGHT
+      ) {
+        return;
+      }
+      const { record, applyRecord, forceRender } = props.current;
       const {
         text,
         formats,
@@ -3410,23 +2224,10 @@ function useFormatBoundaries(props) {
         activeFormats: currentActiveFormats = []
       } = record.current;
       const collapsed = isCollapsed(record.current);
-      const {
-        ownerDocument
-      } = element;
-      const {
-        defaultView
-      } = ownerDocument;
-      // To do: ideally, we should look at visual position instead.
-      const {
-        direction
-      } = defaultView.getComputedStyle(element);
-      const reverseKey = direction === 'rtl' ? external_wp_keycodes_namespaceObject.RIGHT : external_wp_keycodes_namespaceObject.LEFT;
+      const { defaultView } = element.ownerDocument;
+      const { direction } = defaultView.getComputedStyle(element);
+      const reverseKey = direction === "rtl" ? import_keycodes.RIGHT : import_keycodes.LEFT;
       const isReverse = event.keyCode === reverseKey;
-
-      // If the selection is collapsed and at the very start, do nothing if
-      // navigating backward.
-      // If the selection is collapsed and at the very end, do nothing if
-      // navigating forward.
       if (collapsed && currentActiveFormats.length === 0) {
         if (start === 0 && isReverse) {
           return;
@@ -3435,17 +2236,15 @@ function useFormatBoundaries(props) {
           return;
         }
       }
-
-      // If the selection is not collapsed, let the browser handle collapsing
-      // the selection for now. Later we could expand this logic to set
-      // boundary positions if needed.
-      if (!collapsed) {
+      if (!collapsed || start === void 0) {
         return;
       }
       const formatsBefore = formats[start - 1] || EMPTY_ACTIVE_FORMATS;
       const formatsAfter = formats[start] || EMPTY_ACTIVE_FORMATS;
       const destination = isReverse ? formatsBefore : formatsAfter;
-      const isIncreasing = currentActiveFormats.every((format, index) => format === destination[index]);
+      const isIncreasing = currentActiveFormats.every(
+        (format, index) => format === destination[index]
+      );
       let newActiveFormatsLength = currentActiveFormats.length;
       if (!isIncreasing) {
         newActiveFormatsLength--;
@@ -3468,272 +2267,166 @@ function useFormatBoundaries(props) {
       applyRecord(newValue);
       forceRender();
     }
-    element.addEventListener('keydown', onKeyDown);
-    return () => {
-      element.removeEventListener('keydown', onKeyDown);
-    };
-  }, []);
-}
+    return subscribeOwnedListener(
+      element,
+      "keydown",
+      onKeyDown,
+      true
+    );
+  };
+  var format_boundaries_default = formatBoundaries;
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/component/use-select-object.js
-/**
- * WordPress dependencies
- */
-
-function useSelectObject() {
-  return (0,external_wp_compose_namespaceObject.useRefEffect)(element => {
-    function onClick(event) {
-      const {
-        target
-      } = event;
-
-      // If the child element has no text content, it must be an object.
-      if (target === element || target.textContent && target.isContentEditable) {
+  // packages/rich-text/build-module/hook/event-listeners/delete.mjs
+  var import_keycodes2 = __toESM(require_keycodes(), 1);
+  var deleteHandler = (props) => (element) => {
+    function onKeyDown(event) {
+      const { keyCode } = event;
+      if (event.defaultPrevented) {
         return;
       }
-      const {
-        ownerDocument
-      } = target;
-      const {
-        defaultView
-      } = ownerDocument;
-      const selection = defaultView.getSelection();
-
-      // If it's already selected, do nothing and let default behavior
-      // happen. This means it's "click-through".
-      if (selection.containsNode(target)) return;
-      const range = ownerDocument.createRange();
-      // If the target is within a non editable element, select the non
-      // editable element.
-      const nodeToSelect = target.isContentEditable ? target : target.closest('[contenteditable]');
-      range.selectNode(nodeToSelect);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      event.preventDefault();
-    }
-    function onFocusIn(event) {
-      // When there is incoming focus from a link, select the object.
-      if (event.relatedTarget && !element.contains(event.relatedTarget) && event.relatedTarget.tagName === 'A') {
-        onClick(event);
+      if (keyCode !== import_keycodes2.DELETE && keyCode !== import_keycodes2.BACKSPACE) {
+        return;
+      }
+      const { createRecord, handleChange } = props.current;
+      const currentValue = createRecord();
+      const { start, end, text } = currentValue;
+      if (start === 0 && end !== 0 && end === text.length) {
+        handleChange(remove2(currentValue));
+        event.preventDefault();
       }
     }
-    element.addEventListener('click', onClick);
-    element.addEventListener('focusin', onFocusIn);
-    return () => {
-      element.removeEventListener('click', onClick);
-      element.removeEventListener('focusin', onFocusIn);
-    };
-  }, []);
-}
+    return subscribeOwnedListener(
+      element,
+      "keydown",
+      onKeyDown
+    );
+  };
+  var delete_default = deleteHandler;
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/update-formats.js
-/**
- * Internal dependencies
- */
+  // packages/rich-text/build-module/hook/event-listeners/input-and-selection.mjs
+  var import_compose4 = __toESM(require_compose(), 1);
 
-
-
-/** @typedef {import('./types').RichTextValue} RichTextValue */
-
-/**
- * Efficiently updates all the formats from `start` (including) until `end`
- * (excluding) with the active formats. Mutates `value`.
- *
- * @param {Object}        $1         Named paramentes.
- * @param {RichTextValue} $1.value   Value te update.
- * @param {number}        $1.start   Index to update from.
- * @param {number}        $1.end     Index to update until.
- * @param {Array}         $1.formats Replacement formats.
- *
- * @return {RichTextValue} Mutated value.
- */
-function updateFormats({
-  value,
-  start,
-  end,
-  formats
-}) {
-  // Start and end may be switched in case of delete.
-  const min = Math.min(start, end);
-  const max = Math.max(start, end);
-  const formatsBefore = value.formats[min - 1] || [];
-  const formatsAfter = value.formats[max] || [];
-
-  // First, fix the references. If any format right before or after are
-  // equal, the replacement format should use the same reference.
-  value.activeFormats = formats.map((format, index) => {
-    if (formatsBefore[index]) {
-      if (isFormatEqual(format, formatsBefore[index])) {
-        return formatsBefore[index];
+  // packages/rich-text/build-module/update-formats.mjs
+  function updateFormats({
+    value,
+    start,
+    end,
+    formats
+  }) {
+    const min = Math.min(start, end);
+    const max = Math.max(start, end);
+    const formatsBefore = value.formats[min - 1] || [];
+    const formatsAfter = value.formats[max] || [];
+    value.activeFormats = formats.map((format, index) => {
+      if (formatsBefore[index]) {
+        if (isFormatEqual(format, formatsBefore[index])) {
+          return formatsBefore[index];
+        }
+      } else if (formatsAfter[index]) {
+        if (isFormatEqual(format, formatsAfter[index])) {
+          return formatsAfter[index];
+        }
       }
-    } else if (formatsAfter[index]) {
-      if (isFormatEqual(format, formatsAfter[index])) {
-        return formatsAfter[index];
+      return format;
+    });
+    while (--end >= start) {
+      if (value.activeFormats.length > 0) {
+        value.formats[end] = value.activeFormats;
+      } else {
+        delete value.formats[end];
       }
     }
-    return format;
-  });
-  while (--end >= start) {
-    if (value.activeFormats.length > 0) {
-      value.formats[end] = value.activeFormats;
-    } else {
-      delete value.formats[end];
-    }
+    return value;
   }
-  return value;
-}
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/component/use-input-and-selection.js
-/**
- * WordPress dependencies
- */
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-/**
- * All inserting input types that would insert HTML into the DOM.
- *
- * @see https://www.w3.org/TR/input-events-2/#interface-InputEvent-Attributes
- *
- * @type {Set}
- */
-const INSERTION_INPUT_TYPES_TO_IGNORE = new Set(['insertParagraph', 'insertOrderedList', 'insertUnorderedList', 'insertHorizontalRule', 'insertLink']);
-const use_input_and_selection_EMPTY_ACTIVE_FORMATS = [];
-const PLACEHOLDER_ATTR_NAME = 'data-rich-text-placeholder';
-
-/**
- * If the selection is set on the placeholder element, collapse the selection to
- * the start (before the placeholder).
- *
- * @param {Window} defaultView
- */
-function fixPlaceholderSelection(defaultView) {
-  const selection = defaultView.getSelection();
-  const {
-    anchorNode,
-    anchorOffset
-  } = selection;
-  if (anchorNode.nodeType !== anchorNode.ELEMENT_NODE) {
-    return;
-  }
-  const targetNode = anchorNode.childNodes[anchorOffset];
-  if (!targetNode || targetNode.nodeType !== targetNode.ELEMENT_NODE || !targetNode.hasAttribute(PLACEHOLDER_ATTR_NAME)) {
-    return;
-  }
-  selection.collapseToStart();
-}
-function useInputAndSelection(props) {
-  const propsRef = (0,external_wp_element_namespaceObject.useRef)(props);
-  propsRef.current = props;
-  return (0,external_wp_compose_namespaceObject.useRefEffect)(element => {
-    const {
-      ownerDocument
-    } = element;
-    const {
-      defaultView
-    } = ownerDocument;
+  // packages/rich-text/build-module/hook/event-listeners/input-and-selection.mjs
+  var { subscribeDelegatedListener: subscribeDelegatedListener4 } = unlock(import_compose4.privateApis);
+  var INSERTION_INPUT_TYPES_TO_IGNORE = /* @__PURE__ */ new Set([
+    "insertParagraph",
+    "insertOrderedList",
+    "insertUnorderedList",
+    "insertHorizontalRule",
+    "insertLink"
+  ]);
+  var EMPTY_ACTIVE_FORMATS2 = [];
+  var PLACEHOLDER_ATTR_NAME = "data-rich-text-placeholder";
+  var inputAndSelection = (props) => (element) => {
+    const { ownerDocument } = element;
+    const { defaultView } = ownerDocument;
     let isComposing = false;
+    let isPointerDown = false;
+    function onPointerDown() {
+      isPointerDown = true;
+    }
+    function onPointerUp() {
+      isPointerDown = false;
+    }
     function onInput(event) {
-      // Do not trigger a change if characters are being composed.
-      // Browsers  will usually emit a final `input` event when the
-      // characters are composed.
-      // As of December 2019, Safari doesn't support
-      // nativeEvent.isComposing.
       if (isComposing) {
         return;
       }
       let inputType;
-      if (event) {
+      if (event && "inputType" in event) {
         inputType = event.inputType;
       }
-      const {
-        record,
-        applyRecord,
-        createRecord,
-        handleChange
-      } = propsRef.current;
-
-      // The browser formatted something or tried to insert HTML.
-      // Overwrite it. It will be handled later by the format library if
-      // needed.
-      if (inputType && (inputType.indexOf('format') === 0 || INSERTION_INPUT_TYPES_TO_IGNORE.has(inputType))) {
+      const { record, applyRecord, createRecord, handleChange } = props.current;
+      if (inputType && (inputType.indexOf("format") === 0 || INSERTION_INPUT_TYPES_TO_IGNORE.has(inputType))) {
         applyRecord(record.current);
         return;
       }
       const currentValue = createRecord();
-      const {
-        start,
-        activeFormats: oldActiveFormats = []
-      } = record.current;
-
-      // Update the formats between the last and new caret position.
+      const { start } = record.current;
+      if (start === void 0 || currentValue.start === void 0) {
+        handleChange(currentValue);
+        return;
+      }
+      const clearFormats = !isCollapsed(record.current) && currentValue.start <= start;
+      const oldActiveFormats = getActiveFormats(
+        record.current,
+        EMPTY_ACTIVE_FORMATS2
+      );
       const change = updateFormats({
         value: currentValue,
         start,
         end: currentValue.start,
-        formats: oldActiveFormats
+        formats: clearFormats ? [] : oldActiveFormats
       });
       handleChange(change);
     }
-
-    /**
-     * Syncs the selection to local state. A callback for the
-     * `selectionchange` event.
-     */
+    let selectionSnapshot;
     function handleSelectionChange() {
-      const {
-        record,
-        applyRecord,
-        createRecord,
-        onSelectionChange
-      } = propsRef.current;
-
-      // Check if the implementor disabled editing. `contentEditable`
-      // does disable input, but not text selection, so we must ignore
-      // selection changes.
-      if (element.contentEditable !== 'true') {
+      const { record, applyRecord, createRecord, onSelectionChange } = props.current;
+      if (element.contentEditable !== "true") {
         return;
       }
-
-      // Ensure the active element is the rich text element.
-      if (ownerDocument.activeElement !== element) {
-        // If it is not, we can stop listening for selection changes.
-        // We resume listening when the element is focused.
-        ownerDocument.removeEventListener('selectionchange', handleSelectionChange);
+      if (ownerDocument.activeElement !== element && !ownsSelection(element)) {
         return;
       }
-
-      // In case of a keyboard event, ignore selection changes during
-      // composition.
       if (isComposing) {
         return;
       }
-      const {
-        start,
-        end,
-        text
-      } = createRecord();
+      const selection = defaultView.getSelection();
+      if (selectionSnapshot && selectionSnapshot.anchorNode === selection.anchorNode && selectionSnapshot.anchorOffset === selection.anchorOffset && selectionSnapshot.focusNode === selection.focusNode && selectionSnapshot.focusOffset === selection.focusOffset && selectionSnapshot.processedStart === record.current.start && selectionSnapshot.processedEnd === record.current.end) {
+        return;
+      }
+      const { start, end, text } = createRecord();
       const oldRecord = record.current;
-
-      // Fallback mechanism for IE11, which doesn't support the input event.
-      // Any input results in a selection change.
+      if (text.length === 0) {
+        applyRecord({ ...oldRecord, start, end });
+      }
+      selectionSnapshot = {
+        anchorNode: selection.anchorNode,
+        anchorOffset: selection.anchorOffset,
+        focusNode: selection.focusNode,
+        focusOffset: selection.focusOffset,
+        processedStart: start,
+        processedEnd: end
+      };
       if (text !== oldRecord.text) {
         onInput();
         return;
       }
       if (start === oldRecord.start && end === oldRecord.end) {
-        // Sometimes the browser may set the selection on the placeholder
-        // element, in which case the caret is not visible. We need to set
-        // the caret before the placeholder if that's the case.
-        if (oldRecord.text.length === 0 && start === 0) {
-          fixPlaceholderSelection(defaultView);
-        }
         return;
       }
       const newValue = {
@@ -3744,443 +2437,909 @@ function useInputAndSelection(props) {
         // the right boundary position. If undefined, getActiveFormats will
         // give the active formats according to the browser.
         activeFormats: oldRecord._newActiveFormats,
-        _newActiveFormats: undefined
+        _newActiveFormats: void 0
       };
-      const newActiveFormats = getActiveFormats(newValue, use_input_and_selection_EMPTY_ACTIVE_FORMATS);
-
-      // Update the value with the new active formats.
+      const newActiveFormats = getActiveFormats(
+        newValue,
+        EMPTY_ACTIVE_FORMATS2
+      );
       newValue.activeFormats = newActiveFormats;
-
-      // It is important that the internal value is updated first,
-      // otherwise the value will be wrong on render!
       record.current = newValue;
-      applyRecord(newValue, {
-        domOnly: true
-      });
+      applyRecord(newValue, { domOnly: true });
       onSelectionChange(start, end);
     }
     function onCompositionStart() {
       isComposing = true;
-      // Do not update the selection when characters are being composed as
-      // this rerenders the component and might destroy internal browser
-      // editing state.
-      ownerDocument.removeEventListener('selectionchange', handleSelectionChange);
-      // Remove the placeholder. Since the rich text value doesn't update
-      // during composition, the placeholder doesn't get removed. There's
-      // no need to re-add it, when the value is updated on compositionend
-      // it will be re-added when the value is empty.
       element.querySelector(`[${PLACEHOLDER_ATTR_NAME}]`)?.remove();
     }
     function onCompositionEnd() {
       isComposing = false;
-      // Ensure the value is up-to-date for browsers that don't emit a final
-      // input event after composition.
-      onInput({
-        inputType: 'insertText'
-      });
-      // Tracking selection changes can be resumed.
-      ownerDocument.addEventListener('selectionchange', handleSelectionChange);
+      onInput({ inputType: "insertText" });
     }
-    function onFocus() {
-      const {
-        record,
-        isSelected,
-        onSelectionChange,
-        applyRecord
-      } = propsRef.current;
-
-      // When the whole editor is editable, let writing flow handle
-      // selection.
+    function onFocus(event) {
+      if (event.target !== element) {
+        return;
+      }
+      if (element.contentEditable !== "true") {
+        return;
+      }
+      const { record, isSelected, onSelectionChange, applyRecord } = props.current;
       if (element.parentElement.closest('[contenteditable="true"]')) {
+        const selection = defaultView.getSelection();
+        if (!selection.anchorNode || !element.contains(selection.anchorNode)) {
+          if (isSelected && record.current.start !== void 0) {
+            applyRecord(record.current);
+          } else {
+            selection.collapse(element, 0);
+          }
+        }
         return;
       }
       if (!isSelected) {
-        // We know for certain that on focus, the old selection is invalid.
-        // It will be recalculated on the next mouseup, keyup, or touchend
-        // event.
-        const index = undefined;
+        const index = void 0;
         record.current = {
           ...record.current,
           start: index,
           end: index,
-          activeFormats: use_input_and_selection_EMPTY_ACTIVE_FORMATS
+          activeFormats: EMPTY_ACTIVE_FORMATS2
         };
-      } else {
-        applyRecord(record.current, {
-          domOnly: true
-        });
+        selectionSnapshot = void 0;
+      } else if (!isPointerDown) {
+        applyRecord(record.current);
       }
       onSelectionChange(record.current.start, record.current.end);
-      ownerDocument.addEventListener('selectionchange', handleSelectionChange);
+      window.queueMicrotask(handleSelectionChange);
     }
-    element.addEventListener('input', onInput);
-    element.addEventListener('compositionstart', onCompositionStart);
-    element.addEventListener('compositionend', onCompositionEnd);
-    element.addEventListener('focus', onFocus);
+    const unsubscribeInput = subscribeOwnedListener(
+      element,
+      "input",
+      onInput,
+      true
+    );
+    const unsubscribeCompositionStart = subscribeOwnedListener(
+      element,
+      "compositionstart",
+      onCompositionStart
+    );
+    const unsubscribeCompositionEnd = subscribeOwnedListener(
+      element,
+      "compositionend",
+      onCompositionEnd,
+      true
+    );
+    const unsubscribeFocus = subscribeDelegatedListener4(
+      element,
+      "focusin",
+      onFocus
+    );
+    const unsubscribePointerDown = subscribeDelegatedListener4(
+      element,
+      "pointerdown",
+      onPointerDown
+    );
+    const unsubscribePointerUp = subscribeDelegatedListener4(
+      defaultView,
+      "pointerup",
+      onPointerUp
+    );
+    const unsubscribePointerCancel = subscribeDelegatedListener4(
+      defaultView,
+      "pointercancel",
+      onPointerUp
+    );
+    const unsubscribeSelectionChange = subscribeOwnedListener(
+      element,
+      "selectionchange",
+      handleSelectionChange
+    );
+    const unsubscribeEnsureSelectionSync = [
+      "keydown",
+      "beforeinput",
+      "copy",
+      "cut",
+      "paste"
+    ].map(
+      (eventType) => subscribeOwnedListener(
+        element,
+        eventType,
+        handleSelectionChange,
+        true
+      )
+    );
     return () => {
-      element.removeEventListener('input', onInput);
-      element.removeEventListener('compositionstart', onCompositionStart);
-      element.removeEventListener('compositionend', onCompositionEnd);
-      element.removeEventListener('focus', onFocus);
+      unsubscribeInput();
+      unsubscribeCompositionStart();
+      unsubscribeCompositionEnd();
+      unsubscribeFocus();
+      unsubscribePointerDown();
+      unsubscribePointerUp();
+      unsubscribePointerCancel();
+      unsubscribeSelectionChange();
+      unsubscribeEnsureSelectionSync.forEach(
+        (unsubscribe) => unsubscribe()
+      );
     };
-  }, []);
-}
+  };
+  var input_and_selection_default = inputAndSelection;
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/component/use-selection-change-compat.js
-/**
- * WordPress dependencies
- */
-
-
-/**
- * Internal dependencies
- */
-
-
-/**
- * Sometimes some browsers are not firing a `selectionchange` event when
- * changing the selection by mouse or keyboard. This hook makes sure that, if we
- * detect no `selectionchange` or `input` event between the up and down events,
- * we fire a `selectionchange` event.
- *
- * @return {import('@wordpress/compose').RefEffect} A ref effect attaching the
- *                                                  listeners.
- */
-function useSelectionChangeCompat() {
-  return (0,external_wp_compose_namespaceObject.useRefEffect)(element => {
-    const {
-      ownerDocument
-    } = element;
-    const {
-      defaultView
-    } = ownerDocument;
+  // packages/rich-text/build-module/hook/event-listeners/selection-change-compat.mjs
+  var import_compose5 = __toESM(require_compose(), 1);
+  var { subscribeDelegatedListener: subscribeDelegatedListener5 } = unlock(import_compose5.privateApis);
+  var selectionChangeCompat = () => (element) => {
+    const { ownerDocument } = element;
+    const { defaultView } = ownerDocument;
     const selection = defaultView?.getSelection();
     let range;
     function getRange() {
       return selection.rangeCount ? selection.getRangeAt(0) : null;
     }
     function onDown(event) {
-      const type = event.type === 'keydown' ? 'keyup' : 'pointerup';
+      const type = event.type === "keydown" ? "keyup" : "pointerup";
       function onCancel() {
         ownerDocument.removeEventListener(type, onUp);
-        ownerDocument.removeEventListener('selectionchange', onCancel);
-        ownerDocument.removeEventListener('input', onCancel);
+        ownerDocument.removeEventListener("selectionchange", onCancel);
+        ownerDocument.removeEventListener("input", onCancel);
       }
       function onUp() {
         onCancel();
-        if (isRangeEqual(range, getRange())) return;
-        ownerDocument.dispatchEvent(new Event('selectionchange'));
+        if (isRangeEqual(range, getRange())) {
+          return;
+        }
+        ownerDocument.dispatchEvent(new Event("selectionchange"));
       }
       ownerDocument.addEventListener(type, onUp);
-      ownerDocument.addEventListener('selectionchange', onCancel);
-      ownerDocument.addEventListener('input', onCancel);
+      ownerDocument.addEventListener("selectionchange", onCancel);
+      ownerDocument.addEventListener("input", onCancel);
       range = getRange();
     }
-    element.addEventListener('pointerdown', onDown);
-    element.addEventListener('keydown', onDown);
+    const unsubscribePointerDown = subscribeDelegatedListener5(
+      element,
+      "pointerdown",
+      onDown
+    );
+    const unsubscribeKeyDown = subscribeDelegatedListener5(
+      element,
+      "keydown",
+      onDown
+    );
     return () => {
-      element.removeEventListener('pointerdown', onDown);
-      element.removeEventListener('keydown', onDown);
+      unsubscribePointerDown();
+      unsubscribeKeyDown();
     };
-  }, []);
-}
+  };
+  var selection_change_compat_default = selectionChangeCompat;
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/component/use-delete.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-/**
- * Internal dependencies
- */
-
-function useDelete(props) {
-  const propsRef = (0,external_wp_element_namespaceObject.useRef)(props);
-  propsRef.current = props;
-  return (0,external_wp_compose_namespaceObject.useRefEffect)(element => {
-    function onKeyDown(event) {
-      const {
-        keyCode
-      } = event;
-      const {
-        createRecord,
-        handleChange
-      } = propsRef.current;
-      if (event.defaultPrevented) {
-        return;
+  // packages/rich-text/build-module/hook/event-listeners/prevent-focus-capture.mjs
+  var import_compose6 = __toESM(require_compose(), 1);
+  var { subscribeDelegatedListener: subscribeDelegatedListener6 } = unlock(import_compose6.privateApis);
+  function preventFocusCapture() {
+    return (element) => {
+      const { ownerDocument } = element;
+      const { defaultView } = ownerDocument;
+      let value = null;
+      function onPointerDown(event) {
+        const target = event.target;
+        if (event.defaultPrevented) {
+          return;
+        }
+        if (target === element) {
+          return;
+        }
+        if (!target.contains(element)) {
+          return;
+        }
+        if (!target.closest("[data-block]")) {
+          return;
+        }
+        value = element.getAttribute("contenteditable");
+        defaultView.getSelection().removeAllRanges();
+        element.setAttribute("contenteditable", "false");
       }
-      if (keyCode !== external_wp_keycodes_namespaceObject.DELETE && keyCode !== external_wp_keycodes_namespaceObject.BACKSPACE) {
-        return;
+      function onPointerUp() {
+        if (value !== null) {
+          element.setAttribute("contenteditable", value);
+          value = null;
+          const selection = defaultView.getSelection();
+          if (selection.isCollapsed && element.contains(selection.anchorNode)) {
+            selection.removeAllRanges();
+          }
+        }
       }
-      const currentValue = createRecord();
-      const {
-        start,
-        end,
-        text
-      } = currentValue;
-
-      // Always handle full content deletion ourselves.
-      if (start === 0 && end !== 0 && end === text.length) {
-        handleChange(remove_remove(currentValue));
-        event.preventDefault();
-      }
-    }
-    element.addEventListener('keydown', onKeyDown);
-    return () => {
-      element.removeEventListener('keydown', onKeyDown);
-    };
-  }, []);
-}
-
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/component/index.js
-/**
- * WordPress dependencies
- */
-
-
-
-
-/**
- * Internal dependencies
- */
-
-
-
-
-
-
-
-
-
-
-
-function useRichText({
-  value = '',
-  selectionStart,
-  selectionEnd,
-  placeholder,
-  onSelectionChange,
-  preserveWhiteSpace,
-  onChange,
-  __unstableDisableFormats: disableFormats,
-  __unstableIsSelected: isSelected,
-  __unstableDependencies = [],
-  __unstableAfterParse,
-  __unstableBeforeSerialize,
-  __unstableAddInvisibleFormats
-}) {
-  const registry = (0,external_wp_data_namespaceObject.useRegistry)();
-  const [, forceRender] = (0,external_wp_element_namespaceObject.useReducer)(() => ({}));
-  const ref = (0,external_wp_element_namespaceObject.useRef)();
-  function createRecord() {
-    const {
-      ownerDocument: {
-        defaultView
-      }
-    } = ref.current;
-    const selection = defaultView.getSelection();
-    const range = selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
-    return create({
-      element: ref.current,
-      range,
-      __unstableIsEditableTree: true
-    });
-  }
-  function applyRecord(newRecord, {
-    domOnly
-  } = {}) {
-    apply({
-      value: newRecord,
-      current: ref.current,
-      prepareEditableTree: __unstableAddInvisibleFormats,
-      __unstableDomOnly: domOnly,
-      placeholder
-    });
-  }
-
-  // Internal values are updated synchronously, unlike props and state.
-  const _value = (0,external_wp_element_namespaceObject.useRef)(value);
-  const record = (0,external_wp_element_namespaceObject.useRef)();
-  function setRecordFromProps() {
-    _value.current = value;
-    record.current = value;
-    if (!(value instanceof RichTextData)) {
-      record.current = value ? RichTextData.fromHTMLString(value, {
-        preserveWhiteSpace
-      }) : RichTextData.empty();
-    }
-    // To do: make rich text internally work with RichTextData.
-    record.current = {
-      text: record.current.text,
-      formats: record.current.formats,
-      replacements: record.current.replacements
-    };
-    if (disableFormats) {
-      record.current.formats = Array(value.length);
-      record.current.replacements = Array(value.length);
-    }
-    if (__unstableAfterParse) {
-      record.current.formats = __unstableAfterParse(record.current);
-    }
-    record.current.start = selectionStart;
-    record.current.end = selectionEnd;
-  }
-  const hadSelectionUpdate = (0,external_wp_element_namespaceObject.useRef)(false);
-  if (!record.current) {
-    hadSelectionUpdate.current = isSelected;
-    setRecordFromProps();
-  } else if (selectionStart !== record.current.start || selectionEnd !== record.current.end) {
-    hadSelectionUpdate.current = isSelected;
-    record.current = {
-      ...record.current,
-      start: selectionStart,
-      end: selectionEnd,
-      activeFormats: undefined
-    };
-  }
-
-  /**
-   * Sync the value to global state. The node tree and selection will also be
-   * updated if differences are found.
-   *
-   * @param {Object} newRecord The record to sync and apply.
-   */
-  function handleChange(newRecord) {
-    record.current = newRecord;
-    applyRecord(newRecord);
-    if (disableFormats) {
-      _value.current = newRecord.text;
-    } else {
-      const newFormats = __unstableBeforeSerialize ? __unstableBeforeSerialize(newRecord) : newRecord.formats;
-      newRecord = {
-        ...newRecord,
-        formats: newFormats
+      const unsubscribePointerDown = subscribeDelegatedListener6(
+        defaultView,
+        "pointerdown",
+        onPointerDown
+      );
+      const unsubscribePointerUp = subscribeDelegatedListener6(
+        defaultView,
+        "pointerup",
+        onPointerUp
+      );
+      const unsubscribePointerCancel = subscribeDelegatedListener6(
+        defaultView,
+        "pointercancel",
+        onPointerUp
+      );
+      return () => {
+        unsubscribePointerDown();
+        unsubscribePointerUp();
+        unsubscribePointerCancel();
       };
-      if (typeof value === 'string') {
-        _value.current = toHTMLString({
-          value: newRecord,
-          preserveWhiteSpace
-        });
-      } else {
-        _value.current = new RichTextData(newRecord);
-      }
-    }
-    const {
-      start,
-      end,
-      formats,
-      text
-    } = record.current;
+    };
+  }
 
-    // Selection must be updated first, so it is recorded in history when
-    // the content change happens.
-    // We batch both calls to only attempt to rerender once.
-    registry.batch(() => {
-      onSelectionChange(start, end);
-      onChange(_value.current, {
-        __unstableFormats: formats,
-        __unstableText: text
-      });
+  // packages/rich-text/build-module/hook/event-listeners/index.mjs
+  var allEventListeners = [
+    input_and_selection_default,
+    copy_handler_default,
+    select_object_default,
+    format_boundaries_default,
+    delete_default,
+    selection_change_compat_default,
+    preventFocusCapture
+  ];
+  function useEventListeners(props) {
+    const propsRef = (0, import_element3.useRef)(props);
+    (0, import_element3.useInsertionEffect)(() => {
+      propsRef.current = props;
     });
-    forceRender();
+    const refEffects = (0, import_element3.useMemo)(
+      () => allEventListeners.map((refEffect) => refEffect(propsRef)),
+      [propsRef]
+    );
+    return (0, import_compose7.useRefEffect)(
+      (element) => {
+        const cleanups = refEffects.map((effect) => effect(element));
+        return () => {
+          cleanups.forEach((cleanup) => cleanup());
+        };
+      },
+      [refEffects]
+    );
   }
-  function applyFromProps() {
-    setRecordFromProps();
-    applyRecord(record.current);
-  }
-  const didMount = (0,external_wp_element_namespaceObject.useRef)(false);
 
-  // Value updates must happen synchonously to avoid overwriting newer values.
-  (0,external_wp_element_namespaceObject.useLayoutEffect)(() => {
-    if (didMount.current && value !== _value.current) {
-      applyFromProps();
+  // packages/rich-text/build-module/hook/use-format-types.mjs
+  var import_element4 = __toESM(require_element(), 1);
+  var import_data8 = __toESM(require_data(), 1);
+  function formatTypesSelector(select5) {
+    return select5(store).getFormatTypes();
+  }
+  var interactiveContentTags = /* @__PURE__ */ new Set([
+    "a",
+    "audio",
+    "button",
+    "details",
+    "embed",
+    "iframe",
+    "input",
+    "label",
+    "select",
+    "textarea",
+    "video"
+  ]);
+  function prefixSelectKeys(selected, prefix) {
+    if (typeof selected !== "object" || selected === null) {
+      return { [prefix]: selected };
+    }
+    return Object.fromEntries(
+      Object.entries(selected).map(([key, value]) => [
+        `${prefix}.${key}`,
+        value
+      ])
+    );
+  }
+  function getPrefixedSelectKeys(selected, prefix) {
+    if (selected[prefix]) {
+      return selected[prefix];
+    }
+    return Object.keys(selected).filter((key) => key.startsWith(prefix + ".")).reduce((accumulator, key) => {
+      accumulator[key.slice(prefix.length + 1)] = selected[key];
+      return accumulator;
+    }, {});
+  }
+  function useFormatTypes({
+    allowedFormats,
+    withoutInteractiveFormatting,
+    __unstableFormatTypeHandlerContext
+  }) {
+    const allFormatTypes = (0, import_data8.useSelect)(formatTypesSelector, []);
+    const formatTypes2 = (0, import_element4.useMemo)(() => {
+      return allFormatTypes.filter(({ name, interactive, tagName }) => {
+        if (allowedFormats && !allowedFormats.includes(name)) {
+          return false;
+        }
+        if (withoutInteractiveFormatting && (interactive || interactiveContentTags.has(tagName))) {
+          return false;
+        }
+        return true;
+      });
+    }, [allFormatTypes, allowedFormats, withoutInteractiveFormatting]);
+    const keyedSelected = (0, import_data8.useSelect)(
+      (select5) => formatTypes2.reduce(
+        (accumulator, type) => {
+          if (!type.__experimentalGetPropsForEditableTreePreparation || !__unstableFormatTypeHandlerContext) {
+            return accumulator;
+          }
+          return {
+            ...accumulator,
+            ...prefixSelectKeys(
+              type.__experimentalGetPropsForEditableTreePreparation(
+                select5,
+                __unstableFormatTypeHandlerContext
+              ),
+              type.name
+            )
+          };
+        },
+        {}
+      ),
+      [formatTypes2, __unstableFormatTypeHandlerContext]
+    );
+    const dispatch3 = (0, import_data8.useDispatch)();
+    const prepareHandlers = [];
+    const valueHandlers = [];
+    const changeHandlers = [];
+    const dependencies = [];
+    for (const key in keyedSelected) {
+      dependencies.push(keyedSelected[key]);
+    }
+    formatTypes2.forEach((type) => {
+      if (type.__experimentalCreatePrepareEditableTree && __unstableFormatTypeHandlerContext) {
+        const handler = type.__experimentalCreatePrepareEditableTree(
+          getPrefixedSelectKeys(keyedSelected, type.name),
+          __unstableFormatTypeHandlerContext
+        );
+        if (type.__experimentalCreateOnChangeEditableValue) {
+          valueHandlers.push(handler);
+        } else {
+          prepareHandlers.push(handler);
+        }
+      }
+      if (type.__experimentalCreateOnChangeEditableValue && __unstableFormatTypeHandlerContext) {
+        let dispatchers = {};
+        if (type.__experimentalGetPropsForEditableTreeChangeHandler) {
+          dispatchers = type.__experimentalGetPropsForEditableTreeChangeHandler(
+            dispatch3,
+            __unstableFormatTypeHandlerContext
+          );
+        }
+        const selected = getPrefixedSelectKeys(keyedSelected, type.name);
+        changeHandlers.push(
+          type.__experimentalCreateOnChangeEditableValue(
+            {
+              ...typeof selected === "object" ? selected : {},
+              ...dispatchers
+            },
+            __unstableFormatTypeHandlerContext
+          )
+        );
+      }
+    });
+    return {
+      formatTypes: formatTypes2,
+      prepareHandlers,
+      valueHandlers,
+      changeHandlers,
+      dependencies
+    };
+  }
+
+  // packages/rich-text/build-module/hook/index.mjs
+  var getDomPositionKey = /* @__PURE__ */ Symbol("getDomPosition");
+  function hasFocus(element) {
+    const { activeElement } = element.ownerDocument;
+    return activeElement === element || activeElement?.contentEditable === "true" && activeElement.contains(element);
+  }
+  function useRichTextBase({
+    value = "",
+    selectionStart,
+    selectionEnd,
+    placeholder,
+    onSelectionChange,
+    preserveWhiteSpace,
+    onChange,
+    __unstableDisableFormats: disableFormats,
+    __unstableIsSelected: isSelected,
+    __unstableDependencies = [],
+    __unstableAfterParse,
+    __unstableBeforeSerialize,
+    __unstableAddInvisibleFormats
+  }) {
+    const registry = (0, import_data9.useRegistry)();
+    const [, forceRender] = (0, import_element5.useReducer)(() => ({}), void 0);
+    const ref = (0, import_element5.useRef)(void 0);
+    function createRecord() {
+      const {
+        ownerDocument: { defaultView }
+      } = ref.current;
+      const selection = defaultView.getSelection();
+      const range = selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+      return create({
+        element: ref.current,
+        range,
+        __unstableIsEditableTree: true
+      });
+    }
+    function applyRecord(newRecord, { domOnly } = {}) {
+      apply({
+        value: newRecord,
+        current: ref.current,
+        prepareEditableTree: __unstableAddInvisibleFormats,
+        __unstableDomOnly: domOnly,
+        placeholder
+      });
+    }
+    const _valueRef = (0, import_element5.useRef)(value);
+    const recordRef = (0, import_element5.useRef)(void 0);
+    function setRecordFromProps() {
+      const activeFormats = recordRef.current?.activeFormats;
+      _valueRef.current = value;
+      let parsed = value;
+      if (!(parsed instanceof RichTextData)) {
+        parsed = parsed ? RichTextData.fromHTMLString(parsed) : RichTextData.empty();
+      }
+      recordRef.current = {
+        text: parsed.text,
+        formats: parsed.formats,
+        replacements: parsed.replacements,
+        activeFormats
+      };
+      if (disableFormats) {
+        recordRef.current.formats = Array(value.length);
+        recordRef.current.replacements = Array(value.length);
+      }
+      if (__unstableAfterParse) {
+        recordRef.current.formats = __unstableAfterParse(
+          recordRef.current
+        );
+      }
+      recordRef.current.start = selectionStart;
+      recordRef.current.end = selectionEnd;
+    }
+    if (!recordRef.current) {
+      setRecordFromProps();
+    } else if (selectionStart !== recordRef.current.start || selectionEnd !== recordRef.current.end) {
+      recordRef.current = {
+        ...recordRef.current,
+        start: selectionStart,
+        end: selectionEnd,
+        activeFormats: void 0
+      };
+    }
+    const sentSelectionRef = (0, import_element5.useRef)([]);
+    function sendSelection(start, end) {
+      sentSelectionRef.current = [start, end];
+      onSelectionChange(start, end);
+    }
+    function handleChange(newRecord) {
+      recordRef.current = newRecord;
+      applyRecord(newRecord);
+      if (disableFormats) {
+        _valueRef.current = newRecord.text;
+      } else {
+        const newFormats = __unstableBeforeSerialize ? __unstableBeforeSerialize(newRecord) : newRecord.formats;
+        newRecord = { ...newRecord, formats: newFormats };
+        if (typeof value === "string") {
+          _valueRef.current = toHTMLString({
+            value: newRecord,
+            preserveWhiteSpace
+          });
+        } else {
+          _valueRef.current = new RichTextData(newRecord);
+        }
+      }
+      const { start, end, formats, text } = recordRef.current;
+      registry.batch(() => {
+        sendSelection(start, end);
+        onChange(_valueRef.current, {
+          __unstableFormats: formats,
+          __unstableText: text
+        });
+      });
       forceRender();
     }
-  }, [value]);
+    (0, import_element5.useLayoutEffect)(() => {
+      if (value === _valueRef.current) {
+        return;
+      }
+      setRecordFromProps();
+      applyRecord(recordRef.current, {
+        domOnly: !hasFocus(ref.current)
+      });
+      forceRender();
+    }, [value]);
+    (0, import_element5.useLayoutEffect)(() => {
+      const [sentStart, sentEnd] = sentSelectionRef.current;
+      sentSelectionRef.current = [];
+      if (isSelected && (selectionStart !== sentStart || selectionEnd !== sentEnd) && hasFocus(ref.current)) {
+        applyRecord(recordRef.current);
+      } else if (recordRef.current.start === void 0 && ref.current.querySelector("[data-rich-text-format-boundary]")) {
+        applyRecord(recordRef.current);
+      }
+    }, [selectionStart, selectionEnd, isSelected]);
+    const mergedRefs = (0, import_compose8.useMergeRefs)([
+      ref,
+      useDefaultStyle(),
+      useBoundaryStyle({
+        record: recordRef
+      }),
+      useEventListeners({
+        record: recordRef,
+        handleChange,
+        applyRecord,
+        createRecord,
+        isSelected,
+        onSelectionChange: sendSelection,
+        forceRender
+      }),
+      (0, import_compose8.useRefEffect)(
+        (element) => {
+          setRecordFromProps();
+          applyRecord(recordRef.current, {
+            domOnly: !hasFocus(element)
+          });
+        },
+        [placeholder, ...__unstableDependencies]
+      )
+    ]);
+    return {
+      value: recordRef.current,
+      // A function to get the most recent value so event handlers in
+      // useRichText implementations have access to it. For example when
+      // listening to input events, we internally update the state, but this
+      // state is not yet available to the input event handler because React
+      // may re-render asynchronously.
+      getValue: () => recordRef.current,
+      onChange: handleChange,
+      ref: mergedRefs,
+      // The DOM position of an offset in the value, for a selection set
+      // from outside the element.
+      [getDomPositionKey]: (0, import_element5.useCallback)(
+        (offset) => getDomPosition({
+          value: recordRef.current,
+          offset: Math.min(offset, recordRef.current.text.length),
+          element: ref.current,
+          prepareEditableTree: __unstableAddInvisibleFormats,
+          placeholder
+        }),
+        [__unstableAddInvisibleFormats, placeholder]
+      )
+    };
+  }
+  function useRichText({
+    allowedFormats,
+    withoutInteractiveFormatting,
+    onChange,
+    __unstableDependencies = [],
+    __unstableFormatTypeHandlerContext,
+    ...props
+  }) {
+    const {
+      formatTypes: formatTypes2,
+      prepareHandlers,
+      valueHandlers,
+      changeHandlers,
+      dependencies
+    } = useFormatTypes({
+      allowedFormats,
+      withoutInteractiveFormatting,
+      __unstableFormatTypeHandlerContext
+    });
+    function addEditorOnlyFormats(record) {
+      return valueHandlers.reduce(
+        (accumulator, fn) => fn(accumulator, record.text),
+        record.formats
+      );
+    }
+    function removeEditorOnlyFormats(record) {
+      formatTypes2.forEach((formatType) => {
+        if (formatType.__experimentalCreatePrepareEditableTree) {
+          record = removeFormat(
+            record,
+            formatType.name,
+            0,
+            record.text.length
+          );
+        }
+      });
+      return record.formats;
+    }
+    function addInvisibleFormats(record) {
+      return prepareHandlers.reduce(
+        (accumulator, fn) => fn(accumulator, record.text),
+        record.formats
+      );
+    }
+    const result = useRichTextBase({
+      ...props,
+      onChange(value, { __unstableFormats, __unstableText }) {
+        onChange(value, {
+          __unstableFormats,
+          __unstableText
+        });
+        Object.values(changeHandlers).forEach((changeHandler) => {
+          changeHandler(__unstableFormats, __unstableText);
+        });
+      },
+      __unstableDependencies: [...dependencies, ...__unstableDependencies],
+      __unstableAfterParse: addEditorOnlyFormats,
+      __unstableBeforeSerialize: removeEditorOnlyFormats,
+      __unstableAddInvisibleFormats: addInvisibleFormats
+    });
+    return { ...result, formatTypes: formatTypes2 };
+  }
+  function useDeprecatedRichText(props) {
+    (0, import_deprecated.default)("`__unstableUseRichText` hook", {
+      since: "7.0"
+    });
+    return useRichTextBase(props);
+  }
 
-  // Value updates must happen synchonously to avoid overwriting newer values.
-  (0,external_wp_element_namespaceObject.useLayoutEffect)(() => {
-    if (!hadSelectionUpdate.current) {
+  // packages/rich-text/build-module/contexts.mjs
+  var import_element6 = __toESM(require_element(), 1);
+  var KeyboardShortcutContext = (0, import_element6.createContext)(/* @__PURE__ */ new Set());
+  KeyboardShortcutContext.displayName = "KeyboardShortcutContext";
+  var InputEventContext = (0, import_element6.createContext)(/* @__PURE__ */ new Set());
+  InputEventContext.displayName = "InputEventContext";
+
+  // packages/rich-text/build-module/keyboard-shortcut.mjs
+  var import_keycodes3 = __toESM(require_keycodes(), 1);
+  var import_element7 = __toESM(require_element(), 1);
+  var import_compose9 = __toESM(require_compose(), 1);
+  function RichTextShortcut({
+    character,
+    type,
+    onUse
+  }) {
+    const keyboardShortcuts = (0, import_element7.useContext)(KeyboardShortcutContext);
+    const stableOnUse = (0, import_compose9.useEvent)(onUse);
+    (0, import_element7.useEffect)(() => {
+      function callback(event) {
+        if (import_keycodes3.isKeyboardEvent[type](event, character)) {
+          stableOnUse();
+          event.preventDefault();
+        }
+      }
+      keyboardShortcuts.add(callback);
+      return () => {
+        keyboardShortcuts.delete(callback);
+      };
+    }, [character, type, keyboardShortcuts, stableOnUse]);
+    return null;
+  }
+
+  // packages/rich-text/build-module/input-event.mjs
+  var import_element8 = __toESM(require_element(), 1);
+  var import_compose10 = __toESM(require_compose(), 1);
+  function RichTextInputEvent({
+    inputType,
+    onInput
+  }) {
+    const callbacks = (0, import_element8.useContext)(InputEventContext);
+    const stableOnInput = (0, import_compose10.useEvent)(onInput);
+    (0, import_element8.useEffect)(() => {
+      function callback(event) {
+        if (event.inputType === inputType) {
+          stableOnInput();
+          event.preventDefault();
+        }
+      }
+      callbacks.add(callback);
+      return () => {
+        callbacks.delete(callback);
+      };
+    }, [inputType, callbacks, stableOnInput]);
+    return null;
+  }
+
+  // packages/rich-text/build-module/event-listeners.mjs
+  var shortcutsListener = (keyboardShortcuts) => (element) => {
+    function onKeyDown(event) {
+      for (const keyboardShortcut of keyboardShortcuts) {
+        keyboardShortcut(event);
+      }
+    }
+    element.addEventListener("keydown", onKeyDown);
+    return () => {
+      element.removeEventListener("keydown", onKeyDown);
+    };
+  };
+  var inputEventsListener = (inputEvents) => (element) => {
+    function onInput(event) {
+      for (const inputEventHandler of inputEvents) {
+        inputEventHandler(event);
+      }
+    }
+    element.addEventListener("input", onInput);
+    return () => {
+      element.removeEventListener("input", onInput);
+    };
+  };
+
+  // packages/rich-text/build-module/private-apis.mjs
+  var privateApis = {};
+  lock(privateApis, {
+    useRichText,
+    getDomPositionKey,
+    useFormatTypes,
+    KeyboardShortcutContext,
+    InputEventContext,
+    RichTextShortcut,
+    RichTextInputEvent,
+    shortcutsListener,
+    inputEventsListener,
+    ownsSelection,
+    subscribeOwnedListener
+  });
+
+  // packages/rich-text/build-module/hook/use-anchor-ref.mjs
+  var import_element9 = __toESM(require_element(), 1);
+  var import_deprecated2 = __toESM(require_deprecated(), 1);
+  function useAnchorRef({
+    ref,
+    value,
+    settings = {}
+  }) {
+    (0, import_deprecated2.default)("`useAnchorRef` hook", {
+      since: "6.1",
+      alternative: "`useAnchor` hook"
+    });
+    const { tagName, className, name } = settings;
+    const activeFormat = name ? getActiveFormat(value, name) : void 0;
+    return (0, import_element9.useMemo)(() => {
+      if (!ref.current) {
+        return;
+      }
+      const {
+        ownerDocument: { defaultView }
+      } = ref.current;
+      const selection = defaultView.getSelection();
+      if (!selection.rangeCount) {
+        return;
+      }
+      const range = selection.getRangeAt(0);
+      if (!activeFormat) {
+        return range;
+      }
+      let element = range.startContainer;
+      element = element.nextElementSibling || element;
+      while (element.nodeType !== element.ELEMENT_NODE) {
+        element = element.parentNode;
+      }
+      return element.closest(
+        tagName + (className ? "." + className : "")
+      );
+    }, [activeFormat, value.start, value.end, tagName, className]);
+  }
+
+  // packages/rich-text/build-module/hook/use-anchor.mjs
+  var import_compose11 = __toESM(require_compose(), 1);
+  var import_element10 = __toESM(require_element(), 1);
+  var import_dom = __toESM(require_dom(), 1);
+  function getFormatElement(range, editableContentElement, tagName, className) {
+    let element = range.startContainer;
+    if (element.nodeType === element.TEXT_NODE && element instanceof window.Text && range.startOffset === element.length && element.nextSibling) {
+      element = element.nextSibling;
+      while (element.firstChild) {
+        element = element.firstChild;
+      }
+    }
+    if (element.nodeType !== element.ELEMENT_NODE) {
+      if (!element.parentElement) {
+        return;
+      }
+      element = element.parentElement;
+    }
+    if (element === editableContentElement) {
       return;
     }
-    if (ref.current.ownerDocument.activeElement !== ref.current) {
-      ref.current.focus();
+    if (!editableContentElement.contains(element)) {
+      return;
     }
-    applyRecord(record.current);
-    hadSelectionUpdate.current = false;
-  }, [hadSelectionUpdate.current]);
-  const mergedRefs = (0,external_wp_compose_namespaceObject.useMergeRefs)([ref, useDefaultStyle(), useBoundaryStyle({
-    record
-  }), useCopyHandler({
-    record
-  }), useSelectObject(), useFormatBoundaries({
-    record,
-    applyRecord
-  }), useDelete({
-    createRecord,
-    handleChange
-  }), useInputAndSelection({
-    record,
-    applyRecord,
-    createRecord,
-    handleChange,
-    isSelected,
-    onSelectionChange
-  }), useSelectionChangeCompat(), (0,external_wp_compose_namespaceObject.useRefEffect)(() => {
-    applyFromProps();
-    didMount.current = true;
-  }, [placeholder, ...__unstableDependencies])]);
-  return {
-    value: record.current,
-    // A function to get the most recent value so event handlers in
-    // useRichText implementations have access to it. For example when
-    // listening to input events, we internally update the state, but this
-    // state is not yet available to the input event handler because React
-    // may re-render asynchronously.
-    getValue: () => record.current,
-    onChange: handleChange,
-    ref: mergedRefs
+    const selector = tagName + (className ? "." + className : "");
+    if (!selector) {
+      return;
+    }
+    if (!(element instanceof window.HTMLElement)) {
+      return;
+    }
+    let closestElement = element;
+    while (closestElement && closestElement !== editableContentElement) {
+      if (closestElement.matches(selector)) {
+        return closestElement;
+      }
+      closestElement = closestElement.parentElement;
+    }
+    return void 0;
+  }
+  function createVirtualAnchorElement(range, editableContentElement) {
+    return {
+      contextElement: editableContentElement,
+      getBoundingClientRect() {
+        if (editableContentElement.contains(range.startContainer)) {
+          return (0, import_dom.getRectangleFromRange)(range) ?? range.getBoundingClientRect();
+        }
+        return editableContentElement.getBoundingClientRect();
+      }
+    };
+  }
+  function getAnchor(editableContentElement, tagName, className) {
+    if (!editableContentElement) {
+      return;
+    }
+    const { ownerDocument } = editableContentElement;
+    const { defaultView } = ownerDocument;
+    const selection = defaultView?.getSelection();
+    if (!selection) {
+      return;
+    }
+    if (!selection.rangeCount) {
+      return;
+    }
+    const range = selection.getRangeAt(0);
+    if (!range || !range.startContainer) {
+      return;
+    }
+    if (!tagName && !className) {
+      return createVirtualAnchorElement(range, editableContentElement);
+    }
+    return getFormatElement(range, editableContentElement, tagName, className) ?? createVirtualAnchorElement(range, editableContentElement);
+  }
+  var DEFAULT_SETTINGS = {
+    tagName: "",
+    className: ""
   };
-}
-function __experimentalRichText() {}
+  function useAnchor({
+    editableContentElement,
+    settings
+  }) {
+    const { tagName, className } = settings ?? DEFAULT_SETTINGS;
+    const isActive = !!(settings && "isActive" in settings && settings.isActive);
+    const [anchor, setAnchor] = (0, import_element10.useState)(
+      () => getAnchor(editableContentElement, tagName, className ?? "")
+    );
+    const wasActive = (0, import_compose11.usePrevious)(isActive);
+    (0, import_element10.useLayoutEffect)(() => {
+      if (!editableContentElement) {
+        return;
+      }
+      function callback() {
+        setAnchor(
+          getAnchor(editableContentElement, tagName, className ?? "")
+        );
+      }
+      function attach() {
+        ownerDocument.addEventListener("selectionchange", callback);
+      }
+      function detach() {
+        ownerDocument.removeEventListener("selectionchange", callback);
+      }
+      const { ownerDocument } = editableContentElement;
+      if (ownsSelection(editableContentElement) || // When a link is created, we need to attach the popover to the newly created anchor.
+      !wasActive && isActive || // Sometimes we're _removing_ an active anchor, such as the inline color popover.
+      // When we add the color, it switches from a virtual anchor to a `<mark>` element.
+      // When we _remove_ the color, it switches from a `<mark>` element to a virtual anchor.
+      wasActive && !isActive) {
+        setAnchor(
+          getAnchor(editableContentElement, tagName, className ?? "")
+        );
+        attach();
+      }
+      editableContentElement.addEventListener("focusin", attach);
+      editableContentElement.addEventListener("focusout", detach);
+      return () => {
+        detach();
+        editableContentElement.removeEventListener("focusin", attach);
+        editableContentElement.removeEventListener("focusout", detach);
+      };
+    }, [editableContentElement, tagName, className, isActive, wasActive]);
+    return anchor;
+  }
 
-;// CONCATENATED MODULE: ./node_modules/@wordpress/rich-text/build-module/index.js
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/**
- * An object which represents a formatted string. See main `@wordpress/rich-text`
- * documentation for more information.
- */
-
-(window.wp = window.wp || {}).richText = __webpack_exports__;
-/******/ })()
-;
+  // packages/rich-text/build-module/index.mjs
+  function __experimentalRichText() {
+  }
+  return __toCommonJS(index_exports);
+})();
+(window.wp ||= {}).richText = wp.richText;
+})();
