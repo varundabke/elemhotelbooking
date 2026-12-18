@@ -103,11 +103,13 @@
   outline-offset: 2px;
 }
 
+.hh-scope a.hh-btn--primary,
 .hh-btn--primary {
   background: var(--hh-accent);
   color: #FFFFFF;
 }
 
+.hh-scope a.hh-btn--primary:hover,
 .hh-btn--primary:hover {
   background: var(--hh-accent-dark);
   color: #FFFFFF;
@@ -115,12 +117,14 @@
   box-shadow: 0 8px 20px rgba(31, 78, 70, 0.22);
 }
 
+.hh-scope a.hh-btn--outline,
 .hh-btn--outline {
   background: transparent;
   color: var(--hh-accent);
   border-color: var(--hh-accent);
 }
 
+.hh-scope a.hh-btn--outline:hover,
 .hh-btn--outline:hover {
   background: var(--hh-accent);
   color: #FFFFFF;
@@ -619,7 +623,7 @@
   padding: 8px 0;
 }
 
-.hh-utility-bar a {
+.hh-scope .hh-utility-bar a {
   color: var(--hh-gold-soft);
   font-weight: 600;
 }
@@ -964,11 +968,11 @@
   font-size: 13.5px;
 }
 
-.hh-footer__links a {
+.hh-scope .hh-footer__links a {
   color: var(--hh-gold-soft);
 }
 
-.hh-footer__links a:hover {
+.hh-scope .hh-footer__links a:hover {
   color: #FFFFFF;
 }
 
