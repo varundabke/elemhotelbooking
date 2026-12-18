@@ -1,0 +1,2334 @@
+{
+  "title": "Harbour House Manor — Boutique Direct Booking Home",
+  "type": "page",
+  "version": "0.4",
+  "page_settings": {
+    "template": "elementor_canvas",
+    "hide_title": "yes",
+    "background_background": "classic",
+    "background_color": "#FAF8F4"
+  },
+  "content": [
+    {
+      "id": "ea6c900",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 1180,
+          "sizes": []
+        },
+        "background_background": "classic",
+        "background_color": "#153832",
+        "flex_direction": "row",
+        "flex_justify_content": "space-between",
+        "flex_align_items": "center",
+        "flex_wrap": "wrap",
+        "padding": {
+          "unit": "px",
+          "top": "8",
+          "right": "24",
+          "bottom": "8",
+          "left": "24",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "72483e1",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "settings": {
+            "editor": "<p style='margin:0;'>Cotswolds Manor &amp; London Townhouse · Direct Concierge</p>",
+            "align": "left",
+            "text_color": "#E8F0EC",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 12,
+              "sizes": []
+            },
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.65,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "a35e80a",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "settings": {
+            "editor": "<p style='margin:0;'>Daily 08:00–20:00 GMT · <a href='tel:+441451820412' style='color:#F3ECDF;font-weight:600;'>+44 (0)1451 820 412</a></p>",
+            "align": "right",
+            "text_color": "#E8F0EC",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 12,
+              "sizes": []
+            },
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.65,
+              "sizes": []
+            }
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "f45d1b3",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 1180,
+          "sizes": []
+        },
+        "background_background": "classic",
+        "background_color": "#FAF8F4",
+        "border_border": "solid",
+        "border_width": {
+          "unit": "px",
+          "top": "0",
+          "right": "0",
+          "bottom": "1",
+          "left": "0",
+          "isLinked": false
+        },
+        "border_color": "#E2DCD2",
+        "flex_direction": "row",
+        "flex_justify_content": "space-between",
+        "flex_align_items": "center",
+        "flex_wrap": "wrap",
+        "padding": {
+          "unit": "px",
+          "top": "14",
+          "right": "24",
+          "bottom": "14",
+          "left": "24",
+          "isLinked": false
+        },
+        "css_classes": "hh-sticky-header"
+      },
+      "elements": [
+        {
+          "id": "d2fef2a",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "width": {
+              "unit": "%",
+              "size": 30,
+              "sizes": []
+            },
+            "flex_gap": {
+              "unit": "px",
+              "size": 2,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "0b400f1",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Harbour House Manor",
+                "header_size": "div",
+                "align": "left",
+                "title_color": "#1A2421",
+                "typography_typography": "custom",
+                "typography_font_family": "Cormorant Garamond",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 26,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.15,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "b64d52e",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Cotswolds · Belgravia",
+                "header_size": "p",
+                "align": "left",
+                "title_color": "#B08D57",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 12,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_text_transform": "uppercase",
+                "typography_letter_spacing": {
+                  "unit": "px",
+                  "size": 1.6,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "4ac9e24",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "settings": {
+            "editor": "<p style='margin:0;display:flex;gap:20px;flex-wrap:wrap;justify-content:center;'><a href='#hh-suites' style='color:#1A2421;text-decoration:none;font-weight:500;'>Suites &amp; Rates</a><a href='#hh-owner' style='color:#1A2421;text-decoration:none;font-weight:500;'>Our Story</a><a href='#hh-reviews' style='color:#1A2421;text-decoration:none;font-weight:500;'>Guest Reviews</a><a href='#hh-faq' style='color:#1A2421;text-decoration:none;font-weight:500;'>FAQs</a><a href='#hh-locations' style='color:#1A2421;text-decoration:none;font-weight:500;'>Locations</a></p>",
+            "align": "center",
+            "text_color": "#1A2421",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 14,
+              "sizes": []
+            },
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.65,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "7b9bce9",
+          "elType": "widget",
+          "widgetType": "button",
+          "settings": {
+            "text": "Book a Room",
+            "link": {
+              "url": "#hh-booking-form",
+              "is_external": false,
+              "nofollow": false
+            },
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 14,
+              "sizes": []
+            },
+            "typography_font_weight": "600",
+            "background_color": "#1F4E46",
+            "button_text_color": "#FFFFFF",
+            "hover_color": "#FFFFFF",
+            "button_background_hover_color": "#153832",
+            "border_border": "solid",
+            "border_width": {
+              "unit": "px",
+              "top": "1.5",
+              "right": "1.5",
+              "bottom": "1.5",
+              "left": "1.5",
+              "isLinked": true
+            },
+            "border_color": "#1F4E46",
+            "border_radius": {
+              "unit": "px",
+              "top": "999",
+              "right": "999",
+              "bottom": "999",
+              "left": "999",
+              "isLinked": true
+            },
+            "text_padding": {
+              "unit": "px",
+              "top": "13",
+              "right": "24",
+              "bottom": "13",
+              "left": "24",
+              "isLinked": false
+            }
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "80bbca9",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 1180,
+          "sizes": []
+        },
+        "background_background": "classic",
+        "background_color": "#FAF8F4",
+        "flex_direction": "row",
+        "flex_align_items": "center",
+        "flex_gap": {
+          "unit": "px",
+          "size": 44,
+          "sizes": []
+        },
+        "padding": {
+          "unit": "px",
+          "top": "64",
+          "right": "24",
+          "bottom": "56",
+          "left": "24",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "6de4690",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "width": {
+              "unit": "%",
+              "size": 54,
+              "sizes": []
+            },
+            "flex_gap": {
+              "unit": "px",
+              "size": 16,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "baed97d",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Boutique British Hospitality · Since 2016",
+                "header_size": "p",
+                "align": "left",
+                "title_color": "#B08D57",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 12,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_text_transform": "uppercase",
+                "typography_letter_spacing": {
+                  "unit": "px",
+                  "size": 1.6,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "178f2dc",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Quiet Luxury Across the Cotswolds & London",
+                "header_size": "h1",
+                "align": "left",
+                "title_color": "#1A2421",
+                "typography_typography": "custom",
+                "typography_font_family": "Cormorant Garamond",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 54,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.15,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "cd48292",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Six individually restored suites across two heritage residences. Book directly with our house team for guaranteed best rates, artisan breakfast each morning, and unhurried personal service.</p>",
+                "align": "left",
+                "text_color": "#52605B",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 17,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.65,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "2283473",
+              "elType": "container",
+              "isInner": true,
+              "settings": {
+                "content_width": "full",
+                "flex_direction": "row",
+                "flex_wrap": "wrap",
+                "flex_gap": {
+                  "unit": "px",
+                  "size": 12,
+                  "sizes": []
+                }
+              },
+              "elements": [
+                {
+                  "id": "67e117e",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "Explore Suites & Rates",
+                    "link": {
+                      "url": "#hh-suites",
+                      "is_external": false,
+                      "nofollow": false
+                    },
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 14,
+                      "sizes": []
+                    },
+                    "typography_font_weight": "600",
+                    "background_color": "#1F4E46",
+                    "button_text_color": "#FFFFFF",
+                    "hover_color": "#FFFFFF",
+                    "button_background_hover_color": "#153832",
+                    "border_border": "solid",
+                    "border_width": {
+                      "unit": "px",
+                      "top": "1.5",
+                      "right": "1.5",
+                      "bottom": "1.5",
+                      "left": "1.5",
+                      "isLinked": true
+                    },
+                    "border_color": "#1F4E46",
+                    "border_radius": {
+                      "unit": "px",
+                      "top": "999",
+                      "right": "999",
+                      "bottom": "999",
+                      "left": "999",
+                      "isLinked": true
+                    },
+                    "text_padding": {
+                      "unit": "px",
+                      "top": "13",
+                      "right": "24",
+                      "bottom": "13",
+                      "left": "24",
+                      "isLinked": false
+                    }
+                  },
+                  "elements": []
+                },
+                {
+                  "id": "3291b71",
+                  "elType": "widget",
+                  "widgetType": "button",
+                  "settings": {
+                    "text": "Meet the Owner",
+                    "link": {
+                      "url": "#hh-owner",
+                      "is_external": false,
+                      "nofollow": false
+                    },
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 14,
+                      "sizes": []
+                    },
+                    "typography_font_weight": "600",
+                    "background_color": "rgba(0,0,0,0)",
+                    "button_text_color": "#1F4E46",
+                    "hover_color": "#FFFFFF",
+                    "button_background_hover_color": "#1F4E46",
+                    "border_border": "solid",
+                    "border_width": {
+                      "unit": "px",
+                      "top": "1.5",
+                      "right": "1.5",
+                      "bottom": "1.5",
+                      "left": "1.5",
+                      "isLinked": true
+                    },
+                    "border_color": "#1F4E46",
+                    "border_radius": {
+                      "unit": "px",
+                      "top": "999",
+                      "right": "999",
+                      "bottom": "999",
+                      "left": "999",
+                      "isLinked": true
+                    },
+                    "text_padding": {
+                      "unit": "px",
+                      "top": "13",
+                      "right": "24",
+                      "bottom": "13",
+                      "left": "24",
+                      "isLinked": false
+                    }
+                  },
+                  "elements": []
+                }
+              ]
+            },
+            {
+              "id": "981c0ce",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style='margin:0;'>✓ Free cancellation up to 48 hours before arrival<br>✓ Complimentary breakfast &amp; priority suite upgrades<br>✓ Personal confirmation within 2 hours</p>",
+                "align": "left",
+                "text_color": "#52605B",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.65,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "302d886",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "width": {
+              "unit": "%",
+              "size": 46,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "4bfae4e",
+              "elType": "widget",
+              "widgetType": "shortcode",
+              "settings": {
+                "shortcode": "[hh_quick_calculator]"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "18dd7c6",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 1180,
+          "sizes": []
+        },
+        "background_background": "classic",
+        "background_color": "#FAF8F4",
+        "flex_direction": "row",
+        "flex_gap": {
+          "unit": "px",
+          "size": 16,
+          "sizes": []
+        },
+        "padding": {
+          "unit": "px",
+          "top": "0",
+          "right": "24",
+          "bottom": "56",
+          "left": "24",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "0126d6d",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "background_background": "classic",
+            "background_color": "#FFFFFF",
+            "border_border": "solid",
+            "border_width": {
+              "unit": "px",
+              "top": "1",
+              "right": "1",
+              "bottom": "1",
+              "left": "1",
+              "isLinked": true
+            },
+            "border_color": "#E2DCD2",
+            "border_radius": {
+              "unit": "px",
+              "top": "16",
+              "right": "16",
+              "bottom": "16",
+              "left": "16",
+              "isLinked": true
+            },
+            "padding": {
+              "unit": "px",
+              "top": "20",
+              "right": "20",
+              "bottom": "20",
+              "left": "20",
+              "isLinked": true
+            },
+            "flex_gap": {
+              "unit": "px",
+              "size": 10,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "6519b82",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Since 2016",
+                "header_size": "div",
+                "align": "center",
+                "title_color": "#1F4E46",
+                "typography_typography": "custom",
+                "typography_font_family": "Cormorant Garamond",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 28,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.15,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "6c6341a",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style='margin:0;'>Independently owned & hosted</p>",
+                "align": "center",
+                "text_color": "#52605B",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 13,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.65,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "723823e",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "background_background": "classic",
+            "background_color": "#FFFFFF",
+            "border_border": "solid",
+            "border_width": {
+              "unit": "px",
+              "top": "1",
+              "right": "1",
+              "bottom": "1",
+              "left": "1",
+              "isLinked": true
+            },
+            "border_color": "#E2DCD2",
+            "border_radius": {
+              "unit": "px",
+              "top": "16",
+              "right": "16",
+              "bottom": "16",
+              "left": "16",
+              "isLinked": true
+            },
+            "padding": {
+              "unit": "px",
+              "top": "20",
+              "right": "20",
+              "bottom": "20",
+              "left": "20",
+              "isLinked": true
+            },
+            "flex_gap": {
+              "unit": "px",
+              "size": 10,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "ed4f087",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "2 Locations",
+                "header_size": "div",
+                "align": "center",
+                "title_color": "#1F4E46",
+                "typography_typography": "custom",
+                "typography_font_family": "Cormorant Garamond",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 28,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.15,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "8be772e",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style='margin:0;'>Bourton-on-the-Water & Belgravia</p>",
+                "align": "center",
+                "text_color": "#52605B",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 13,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.65,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "5405b5f",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "background_background": "classic",
+            "background_color": "#FFFFFF",
+            "border_border": "solid",
+            "border_width": {
+              "unit": "px",
+              "top": "1",
+              "right": "1",
+              "bottom": "1",
+              "left": "1",
+              "isLinked": true
+            },
+            "border_color": "#E2DCD2",
+            "border_radius": {
+              "unit": "px",
+              "top": "16",
+              "right": "16",
+              "bottom": "16",
+              "left": "16",
+              "isLinked": true
+            },
+            "padding": {
+              "unit": "px",
+              "top": "20",
+              "right": "20",
+              "bottom": "20",
+              "left": "20",
+              "isLinked": true
+            },
+            "flex_gap": {
+              "unit": "px",
+              "size": 10,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "062667e",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "4.9 / 5 Rating",
+                "header_size": "div",
+                "align": "center",
+                "title_color": "#1F4E46",
+                "typography_typography": "custom",
+                "typography_font_family": "Cormorant Garamond",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 28,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.15,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "e7a0659",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style='margin:0;'>Across 640+ verified guest stays</p>",
+                "align": "center",
+                "text_color": "#52605B",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 13,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.65,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "c91ae0d",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "background_background": "classic",
+            "background_color": "#FFFFFF",
+            "border_border": "solid",
+            "border_width": {
+              "unit": "px",
+              "top": "1",
+              "right": "1",
+              "bottom": "1",
+              "left": "1",
+              "isLinked": true
+            },
+            "border_color": "#E2DCD2",
+            "border_radius": {
+              "unit": "px",
+              "top": "16",
+              "right": "16",
+              "bottom": "16",
+              "left": "16",
+              "isLinked": true
+            },
+            "padding": {
+              "unit": "px",
+              "top": "20",
+              "right": "20",
+              "bottom": "20",
+              "left": "20",
+              "isLinked": true
+            },
+            "flex_gap": {
+              "unit": "px",
+              "size": 10,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "6a50140",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "~15% Saved Direct",
+                "header_size": "div",
+                "align": "center",
+                "title_color": "#1F4E46",
+                "typography_typography": "custom",
+                "typography_font_family": "Cormorant Garamond",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 28,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.15,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "bf7efc3",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style='margin:0;'>No OTA commissions or hidden fees</p>",
+                "align": "center",
+                "text_color": "#52605B",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 13,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.65,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cae8a20",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "_element_id": "hh-suites",
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 1180,
+          "sizes": []
+        },
+        "background_background": "classic",
+        "background_color": "#FAF8F4",
+        "flex_direction": "column",
+        "flex_gap": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+        },
+        "padding": {
+          "unit": "px",
+          "top": "72",
+          "right": "24",
+          "bottom": "72",
+          "left": "24",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "6cd122e",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Six Restored Residences",
+            "header_size": "p",
+            "align": "center",
+            "title_color": "#B08D57",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 12,
+              "sizes": []
+            },
+            "typography_font_weight": "600",
+            "typography_text_transform": "uppercase",
+            "typography_letter_spacing": {
+              "unit": "px",
+              "size": 1.6,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "8489352",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Suites & Direct Nightly Rates",
+            "header_size": "h2",
+            "align": "center",
+            "title_color": "#1A2421",
+            "typography_typography": "custom",
+            "typography_font_family": "Cormorant Garamond",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 42,
+              "sizes": []
+            },
+            "typography_font_weight": "600",
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.15,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "4a4265f",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "settings": {
+            "editor": "<p>Filter by residence and select any suite to pre-fill your direct booking request below.</p>",
+            "align": "center",
+            "text_color": "#52605B",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 16,
+              "sizes": []
+            },
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.65,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "8b2f923",
+          "elType": "widget",
+          "widgetType": "shortcode",
+          "settings": {
+            "shortcode": "[hh_rooms_grid]"
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "be7b4db",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "_element_id": "hh-owner",
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 1180,
+          "sizes": []
+        },
+        "background_background": "classic",
+        "background_color": "#F2EEE7",
+        "border_border": "solid",
+        "border_width": {
+          "unit": "px",
+          "top": "1",
+          "right": "0",
+          "bottom": "1",
+          "left": "0",
+          "isLinked": false
+        },
+        "border_color": "#E2DCD2",
+        "flex_direction": "row",
+        "flex_align_items": "center",
+        "flex_gap": {
+          "unit": "px",
+          "size": 40,
+          "sizes": []
+        },
+        "padding": {
+          "unit": "px",
+          "top": "72",
+          "right": "24",
+          "bottom": "72",
+          "left": "24",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "1c08aaa",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "width": {
+              "unit": "%",
+              "size": 54,
+              "sizes": []
+            },
+            "flex_gap": {
+              "unit": "px",
+              "size": 14,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "f22d8c4",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "A Note From the Proprietor",
+                "header_size": "p",
+                "align": "left",
+                "title_color": "#B08D57",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 12,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_text_transform": "uppercase",
+                "typography_letter_spacing": {
+                  "unit": "px",
+                  "size": 1.6,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "09269be",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "“A great stay feels like arriving at a friend’s country house—never a transaction.”",
+                "header_size": "h2",
+                "align": "left",
+                "title_color": "#1A2421",
+                "typography_typography": "custom",
+                "typography_font_family": "Cormorant Garamond",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 38,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.15,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "b197aec",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>When we restored Harbour House Manor in 2016, we wanted guests to speak directly with the people preparing their room, lighting the hearth, and sourcing their morning sourdough. Booking directly lets us put those savings straight back into the craft of your stay.</p>",
+                "align": "left",
+                "text_color": "#52605B",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 16,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.65,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "08af26a",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p><strong style='color:#1A2421;font-size:17px;'>Clara &amp; Edward Aldridge</strong><br>Founders &amp; Resident Hosts, Harbour House Manor</p>",
+                "align": "left",
+                "text_color": "#52605B",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 13,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.65,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "6b8a44e",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "width": {
+              "unit": "%",
+              "size": 46,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "068b52b",
+              "elType": "container",
+              "isInner": true,
+              "settings": {
+                "content_width": "full",
+                "background_background": "classic",
+                "background_color": "#FFFFFF",
+                "border_border": "solid",
+                "border_width": {
+                  "unit": "px",
+                  "top": "1",
+                  "right": "1",
+                  "bottom": "1",
+                  "left": "1",
+                  "isLinked": true
+                },
+                "border_color": "#E2DCD2",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "16",
+                  "right": "16",
+                  "bottom": "16",
+                  "left": "16",
+                  "isLinked": true
+                },
+                "padding": {
+                  "unit": "px",
+                  "top": "28",
+                  "right": "28",
+                  "bottom": "28",
+                  "left": "28",
+                  "isLinked": true
+                },
+                "flex_gap": {
+                  "unit": "px",
+                  "size": 10,
+                  "sizes": []
+                }
+              },
+              "elements": [
+                {
+                  "id": "fd4b13d",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": {
+                    "title": "Our Direct Hospitality Promise",
+                    "header_size": "h3",
+                    "align": "left",
+                    "title_color": "#1A2421",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Cormorant Garamond",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 28,
+                      "sizes": []
+                    },
+                    "typography_font_weight": "600",
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.15,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                },
+                {
+                  "id": "cb75250",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": {
+                    "editor": "<ul style='padding-left:18px;margin:0;line-height:1.8;'><li><strong>Best Rate Verified:</strong> Always ~15% below major travel portals.</li><li><strong>Zero Upfront Penalty:</strong> Flexible 48-hour free cancellation.</li><li><strong>Tailored Arrival:</strong> Early check-in, EV bay, or celebratory touches noted personally.</li><li><strong>Private Concierge Line:</strong> Speak directly with our house team daily 08:00–20:00.</li></ul>",
+                    "align": "left",
+                    "text_color": "#52605B",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 14,
+                      "sizes": []
+                    },
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.65,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "31eb907",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "_element_id": "hh-reviews",
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 1180,
+          "sizes": []
+        },
+        "background_background": "classic",
+        "background_color": "#FAF8F4",
+        "flex_direction": "column",
+        "flex_gap": {
+          "unit": "px",
+          "size": 20,
+          "sizes": []
+        },
+        "padding": {
+          "unit": "px",
+          "top": "72",
+          "right": "24",
+          "bottom": "72",
+          "left": "24",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "ae7206a",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Verified Direct Guests",
+            "header_size": "p",
+            "align": "center",
+            "title_color": "#B08D57",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 12,
+              "sizes": []
+            },
+            "typography_font_weight": "600",
+            "typography_text_transform": "uppercase",
+            "typography_letter_spacing": {
+              "unit": "px",
+              "size": 1.6,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "34e74dd",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Words From Recent Stays",
+            "header_size": "h2",
+            "align": "center",
+            "title_color": "#1A2421",
+            "typography_typography": "custom",
+            "typography_font_family": "Cormorant Garamond",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 42,
+              "sizes": []
+            },
+            "typography_font_weight": "600",
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.15,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "f5a6d56",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "flex_direction": "row",
+            "flex_gap": {
+              "unit": "px",
+              "size": 22,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "7814fff",
+              "elType": "container",
+              "isInner": true,
+              "settings": {
+                "content_width": "full",
+                "background_background": "classic",
+                "background_color": "#FFFFFF",
+                "border_border": "solid",
+                "border_width": {
+                  "unit": "px",
+                  "top": "1",
+                  "right": "1",
+                  "bottom": "1",
+                  "left": "1",
+                  "isLinked": true
+                },
+                "border_color": "#E2DCD2",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "16",
+                  "right": "16",
+                  "bottom": "16",
+                  "left": "16",
+                  "isLinked": true
+                },
+                "padding": {
+                  "unit": "px",
+                  "top": "24",
+                  "right": "24",
+                  "bottom": "24",
+                  "left": "24",
+                  "isLinked": true
+                },
+                "flex_gap": {
+                  "unit": "px",
+                  "size": 10,
+                  "sizes": []
+                }
+              },
+              "elements": [
+                {
+                  "id": "2d8bbf8",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": {
+                    "editor": "<p style='margin:0;color:#B08D57;letter-spacing:3px;'>★★★★★</p>",
+                    "align": "left",
+                    "text_color": "#52605B",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 15,
+                      "sizes": []
+                    },
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.65,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                },
+                {
+                  "id": "034e1d4",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": {
+                    "editor": "<p>“The Manor Canopy Suite was extraordinary—copper bath, orchard views, and the warmest welcome we have experienced in the Cotswolds. Booking direct saved us over £140 across three nights.”</p>",
+                    "align": "left",
+                    "text_color": "#1A2421",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 14,
+                      "sizes": []
+                    },
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.65,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                },
+                {
+                  "id": "8e40441",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": {
+                    "editor": "<p style='margin:0;'><strong style='color:#1A2421;'>Dr. Hannah Whitaker</strong><br>Manor Canopy Suite · Cotswolds</p>",
+                    "align": "left",
+                    "text_color": "#52605B",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 13,
+                      "sizes": []
+                    },
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.65,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                }
+              ]
+            },
+            {
+              "id": "930922b",
+              "elType": "container",
+              "isInner": true,
+              "settings": {
+                "content_width": "full",
+                "background_background": "classic",
+                "background_color": "#FFFFFF",
+                "border_border": "solid",
+                "border_width": {
+                  "unit": "px",
+                  "top": "1",
+                  "right": "1",
+                  "bottom": "1",
+                  "left": "1",
+                  "isLinked": true
+                },
+                "border_color": "#E2DCD2",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "16",
+                  "right": "16",
+                  "bottom": "16",
+                  "left": "16",
+                  "isLinked": true
+                },
+                "padding": {
+                  "unit": "px",
+                  "top": "24",
+                  "right": "24",
+                  "bottom": "24",
+                  "left": "24",
+                  "isLinked": true
+                },
+                "flex_gap": {
+                  "unit": "px",
+                  "size": 10,
+                  "sizes": []
+                }
+              },
+              "elements": [
+                {
+                  "id": "7977d41",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": {
+                    "editor": "<p style='margin:0;color:#B08D57;letter-spacing:3px;'>★★★★★</p>",
+                    "align": "left",
+                    "text_color": "#52605B",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 15,
+                      "sizes": []
+                    },
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.65,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                },
+                {
+                  "id": "36d81c5",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": {
+                    "editor": "<p>“Remarkably quiet for Belgravia. Clara arranged our late arrival and morning coffee to the minute. It has become our permanent London base for work and theatre weekends.”</p>",
+                    "align": "left",
+                    "text_color": "#1A2421",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 14,
+                      "sizes": []
+                    },
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.65,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                },
+                {
+                  "id": "cffa71e",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": {
+                    "editor": "<p style='margin:0;'><strong style='color:#1A2421;'>James & Sophie Patel</strong><br>Georgian Terrace Suite · London</p>",
+                    "align": "left",
+                    "text_color": "#52605B",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 13,
+                      "sizes": []
+                    },
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.65,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                }
+              ]
+            },
+            {
+              "id": "2f4cddc",
+              "elType": "container",
+              "isInner": true,
+              "settings": {
+                "content_width": "full",
+                "background_background": "classic",
+                "background_color": "#FFFFFF",
+                "border_border": "solid",
+                "border_width": {
+                  "unit": "px",
+                  "top": "1",
+                  "right": "1",
+                  "bottom": "1",
+                  "left": "1",
+                  "isLinked": true
+                },
+                "border_color": "#E2DCD2",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "16",
+                  "right": "16",
+                  "bottom": "16",
+                  "left": "16",
+                  "isLinked": true
+                },
+                "padding": {
+                  "unit": "px",
+                  "top": "24",
+                  "right": "24",
+                  "bottom": "24",
+                  "left": "24",
+                  "isLinked": true
+                },
+                "flex_gap": {
+                  "unit": "px",
+                  "size": 10,
+                  "sizes": []
+                }
+              },
+              "elements": [
+                {
+                  "id": "b1db637",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": {
+                    "editor": "<p style='margin:0;color:#B08D57;letter-spacing:3px;'>★★★★★</p>",
+                    "align": "left",
+                    "text_color": "#52605B",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 15,
+                      "sizes": []
+                    },
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.65,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                },
+                {
+                  "id": "dc66bea",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": {
+                    "editor": "<p>“Effortless from inquiry to check-out. Our spaniel was greeted with his own wool bed and treats in the Garden Courtyard Suite, and the EV charger right outside made the drive seamless.”</p>",
+                    "align": "left",
+                    "text_color": "#1A2421",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 14,
+                      "sizes": []
+                    },
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.65,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                },
+                {
+                  "id": "8482a9b",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": {
+                    "editor": "<p style='margin:0;'><strong style='color:#1A2421;'>Oliver Henderson</strong><br>Garden Courtyard Suite · Cotswolds</p>",
+                    "align": "left",
+                    "text_color": "#52605B",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 13,
+                      "sizes": []
+                    },
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.65,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6171cc9",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "_element_id": "hh-faq",
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 820,
+          "sizes": []
+        },
+        "background_background": "classic",
+        "background_color": "#F2EEE7",
+        "border_border": "solid",
+        "border_width": {
+          "unit": "px",
+          "top": "1",
+          "right": "0",
+          "bottom": "1",
+          "left": "0",
+          "isLinked": false
+        },
+        "border_color": "#E2DCD2",
+        "flex_direction": "column",
+        "flex_gap": {
+          "unit": "px",
+          "size": 16,
+          "sizes": []
+        },
+        "padding": {
+          "unit": "px",
+          "top": "72",
+          "right": "24",
+          "bottom": "72",
+          "left": "24",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "a46a7a2",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Clarity Before Arrival",
+            "header_size": "p",
+            "align": "center",
+            "title_color": "#B08D57",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 12,
+              "sizes": []
+            },
+            "typography_font_weight": "600",
+            "typography_text_transform": "uppercase",
+            "typography_letter_spacing": {
+              "unit": "px",
+              "size": 1.6,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "b937ccf",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Answers Before You Book",
+            "header_size": "h2",
+            "align": "center",
+            "title_color": "#1A2421",
+            "typography_typography": "custom",
+            "typography_font_family": "Cormorant Garamond",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 42,
+              "sizes": []
+            },
+            "typography_font_weight": "600",
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.15,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "a3fbb4c",
+          "elType": "widget",
+          "widgetType": "shortcode",
+          "settings": {
+            "shortcode": "[hh_faq]"
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "c855e1e",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "_element_id": "hh-locations",
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 1180,
+          "sizes": []
+        },
+        "background_background": "classic",
+        "background_color": "#FAF8F4",
+        "flex_direction": "row",
+        "flex_align_items": "flex-start",
+        "flex_gap": {
+          "unit": "px",
+          "size": 40,
+          "sizes": []
+        },
+        "padding": {
+          "unit": "px",
+          "top": "72",
+          "right": "24",
+          "bottom": "72",
+          "left": "24",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "aac47a8",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "width": {
+              "unit": "%",
+              "size": 44,
+              "sizes": []
+            },
+            "flex_gap": {
+              "unit": "px",
+              "size": 16,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "f264fff",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Two Heritage Addresses",
+                "header_size": "p",
+                "align": "left",
+                "title_color": "#B08D57",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 12,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_text_transform": "uppercase",
+                "typography_letter_spacing": {
+                  "unit": "px",
+                  "size": 1.6,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "ebbb6b6",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Plan Your Stay With Us",
+                "header_size": "h2",
+                "align": "left",
+                "title_color": "#1A2421",
+                "typography_typography": "custom",
+                "typography_font_family": "Cormorant Garamond",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 40,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.15,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "a3942d1",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Choose either our limestone country manor in the Cotswolds or our Georgian townhouse in Belgravia.</p>",
+                "align": "left",
+                "text_color": "#52605B",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.65,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "ba7135e",
+              "elType": "container",
+              "isInner": true,
+              "settings": {
+                "content_width": "full",
+                "background_background": "classic",
+                "background_color": "#FFFFFF",
+                "border_border": "solid",
+                "border_width": {
+                  "unit": "px",
+                  "top": "1",
+                  "right": "1",
+                  "bottom": "1",
+                  "left": "1",
+                  "isLinked": true
+                },
+                "border_color": "#E2DCD2",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "16",
+                  "right": "16",
+                  "bottom": "16",
+                  "left": "16",
+                  "isLinked": true
+                },
+                "padding": {
+                  "unit": "px",
+                  "top": "20",
+                  "right": "20",
+                  "bottom": "20",
+                  "left": "20",
+                  "isLinked": true
+                },
+                "flex_gap": {
+                  "unit": "px",
+                  "size": 10,
+                  "sizes": []
+                }
+              },
+              "elements": [
+                {
+                  "id": "158340c",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": {
+                    "title": "Cotswolds Manor",
+                    "header_size": "h3",
+                    "align": "left",
+                    "title_color": "#1A2421",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Cormorant Garamond",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 24,
+                      "sizes": []
+                    },
+                    "typography_font_weight": "600",
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.15,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                },
+                {
+                  "id": "cfba1e8",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": {
+                    "editor": "<p style='margin:0;color:#1A2421;'>14 Mill Lane, Bourton-on-the-Water, Cheltenham GL54 2BY</p><p style='margin:6px 0 0;font-size:12.5px;'>Private courtyard parking · 4× 22kW EV chargers · Dog-friendly suites</p>",
+                    "align": "left",
+                    "text_color": "#52605B",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 14,
+                      "sizes": []
+                    },
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.65,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                }
+              ]
+            },
+            {
+              "id": "570388f",
+              "elType": "container",
+              "isInner": true,
+              "settings": {
+                "content_width": "full",
+                "background_background": "classic",
+                "background_color": "#FFFFFF",
+                "border_border": "solid",
+                "border_width": {
+                  "unit": "px",
+                  "top": "1",
+                  "right": "1",
+                  "bottom": "1",
+                  "left": "1",
+                  "isLinked": true
+                },
+                "border_color": "#E2DCD2",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "16",
+                  "right": "16",
+                  "bottom": "16",
+                  "left": "16",
+                  "isLinked": true
+                },
+                "padding": {
+                  "unit": "px",
+                  "top": "20",
+                  "right": "20",
+                  "bottom": "20",
+                  "left": "20",
+                  "isLinked": true
+                },
+                "flex_gap": {
+                  "unit": "px",
+                  "size": 10,
+                  "sizes": []
+                }
+              },
+              "elements": [
+                {
+                  "id": "f8fdcb2",
+                  "elType": "widget",
+                  "widgetType": "heading",
+                  "settings": {
+                    "title": "London Townhouse",
+                    "header_size": "h3",
+                    "align": "left",
+                    "title_color": "#1A2421",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Cormorant Garamond",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 24,
+                      "sizes": []
+                    },
+                    "typography_font_weight": "600",
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.15,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                },
+                {
+                  "id": "1d408ee",
+                  "elType": "widget",
+                  "widgetType": "text-editor",
+                  "settings": {
+                    "editor": "<p style='margin:0;color:#1A2421;'>28 Wilton Mews, Belgravia, London SW1X 8AL</p><p style='margin:6px 0 0;font-size:12.5px;'>5 mins to Hyde Park Corner · Concierge valet · Quiet cobbled mews</p>",
+                    "align": "left",
+                    "text_color": "#52605B",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Inter",
+                    "typography_font_size": {
+                      "unit": "px",
+                      "size": 14,
+                      "sizes": []
+                    },
+                    "typography_line_height": {
+                      "unit": "em",
+                      "size": 1.65,
+                      "sizes": []
+                    }
+                  },
+                  "elements": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6145c94",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "width": {
+              "unit": "%",
+              "size": 56,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "0b8ad28",
+              "elType": "widget",
+              "widgetType": "shortcode",
+              "settings": {
+                "shortcode": "[hh_room_booking]"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5141dcc",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 1180,
+          "sizes": []
+        },
+        "background_background": "classic",
+        "background_color": "#1A2421",
+        "flex_direction": "row",
+        "flex_justify_content": "space-between",
+        "flex_align_items": "center",
+        "flex_wrap": "wrap",
+        "padding": {
+          "unit": "px",
+          "top": "36",
+          "right": "24",
+          "bottom": "36",
+          "left": "24",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "fba7b77",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "width": {
+              "unit": "%",
+              "size": 50,
+              "sizes": []
+            },
+            "flex_gap": {
+              "unit": "px",
+              "size": 4,
+              "sizes": []
+            }
+          },
+          "elements": [
+            {
+              "id": "09d9bc5",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Harbour House Manor",
+                "header_size": "div",
+                "align": "left",
+                "title_color": "#FFFFFF",
+                "typography_typography": "custom",
+                "typography_font_family": "Cormorant Garamond",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 24,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.15,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "3172cdd",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style='margin:0;'>© 2026 Harbour House Manor Ltd. All rights reserved.</p>",
+                "align": "left",
+                "text_color": "#B5C0BC",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 13,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.65,
+                  "sizes": []
+                }
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "36aebc0",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "settings": {
+            "editor": "<p style='margin:0;display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end;'><a href='/privacy-policy/' style='color:#F3ECDF;text-decoration:none;'>Privacy Policy</a><a href='#hh-faq' style='color:#F3ECDF;text-decoration:none;'>Cancellation Policy</a><a href='/terms/' style='color:#F3ECDF;text-decoration:none;'>Terms &amp; Conditions</a></p>",
+            "align": "right",
+            "text_color": "#F3ECDF",
+            "typography_typography": "custom",
+            "typography_font_family": "Inter",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 13,
+              "sizes": []
+            },
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.65,
+              "sizes": []
+            }
+          },
+          "elements": []
+        }
+      ]
+    }
+  ]
+}
