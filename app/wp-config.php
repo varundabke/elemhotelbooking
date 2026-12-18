@@ -87,6 +87,8 @@ $host = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : 'localhost:8080
 define( 'WP_HOME',  $scheme . $host );
 define( 'WP_SITEURL', $scheme . $host . '/' );
 define( 'CONCATENATE_SCRIPTS', false );
+define( 'WP_MEMORY_LIMIT', '256M' );
+define( 'WP_MAX_MEMORY_LIMIT', '512M' );
 
 /**#@-*/
 

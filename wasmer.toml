@@ -32,7 +32,7 @@ main-args = [
     "-S",
     "localhost:8080",
     "-d",
-    "memory_limit=256M",
+    "memory_limit=512M",
     "-d",
     "max_execution_time=600",
     "-d",
