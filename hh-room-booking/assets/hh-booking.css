@@ -1023,3 +1023,24 @@
     padding: 48px 0;
   }
 }
+
+/* ==========================================================================
+   Elementor v4 Atomic Button Default Theme Override
+   Replaces Elementor's hardcoded #375EFB blue base style with Harbour House
+   Manor Green pill styling while keeping low specificity so per-button
+   Elementor Style edits still override cleanly.
+   ========================================================================== */
+.e-button-base {
+  background-color: var(--hh-accent);
+  color: #FFFFFF;
+  font-family: var(--hh-font-sans);
+  font-weight: 600;
+  border-radius: var(--hh-radius-pill);
+  padding: 13px 26px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.e-button-base:hover {
+  background-color: var(--hh-accent-dark);
+  color: #FFFFFF;
+}
