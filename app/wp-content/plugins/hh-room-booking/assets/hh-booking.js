@@ -321,10 +321,97 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     5. Facilities Hover-Preview Mega-Menu ([hh_nav_menu])
+     ------------------------------------------------------------------------ */
+  function initFacilitiesMegaMenu(mega) {
+    var trigger = mega.querySelector('[data-hh-mega-trigger]');
+    var items = mega.querySelectorAll('[data-hh-facility-item]');
+    var previewImg = mega.querySelector('[data-hh-preview-img]');
+    var previewTitle = mega.querySelector('[data-hh-preview-title]');
+    var previewSub = mega.querySelector('[data-hh-preview-sub]');
+    var previewBadge = mega.querySelector('[data-hh-preview-badge]');
+    var preloaded = false;
+
+    function preloadImages() {
+      if (preloaded) return;
+      preloaded = true;
+      items.forEach(function (item) {
+        var src = item.getAttribute('data-image');
+        if (src) {
+          var img = new Image();
+          img.src = src;
+        }
+      });
+    }
+
+    function activateItem(item) {
+      items.forEach(function (el) {
+        el.classList.toggle('is-active', el === item);
+      });
+
+      var imgSrc = item.getAttribute('data-image');
+      var title = item.getAttribute('data-title') || '';
+      var sub = item.getAttribute('data-subtitle') || '';
+      var badge = item.getAttribute('data-badge') || '';
+
+      if (previewImg && imgSrc && previewImg.getAttribute('src') !== imgSrc) {
+        previewImg.style.opacity = '0.35';
+        previewImg.src = imgSrc;
+        previewImg.alt = title;
+        previewImg.onload = function () {
+          previewImg.style.opacity = '1';
+        };
+      }
+      if (previewTitle) previewTitle.textContent = title;
+      if (previewSub) previewSub.textContent = sub;
+      if (previewBadge) previewBadge.textContent = badge;
+    }
+
+    mega.addEventListener('mouseenter', preloadImages);
+
+    items.forEach(function (item) {
+      item.addEventListener('mouseenter', function () {
+        activateItem(item);
+      });
+      item.addEventListener('focus', function () {
+        activateItem(item);
+      });
+      item.addEventListener('click', function () {
+        mega.classList.remove('is-open');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    if (trigger) {
+      trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        preloadImages();
+        var open = mega.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (!mega.contains(e.target)) {
+        mega.classList.remove('is-open');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mega.classList.contains('is-open')) {
+        mega.classList.remove('is-open');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-hh-booking-form]').forEach(initBookingForm);
     document.querySelectorAll('[data-hh-rooms-widget]').forEach(initRoomsWidget);
     document.querySelectorAll('[data-hh-quick-calc]').forEach(initQuickCalculator);
     document.querySelectorAll('[data-hh-faq]').forEach(initFaq);
+    document.querySelectorAll('[data-hh-mega]').forEach(initFacilitiesMegaMenu);
   });
 })();

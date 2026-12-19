@@ -51,6 +51,7 @@ class HH_Room_Booking {
         add_shortcode('hh_rooms_grid', [$this, 'render_rooms_grid_shortcode']);
         add_shortcode('hh_quick_calculator', [$this, 'render_quick_calculator_shortcode']);
         add_shortcode('hh_faq', [$this, 'render_faq_shortcode']);
+        add_shortcode('hh_nav_menu', [$this, 'render_nav_menu_shortcode']);
         add_shortcode('hh_manor_landing', [$this, 'render_landing_shortcode']);
     }
 
@@ -994,6 +995,133 @@ class HH_Room_Booking {
     }
 
     /**
+     * Facilities catalog for the interactive hover mega-menu.
+     */
+    public static function get_facilities_items() {
+        return [
+            [
+                'id'       => 'courtyard-gardens',
+                'title'    => 'Walled Courtyard & Gardens',
+                'subtitle' => 'Private Cotswolds limestone terraces & lavender walks',
+                'badge'    => 'Cotswolds Manor',
+                'url'      => '#hh-suites',
+                'image'    => 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=720&q=80',
+            ],
+            [
+                'id'       => 'spa-copper-baths',
+                'title'    => 'Copper Bath & Wellness Suites',
+                'subtitle' => 'Deep freestanding soaking tubs & botanical bath rituals',
+                'badge'    => 'In-Suite Wellness',
+                'url'      => '#hh-suites',
+                'image'    => 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=720&q=80',
+            ],
+            [
+                'id'       => 'artisan-dining',
+                'title'    => 'Artisan Breakfast & Pantry',
+                'subtitle' => 'Complimentary seasonal British breakfast every morning',
+                'badge'    => 'Included Direct',
+                'url'      => '#hh-owner',
+                'image'    => 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=720&q=80',
+            ],
+            [
+                'id'       => 'ev-charging-valet',
+                'title'    => 'Private Parking & 22kW EV Chargers',
+                'subtitle' => 'Four courtyard EV bays in Cotswolds & Belgravia valet',
+                'badge'    => 'Both Residences',
+                'url'      => '#hh-locations',
+                'image'    => 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=720&q=80',
+            ],
+            [
+                'id'       => 'dog-friendly',
+                'title'    => 'Dog-Friendly Manor Stays',
+                'subtitle' => 'Wool beds, welcome treats & mapped valley walks',
+                'badge'    => 'Cotswolds Suites',
+                'url'      => '#hh-faq',
+                'image'    => 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=720&q=80',
+            ],
+            [
+                'id'       => 'concierge-lounge',
+                'title'    => 'Belgravia Drawing Room & Concierge',
+                'subtitle' => 'Theatre transfers, private dining & tailored itineraries',
+                'badge'    => 'London Townhouse',
+                'url'      => '#hh-booking-form',
+                'image'    => 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=720&q=80',
+            ],
+        ];
+    }
+
+    /**
+     * [hh_nav_menu] shortcode: Primary navigation bar with hover-preview Facilities mega-menu.
+     */
+    public function render_nav_menu_shortcode($atts = []) {
+        $atts = shortcode_atts([
+            'show_newsletter' => 'no',
+            'newsletter_url'  => '/newsletter/',
+        ], $atts, 'hh_nav_menu');
+
+        $facilities = self::get_facilities_items();
+        $first      = $facilities[0];
+
+        ob_start();
+        ?>
+        <nav class="hh-nav hh-nav--mega hh-scope" aria-label="<?php esc_attr_e('Primary navigation', 'hh-room-booking'); ?>">
+            <a href="#hh-suites" class="hh-nav__link"><?php esc_html_e('Suites & Rates', 'hh-room-booking'); ?></a>
+
+            <div class="hh-mega" data-hh-mega>
+                <button type="button" class="hh-nav__link hh-mega__trigger" aria-expanded="false" aria-haspopup="true" data-hh-mega-trigger>
+                    <span><?php esc_html_e('Facilities', 'hh-room-booking'); ?></span>
+                    <span class="hh-mega__chev" aria-hidden="true">▾</span>
+                </button>
+
+                <div class="hh-mega__panel" role="region" aria-label="<?php esc_attr_e('Hotel Facilities', 'hh-room-booking'); ?>" data-hh-mega-panel>
+                    <div class="hh-mega__list">
+                        <span class="hh-mega__eyebrow"><?php esc_html_e('Explore Our Amenities', 'hh-room-booking'); ?></span>
+                        <?php foreach ($facilities as $index => $fac): ?>
+                            <a
+                                href="<?php echo esc_url($fac['url']); ?>"
+                                class="hh-mega__item<?php echo $index === 0 ? ' is-active' : ''; ?>"
+                                data-hh-facility-item
+                                data-image="<?php echo esc_url($fac['image']); ?>"
+                                data-title="<?php echo esc_attr($fac['title']); ?>"
+                                data-subtitle="<?php echo esc_attr($fac['subtitle']); ?>"
+                                data-badge="<?php echo esc_attr($fac['badge']); ?>"
+                            >
+                                <strong><?php echo esc_html($fac['title']); ?></strong>
+                                <span><?php echo esc_html($fac['subtitle']); ?></span>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+
+                    <div class="hh-mega__preview" data-hh-facility-preview>
+                        <div class="hh-mega__preview-media">
+                            <img
+                                src="<?php echo esc_url($first['image']); ?>"
+                                alt="<?php echo esc_attr($first['title']); ?>"
+                                data-hh-preview-img
+                            />
+                            <span class="hh-mega__preview-badge" data-hh-preview-badge><?php echo esc_html($first['badge']); ?></span>
+                        </div>
+                        <div class="hh-mega__preview-caption">
+                            <strong data-hh-preview-title><?php echo esc_html($first['title']); ?></strong>
+                            <p data-hh-preview-sub><?php echo esc_html($first['subtitle']); ?></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#hh-owner" class="hh-nav__link"><?php esc_html_e('Our Story', 'hh-room-booking'); ?></a>
+            <a href="#hh-reviews" class="hh-nav__link"><?php esc_html_e('Guest Reviews', 'hh-room-booking'); ?></a>
+            <a href="#hh-faq" class="hh-nav__link"><?php esc_html_e('FAQs', 'hh-room-booking'); ?></a>
+            <a href="#hh-locations" class="hh-nav__link"><?php esc_html_e('Locations', 'hh-room-booking'); ?></a>
+            <?php if ($atts['show_newsletter'] === 'yes'): ?>
+                <a href="<?php echo esc_url($atts['newsletter_url']); ?>" class="hh-nav__link"><?php esc_html_e('Newsletter', 'hh-room-booking'); ?></a>
+            <?php endif; ?>
+        </nav>
+        <?php
+        return ob_get_clean();
+    }
+
+    /**
      * [hh_manor_landing] shortcode: Complete 9-section Harbour House Manor layout for Elementor Canvas / Full Width.
      */
     public function render_landing_shortcode() {
@@ -1014,13 +1142,7 @@ class HH_Room_Booking {
                         <span class="hh-brand__name">Harbour House Manor</span>
                         <span class="hh-brand__sub">Cotswolds · Belgravia</span>
                     </a>
-                    <nav class="hh-nav" aria-label="Primary navigation">
-                        <a href="#hh-suites">Suites &amp; Rates</a>
-                        <a href="#hh-owner">Our Story</a>
-                        <a href="#hh-reviews">Guest Reviews</a>
-                        <a href="#hh-faq">FAQs</a>
-                        <a href="#hh-locations">Locations</a>
-                    </nav>
+                    <?php echo $this->render_nav_menu_shortcode(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                     <a href="#hh-booking-form" class="hh-btn hh-btn--primary">Book a Room</a>
                 </div>
             </header>
