@@ -1623,6 +1623,7 @@ class HH_Room_Booking {
             'ok'          => true,
             'v4_created'  => $v4_stats['created'],
             'v4_existing' => $v4_stats['existing'],
+            'v4_note'     => $v4_stats['note'],
         ];
     }
 
@@ -1630,15 +1631,17 @@ class HH_Room_Booking {
      * Create Harbour House Manor color & font tokens in Elementor v4 Design System -> Variables.
      */
     private static function sync_elementor_v4_variables() {
-        $stats = ['created' => 0, 'existing' => 0];
+        $stats = ['created' => 0, 'existing' => 0, 'note' => ''];
 
         if (!function_exists('rest_get_server') || !function_exists('rest_do_request')) {
+            $stats['note'] = 'WP REST API unavailable';
             return $stats;
         }
 
         $server = rest_get_server();
         $routes = $server ? $server->get_routes() : [];
         if (empty($routes['/elementor/v1/variables/create'])) {
+            $stats['note'] = 'Elementor v4 Variables REST route not registered';
             return $stats;
         }
 
@@ -1666,20 +1669,21 @@ class HH_Room_Booking {
         }
 
         $tokens = [
-            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Background',  'value' => '#FAF8F4'],
-            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Surface',     'value' => '#FFFFFF'],
-            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Alt Surface', 'value' => '#F2EEE7'],
-            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Ink',         'value' => '#1A2421'],
-            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Muted',       'value' => '#52605B'],
-            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Manor Green', 'value' => '#1F4E46'],
-            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Forest Dark', 'value' => '#153832'],
-            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Gold',        'value' => '#B08D57'],
-            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Soft Gold',   'value' => '#F3ECDF'],
-            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Border',      'value' => '#E2DCD2'],
-            ['types' => ['global-font-variable', 'font'],   'label' => 'HH Heading Font','value' => 'Cormorant Garamond'],
-            ['types' => ['global-font-variable', 'font'],   'label' => 'HH Body Font',   'value' => 'Inter'],
+            ['type' => 'global-color-variable', 'label' => 'hh-background',   'value' => '#FAF8F4'],
+            ['type' => 'global-color-variable', 'label' => 'hh-surface',      'value' => '#FFFFFF'],
+            ['type' => 'global-color-variable', 'label' => 'hh-alt-surface',  'value' => '#F2EEE7'],
+            ['type' => 'global-color-variable', 'label' => 'hh-ink',          'value' => '#1A2421'],
+            ['type' => 'global-color-variable', 'label' => 'hh-muted',        'value' => '#52605B'],
+            ['type' => 'global-color-variable', 'label' => 'hh-manor-green',  'value' => '#1F4E46'],
+            ['type' => 'global-color-variable', 'label' => 'hh-forest-dark',  'value' => '#153832'],
+            ['type' => 'global-color-variable', 'label' => 'hh-gold',         'value' => '#B08D57'],
+            ['type' => 'global-color-variable', 'label' => 'hh-soft-gold',    'value' => '#F3ECDF'],
+            ['type' => 'global-color-variable', 'label' => 'hh-border',       'value' => '#E2DCD2'],
+            ['type' => 'global-font-variable',  'label' => 'hh-heading-font', 'value' => 'Cormorant Garamond'],
+            ['type' => 'global-font-variable',  'label' => 'hh-body-font',    'value' => 'Inter'],
         ];
 
+        $last_error = '';
         foreach ($tokens as $token) {
             $key = strtolower($token['label']);
             if (isset($existing_labels[$key])) {
@@ -1687,20 +1691,25 @@ class HH_Room_Booking {
                 continue;
             }
 
-            foreach ($token['types'] as $type) {
-                $req = new WP_REST_Request('POST', '/elementor/v1/variables/create');
-                $req->set_body_params([
-                    'type'  => $type,
-                    'label' => $token['label'],
-                    'value' => $token['value'],
-                ]);
-                $res = rest_do_request($req);
-                if ($res && !$res->is_error() && $res->get_status() >= 200 && $res->get_status() < 300) {
-                    $stats['created']++;
-                    $existing_labels[$key] = true;
-                    break;
-                }
+            $req = new WP_REST_Request('POST', '/elementor/v1/variables/create');
+            $req->set_param('type', $token['type']);
+            $req->set_param('label', $token['label']);
+            $req->set_param('value', $token['value']);
+            $res = rest_do_request($req);
+
+            if ($res && !$res->is_error() && $res->get_status() >= 200 && $res->get_status() < 300) {
+                $stats['created']++;
+                $existing_labels[$key] = true;
+            } elseif ($res) {
+                $err_data = $res->get_data();
+                $last_error = is_array($err_data) && !empty($err_data['message'])
+                    ? (string) $err_data['message']
+                    : 'HTTP ' . (int) $res->get_status();
             }
+        }
+
+        if ($stats['created'] === 0 && $stats['existing'] === 0 && $last_error !== '') {
+            $stats['note'] = $last_error;
         }
 
         return $stats;
@@ -1766,10 +1775,13 @@ class HH_Room_Booking {
                 $result = self::apply_elementor_design_system();
                 if (!empty($result['ok'])) {
                     $notice = sprintf(
-                        __('Harbour House Manor design system applied! Classic Site Kit updated + %d Elementor v4 Design System Variables created (%d already existed).', 'hh-room-booking'),
+                        __('Harbour House Manor design system applied! Classic Site Kit updated + %d Elementor v4 Variables created (%d already existed).', 'hh-room-booking'),
                         (int) $result['v4_created'],
                         (int) $result['v4_existing']
                     );
+                    if (!empty($result['v4_note'])) {
+                        $notice .= ' [' . $result['v4_note'] . ']';
+                    }
                 } else {
                     $notice = __('Could not find an active Elementor Kit. Make sure Elementor is activated and try again.', 'hh-room-booking');
                 }
