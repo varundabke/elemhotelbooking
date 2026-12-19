@@ -1612,11 +1612,98 @@ class HH_Room_Booking {
         $merged = array_merge($existing, $hh_kit);
         update_post_meta($kit_id, '_elementor_page_settings', $merged);
 
+        // Also sync Elementor v4 Design System Variables via Elementor's internal REST API
+        $v4_stats = self::sync_elementor_v4_variables();
+
         if (class_exists('\Elementor\Plugin') && isset(\Elementor\Plugin::$instance->files_manager)) {
             \Elementor\Plugin::$instance->files_manager->clear_cache();
         }
 
-        return true;
+        return [
+            'ok'          => true,
+            'v4_created'  => $v4_stats['created'],
+            'v4_existing' => $v4_stats['existing'],
+        ];
+    }
+
+    /**
+     * Create Harbour House Manor color & font tokens in Elementor v4 Design System -> Variables.
+     */
+    private static function sync_elementor_v4_variables() {
+        $stats = ['created' => 0, 'existing' => 0];
+
+        if (!function_exists('rest_get_server') || !function_exists('rest_do_request')) {
+            return $stats;
+        }
+
+        $server = rest_get_server();
+        $routes = $server ? $server->get_routes() : [];
+        if (empty($routes['/elementor/v1/variables/create'])) {
+            return $stats;
+        }
+
+        // Collect existing labels to stay idempotent
+        $existing_labels = [];
+        if (!empty($routes['/elementor/v1/variables/list'])) {
+            $list_req = new WP_REST_Request('GET', '/elementor/v1/variables/list');
+            $list_res = rest_do_request($list_req);
+            if ($list_res && !$list_res->is_error()) {
+                $data = $list_res->get_data();
+                $items = [];
+                if (isset($data['data']['variables']) && is_array($data['data']['variables'])) {
+                    $items = $data['data']['variables'];
+                } elseif (isset($data['variables']) && is_array($data['variables'])) {
+                    $items = $data['variables'];
+                } elseif (isset($data['data']) && is_array($data['data'])) {
+                    $items = $data['data'];
+                }
+                foreach ($items as $var) {
+                    if (is_array($var) && !empty($var['label']) && empty($var['deleted'])) {
+                        $existing_labels[strtolower(trim((string) $var['label']))] = true;
+                    }
+                }
+            }
+        }
+
+        $tokens = [
+            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Background',  'value' => '#FAF8F4'],
+            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Surface',     'value' => '#FFFFFF'],
+            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Alt Surface', 'value' => '#F2EEE7'],
+            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Ink',         'value' => '#1A2421'],
+            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Muted',       'value' => '#52605B'],
+            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Manor Green', 'value' => '#1F4E46'],
+            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Forest Dark', 'value' => '#153832'],
+            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Gold',        'value' => '#B08D57'],
+            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Soft Gold',   'value' => '#F3ECDF'],
+            ['types' => ['global-color-variable', 'color'], 'label' => 'HH Border',      'value' => '#E2DCD2'],
+            ['types' => ['global-font-variable', 'font'],   'label' => 'HH Heading Font','value' => 'Cormorant Garamond'],
+            ['types' => ['global-font-variable', 'font'],   'label' => 'HH Body Font',   'value' => 'Inter'],
+        ];
+
+        foreach ($tokens as $token) {
+            $key = strtolower($token['label']);
+            if (isset($existing_labels[$key])) {
+                $stats['existing']++;
+                continue;
+            }
+
+            foreach ($token['types'] as $type) {
+                $req = new WP_REST_Request('POST', '/elementor/v1/variables/create');
+                $req->set_body_params([
+                    'type'  => $type,
+                    'label' => $token['label'],
+                    'value' => $token['value'],
+                ]);
+                $res = rest_do_request($req);
+                if ($res && !$res->is_error() && $res->get_status() >= 200 && $res->get_status() < 300) {
+                    $stats['created']++;
+                    $existing_labels[$key] = true;
+                    break;
+                }
+            }
+        }
+
+        return $stats;
     }
 
     /**
@@ -1672,13 +1759,17 @@ class HH_Room_Booking {
             }
         }
 
-        // One-click Elementor Global Design System sync
+        // One-click Elementor Global Design System sync (Classic Site Kit + Elementor v4 Variables)
         if (isset($_GET['hh_sync_elementor_kit'], $_GET['_wpnonce'])) {
             $kit_nonce = sanitize_text_field(wp_unslash($_GET['_wpnonce']));
             if (wp_verify_nonce($kit_nonce, 'hh_sync_elementor_kit')) {
-                $synced = self::apply_elementor_design_system();
-                if ($synced) {
-                    $notice = __('Harbour House Manor design system (Global Colors, Fonts, Typography, Buttons & Background) has been applied to your active Elementor Site Kit!', 'hh-room-booking');
+                $result = self::apply_elementor_design_system();
+                if (!empty($result['ok'])) {
+                    $notice = sprintf(
+                        __('Harbour House Manor design system applied! Classic Site Kit updated + %d Elementor v4 Design System Variables created (%d already existed).', 'hh-room-booking'),
+                        (int) $result['v4_created'],
+                        (int) $result['v4_existing']
+                    );
                 } else {
                     $notice = __('Could not find an active Elementor Kit. Make sure Elementor is activated and try again.', 'hh-room-booking');
                 }
