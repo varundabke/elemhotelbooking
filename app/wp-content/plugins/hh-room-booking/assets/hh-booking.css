@@ -1074,7 +1074,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 22px;
   position: relative;
   z-index: 60;
@@ -1094,6 +1094,7 @@
   align-items: center;
   gap: 5px;
   line-height: 1.4;
+  white-space: nowrap;
   transition: color 0.18s ease;
 }
 

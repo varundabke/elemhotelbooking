@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Harbour House Room Booking
  * Description: Boutique hotel direct room-booking plugin for WordPress + Elementor (Hotel Rooms CPT with pricing/location meta, responsive [hh_room_booking], [hh_rooms_grid], [hh_quick_calculator], [hh_faq], and [hh_manor_landing] shortcodes, live price calculator, admin booking queue, and Hotel/HotelRoom/FAQPage JSON-LD schema).
- * Version: 2.0.0
+ * Version: 2.1.0
  * Author: Varun Dabke
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HH_ROOM_BOOKING_VERSION', '2.0.0');
+define('HH_ROOM_BOOKING_VERSION', '2.1.0');
 define('HH_ROOM_BOOKING_FILE', __FILE__);
 define('HH_ROOM_BOOKING_DIR', plugin_dir_path(__FILE__));
 define('HH_ROOM_BOOKING_URL', plugin_dir_url(__FILE__));
@@ -1068,10 +1068,10 @@ class HH_Room_Booking {
             <a href="#hh-suites" class="hh-nav__link"><?php esc_html_e('Suites & Rates', 'hh-room-booking'); ?></a>
 
             <div class="hh-mega" data-hh-mega>
-                <button type="button" class="hh-nav__link hh-mega__trigger" aria-expanded="false" aria-haspopup="true" data-hh-mega-trigger>
+                <a href="#hh-suites" class="hh-nav__link hh-mega__trigger" aria-expanded="false" aria-haspopup="true" data-hh-mega-trigger>
                     <span><?php esc_html_e('Facilities', 'hh-room-booking'); ?></span>
                     <span class="hh-mega__chev" aria-hidden="true">▾</span>
-                </button>
+                </a>
 
                 <div class="hh-mega__panel" role="region" aria-label="<?php esc_attr_e('Hotel Facilities', 'hh-room-booking'); ?>" data-hh-mega-panel>
                     <div class="hh-mega__list">
