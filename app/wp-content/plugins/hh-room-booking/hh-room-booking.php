@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Harbour House Room Booking
  * Description: Boutique hotel direct room-booking plugin for WordPress + Elementor (Hotel Rooms CPT with pricing/location meta, responsive [hh_room_booking], [hh_rooms_grid], [hh_quick_calculator], [hh_faq], and [hh_manor_landing] shortcodes, live price calculator, admin booking queue, and Hotel/HotelRoom/FAQPage JSON-LD schema).
- * Version: 2.1.0
+ * Version: 2.2.0
  * Author: Varun Dabke
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -14,10 +14,12 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HH_ROOM_BOOKING_VERSION', '2.1.0');
+define('HH_ROOM_BOOKING_VERSION', '2.2.0');
 define('HH_ROOM_BOOKING_FILE', __FILE__);
 define('HH_ROOM_BOOKING_DIR', plugin_dir_path(__FILE__));
 define('HH_ROOM_BOOKING_URL', plugin_dir_url(__FILE__));
+
+require_once HH_ROOM_BOOKING_DIR . 'includes/class-hh-multipage-builder.php';
 
 class HH_Room_Booking {
     const CPT_ROOM    = 'hh_room';
@@ -637,6 +639,19 @@ class HH_Room_Booking {
         $tomorrow = wp_date('Y-m-d', strtotime('+1 day'));
         $default_checkout = wp_date('Y-m-d', strtotime('+3 days'));
 
+        $prefill_in = isset($_GET['hh_in']) ? sanitize_text_field(wp_unslash($_GET['hh_in'])) : '';
+        $prefill_out = isset($_GET['hh_out']) ? sanitize_text_field(wp_unslash($_GET['hh_out'])) : '';
+        $prefill_guests = isset($_GET['hh_guests']) ? absint(wp_unslash($_GET['hh_guests'])) : 2;
+        if ($this->parse_iso_date($prefill_in)) {
+            $tomorrow = $prefill_in;
+        }
+        if ($this->parse_iso_date($prefill_out)) {
+            $default_checkout = $prefill_out;
+        }
+        if ($prefill_guests < 1 || $prefill_guests > 12) {
+            $prefill_guests = 2;
+        }
+
         $status_html = '';
         if (isset($_GET['hh_booked']) && wp_unslash($_GET['hh_booked']) === '1') {
             $ref    = isset($_GET['hh_ref']) ? sanitize_text_field(wp_unslash($_GET['hh_ref'])) : '';
@@ -747,7 +762,7 @@ class HH_Room_Booking {
                     </div>
                     <div class="hh-field">
                         <label for="hh_guests"><?php esc_html_e('Guests *', 'hh-room-booking'); ?></label>
-                        <input type="number" id="hh_guests" name="hh_guests" min="1" max="6" value="2" required data-hh-guests />
+                        <input type="number" id="hh_guests" name="hh_guests" min="1" max="6" value="<?php echo esc_attr($prefill_guests); ?>" required data-hh-guests />
                         <span class="hh-field__hint" data-hh-guests-hint><?php esc_html_e('Up to 4 guests', 'hh-room-booking'); ?></span>
                     </div>
                 </div>
@@ -785,9 +800,13 @@ class HH_Room_Booking {
      * [hh_rooms_grid] shortcode: filterable Suites Grid (All / Cotswolds / London) with Select Suite pre-fill.
      */
     public function render_rooms_grid_shortcode($atts = []) {
+        $default_anchor = HH_MultiPage_Builder::is_multipage_enabled()
+            ? HH_MultiPage_Builder::get_page_url('book', '#hh-booking-form') . '#hh-booking-form'
+            : '#hh-booking-form';
+
         $atts = shortcode_atts([
             'location'       => 'all',
-            'booking_anchor' => '#hh-booking-form',
+            'booking_anchor' => $default_anchor,
             'show_filters'   => 'yes',
         ], $atts, 'hh_rooms_grid');
 
@@ -888,8 +907,12 @@ class HH_Room_Booking {
      * [hh_quick_calculator] shortcode: Hero Quick Booking Calculator card that pre-fills [hh_room_booking].
      */
     public function render_quick_calculator_shortcode($atts = []) {
+        $default_anchor = HH_MultiPage_Builder::is_multipage_enabled()
+            ? HH_MultiPage_Builder::get_page_url('book', '#hh-booking-form') . '#hh-booking-form'
+            : '#hh-booking-form';
+
         $atts = shortcode_atts([
-            'booking_anchor' => '#hh-booking-form',
+            'booking_anchor' => $default_anchor,
         ], $atts, 'hh_quick_calculator');
 
         $rooms = $this->get_rooms_data();
@@ -1061,14 +1084,22 @@ class HH_Room_Booking {
 
         $facilities = self::get_facilities_items();
         $first      = $facilities[0];
+        $is_mp      = HH_MultiPage_Builder::is_multipage_enabled();
+
+        $suites_url  = $is_mp ? HH_MultiPage_Builder::get_page_url('suites-rates', '#hh-suites') : '#hh-suites';
+        $fac_url     = $is_mp ? HH_MultiPage_Builder::get_page_url('facilities', '#hh-suites') : '#hh-suites';
+        $story_url   = $is_mp ? HH_MultiPage_Builder::get_page_url('our-story', '#hh-owner') : '#hh-owner';
+        $reviews_url = $is_mp ? HH_MultiPage_Builder::get_page_url('guest-reviews', '#hh-reviews') : '#hh-reviews';
+        $faqs_url    = $is_mp ? HH_MultiPage_Builder::get_page_url('faqs', '#hh-faq') : '#hh-faq';
+        $book_url    = $is_mp ? HH_MultiPage_Builder::get_page_url('book', '#hh-locations') : '#hh-locations';
 
         ob_start();
         ?>
         <nav class="hh-nav hh-nav--mega hh-scope" aria-label="<?php esc_attr_e('Primary navigation', 'hh-room-booking'); ?>">
-            <a href="#hh-suites" class="hh-nav__link"><?php esc_html_e('Suites & Rates', 'hh-room-booking'); ?></a>
+            <a href="<?php echo esc_url($suites_url); ?>" class="hh-nav__link"><?php esc_html_e('Suites & Rates', 'hh-room-booking'); ?></a>
 
             <div class="hh-mega" data-hh-mega>
-                <a href="#hh-suites" class="hh-nav__link hh-mega__trigger" aria-expanded="false" aria-haspopup="true" data-hh-mega-trigger>
+                <a href="<?php echo esc_url($fac_url); ?>" class="hh-nav__link hh-mega__trigger" aria-expanded="false" aria-haspopup="true" data-hh-mega-trigger>
                     <span><?php esc_html_e('Facilities', 'hh-room-booking'); ?></span>
                     <span class="hh-mega__chev" aria-hidden="true">▾</span>
                 </a>
@@ -1076,9 +1107,11 @@ class HH_Room_Booking {
                 <div class="hh-mega__panel" role="region" aria-label="<?php esc_attr_e('Hotel Facilities', 'hh-room-booking'); ?>" data-hh-mega-panel>
                     <div class="hh-mega__list">
                         <span class="hh-mega__eyebrow"><?php esc_html_e('Explore Our Amenities', 'hh-room-booking'); ?></span>
-                        <?php foreach ($facilities as $index => $fac): ?>
+                        <?php foreach ($facilities as $index => $fac):
+                            $item_url = $is_mp ? $fac_url : $fac['url'];
+                            ?>
                             <a
-                                href="<?php echo esc_url($fac['url']); ?>"
+                                href="<?php echo esc_url($item_url); ?>"
                                 class="hh-mega__item<?php echo $index === 0 ? ' is-active' : ''; ?>"
                                 data-hh-facility-item
                                 data-image="<?php echo esc_url($fac['image']); ?>"
@@ -1109,10 +1142,10 @@ class HH_Room_Booking {
                 </div>
             </div>
 
-            <a href="#hh-owner" class="hh-nav__link"><?php esc_html_e('Our Story', 'hh-room-booking'); ?></a>
-            <a href="#hh-reviews" class="hh-nav__link"><?php esc_html_e('Guest Reviews', 'hh-room-booking'); ?></a>
-            <a href="#hh-faq" class="hh-nav__link"><?php esc_html_e('FAQs', 'hh-room-booking'); ?></a>
-            <a href="#hh-locations" class="hh-nav__link"><?php esc_html_e('Locations', 'hh-room-booking'); ?></a>
+            <a href="<?php echo esc_url($story_url); ?>" class="hh-nav__link"><?php esc_html_e('Our Story', 'hh-room-booking'); ?></a>
+            <a href="<?php echo esc_url($reviews_url); ?>" class="hh-nav__link"><?php esc_html_e('Guest Reviews', 'hh-room-booking'); ?></a>
+            <a href="<?php echo esc_url($faqs_url); ?>" class="hh-nav__link"><?php esc_html_e('FAQs', 'hh-room-booking'); ?></a>
+            <a href="<?php echo esc_url($book_url); ?>" class="hh-nav__link"><?php esc_html_e('Locations', 'hh-room-booking'); ?></a>
             <?php if ($atts['show_newsletter'] === 'yes'): ?>
                 <a href="<?php echo esc_url($atts['newsletter_url']); ?>" class="hh-nav__link"><?php esc_html_e('Newsletter', 'hh-room-booking'); ?></a>
             <?php endif; ?>
@@ -1890,6 +1923,18 @@ class HH_Room_Booking {
             }
         }
 
+        // One-click Multi-Page Editable Elementor Site Builder (7 pages + Global Header & Footer)
+        if (isset($_GET['hh_setup_multipage'], $_GET['_wpnonce'])) {
+            $mp_nonce = sanitize_text_field(wp_unslash($_GET['_wpnonce']));
+            if (wp_verify_nonce($mp_nonce, 'hh_setup_multipage')) {
+                $mp = HH_MultiPage_Builder::setup_multipage_site();
+                $notice = sprintf(
+                    __('Multi-Page Elementor site ready! Created/updated %d editable pages + Global Header & Global Footer templates, and set Home as your static front page.', 'hh-room-booking'),
+                    (int) $mp['pages_count']
+                );
+            }
+        }
+
         // One-click Elementor Global Design System sync (Classic Site Kit + Elementor v4 Variables)
         if (isset($_GET['hh_sync_elementor_kit'], $_GET['_wpnonce'])) {
             $kit_nonce = sanitize_text_field(wp_unslash($_GET['_wpnonce']));
@@ -1940,7 +1985,43 @@ class HH_Room_Booking {
 
         if (did_action('elementor/loaded') || get_option('elementor_active_kit')) {
             $kit_url = wp_nonce_url(admin_url('admin.php?page=hh-bookings&hh_sync_elementor_kit=1'), 'hh_sync_elementor_kit');
-            echo '<p><a href="' . esc_url($kit_url) . '" class="button button-primary">' . esc_html__('Apply Harbour House Design System to Elementor (1-Click)', 'hh-room-booking') . '</a> <span class="description">' . esc_html__('Sets Elementor Global Colors, Cormorant Garamond / Inter Fonts, Pill Buttons, and #FAF8F4 Background site-wide.', 'hh-room-booking') . '</span></p>';
+            $mp_url  = wp_nonce_url(admin_url('admin.php?page=hh-bookings&hh_setup_multipage=1'), 'hh_setup_multipage');
+
+            echo '<div class="card" style="max-width:920px;margin:14px 0 20px;padding:16px 20px;">';
+            echo '<h2 style="margin-top:0;">' . esc_html__('Elementor Site Setup & Non-Tech Handoff Controls', 'hh-room-booking') . '</h2>';
+            echo '<p style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">';
+            echo '<a href="' . esc_url($mp_url) . '" class="button button-primary">' . esc_html__('Build 7-Page Editable Elementor Site + Shared Header & Footer (1-Click)', 'hh-room-booking') . '</a> ';
+            echo '<a href="' . esc_url($kit_url) . '" class="button button-secondary">' . esc_html__('Sync Harbour House Design System to Elementor', 'hh-room-booking') . '</a>';
+            echo '</p>';
+
+            if (HH_MultiPage_Builder::is_multipage_enabled()) {
+                $h_id = (int) get_option(HH_MultiPage_Builder::OPT_HEADER_ID);
+                $f_id = (int) get_option(HH_MultiPage_Builder::OPT_FOOTER_ID);
+                $map  = get_option(HH_MultiPage_Builder::OPT_PAGES_MAP, []);
+
+                echo '<p style="margin-bottom:6px;"><strong>' . esc_html__('Edit Shared Site Chrome (updates every page automatically):', 'hh-room-booking') . '</strong> ';
+                if ($h_id > 0) {
+                    echo '<a href="' . esc_url(admin_url('post.php?post=' . $h_id . '&action=elementor')) . '" target="_blank">' . esc_html__('Edit Global Header', 'hh-room-booking') . '</a> · ';
+                }
+                if ($f_id > 0) {
+                    echo '<a href="' . esc_url(admin_url('post.php?post=' . $f_id . '&action=elementor')) . '" target="_blank">' . esc_html__('Edit Global Footer', 'hh-room-booking') . '</a>';
+                }
+                echo '</p>';
+
+                if (is_array($map) && !empty($map)) {
+                    $links = [];
+                    foreach ($map as $slug => $pid) {
+                        $pid = (int) $pid;
+                        if ($pid > 0 && get_post_status($pid) === 'publish') {
+                            $links[] = '<a href="' . esc_url(admin_url('post.php?post=' . $pid . '&action=elementor')) . '" target="_blank">' . esc_html(get_the_title($pid)) . '</a>';
+                        }
+                    }
+                    if (!empty($links)) {
+                        echo '<p style="margin-top:0;"><strong>' . esc_html__('Edit Individual Pages in Elementor:', 'hh-room-booking') . '</strong> ' . implode(' · ', $links) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    }
+                }
+            }
+            echo '</div>';
         }
 
         echo '<table class="widefat striped"><thead><tr>';
@@ -2006,3 +2087,4 @@ register_activation_hook(__FILE__, ['HH_Room_Booking', 'activate']);
 register_deactivation_hook(__FILE__, ['HH_Room_Booking', 'deactivate']);
 
 new HH_Room_Booking();
+new HH_MultiPage_Builder();

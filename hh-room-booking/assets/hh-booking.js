@@ -152,8 +152,28 @@
      2. Filterable Suites Grid ([hh_rooms_grid]) + "Select Suite" Pre-fill
      ------------------------------------------------------------------------ */
   function scrollToAndHighlightForm(anchorSelector, suiteId, checkInVal, checkOutVal, guestsVal) {
-    var target = document.querySelector(anchorSelector || '#hh-booking-form') ||
-      document.querySelector('[data-hh-booking-form]');
+    var selector = anchorSelector || '#hh-booking-form';
+    var isExternalUrl = /^(https?:\/\/|\/)/i.test(selector);
+    var target = !isExternalUrl
+      ? (document.querySelector(selector) || document.querySelector('[data-hh-booking-form]'))
+      : null;
+
+    // Cross-page handoff (e.g. from Home or Suites & Rates -> /book/?hh_room=...#hh-booking-form)
+    if (!target && isExternalUrl) {
+      try {
+        var url = new URL(selector, window.location.origin);
+        if (suiteId) url.searchParams.set('hh_room', suiteId);
+        if (checkInVal) url.searchParams.set('hh_in', checkInVal);
+        if (checkOutVal) url.searchParams.set('hh_out', checkOutVal);
+        if (guestsVal) url.searchParams.set('hh_guests', guestsVal);
+        window.location.href = url.toString();
+        return;
+      } catch (err) {
+        window.location.href = selector;
+        return;
+      }
+    }
+
     if (!target) return;
 
     var form = target.matches('[data-hh-booking-form]')
@@ -385,6 +405,11 @@
 
     if (trigger) {
       trigger.addEventListener('click', function (e) {
+        var href = trigger.getAttribute('href') || '';
+        var isRealPageLink = href && href.charAt(0) !== '#';
+        if (isRealPageLink && window.innerWidth > 780) {
+          return;
+        }
         e.preventDefault();
         preloadImages();
         var open = mega.classList.toggle('is-open');

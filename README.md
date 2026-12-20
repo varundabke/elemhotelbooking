@@ -115,6 +115,32 @@ Cloud/WASIX PHP environments do not run a local `sendmail` binary, so `wp_mail()
 
 ---
 
+## Non-Tech Owner Handoff Guide (Multi-Page Elementor Site)
+
+Once **Elementor** and **Harbour House Room Booking v2.2.0** are active:
+
+1. Go to **WP Admin → Room Bookings** and click **Build 7-Page Editable Elementor Site + Shared Header & Footer (1-Click)**.
+2. This automatically creates:
+   - **2 Shared Global Templates** (updates apply to *every* page automatically — no Elementor Pro required):
+     - **Harbour House — Global Header** (utility bar, brand logo, Facilities hover-preview navbar, and `Book a Room` CTA)
+     - **Harbour House — Global Footer** (brand copy, copyright, and page/policy links)
+   - **7 Fully Editable Elementor Pages:**
+     - **Home** (`/`) — Dual-CTA Hero, live Quick Booking Calculator, 4-card trust strip, and section cards
+     - **Suites & Rates** (`/suites-rates/`) — Filterable Cotswolds / London suite grid (`Select Suite` pre-fills `/book/`)
+     - **Facilities** (`/facilities/`) — Visual 6-facility showcase grid
+     - **Our Story** (`/our-story/`) — Proprietor note & Direct Hospitality Promise
+     - **Guest Reviews** (`/guest-reviews/`) — Verified guest review cards
+     - **FAQs** (`/faqs/`) — Expandable "Answers Before You Book" accordion
+     - **Locations & Book** (`/book/`) — Cotswolds & London address cards + full Direct Booking Request form
+
+### Everyday Edits (No Code Needed)
+- **Edit any page's text, photos, or layout:** Open **WP Admin → Room Bookings** (or **Pages → All Pages**) → click the page link to open it in **Elementor**, click any text/photo to edit, and click **Publish**.
+- **Edit the site-wide Header or Footer once:** Click **Edit Global Header** or **Edit Global Footer** inside **WP Admin → Room Bookings** (or **Templates → Saved Templates**).
+- **Update room prices, max guests, or photos:** Go to **WP Admin → Hotel Rooms**, click any suite, edit **Room Details & Pricing**, and click **Update** — rates update automatically across `/suites-rates/`, the Quick Calculator, `/book/`, and SEO JSON-LD.
+- **Confirm or cancel guest bookings:** Go to **WP Admin → Room Bookings** and click **Confirm** or **Cancel**.
+
+---
+
 ## Local Verification Commands
 
 ```powershell
